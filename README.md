@@ -64,7 +64,8 @@ Pages and components never import `data/` — they call `src/services/*` (all as
 | `products.js`, `catalog.js`, `shipping.js` | static files in `data/` | Supabase tables |
 | `auth.js` | fake auth in localStorage (same API as Supabase Auth) | Supabase Auth |
 | `orders.js`, `addresses.js`, `favorites.js`, `cart.js`, `contact.js` | localStorage | Supabase tables |
-| `giftLists.js` | localStorage + a snapshot in the share link (`?d=`) | `gift_lists` + reservations tables, realtime for `subscribeToGiftList`; the owner token checked by a policy |
+| `childProfiles.js` | localStorage (month + year of birth only, no photos) | a `child_profiles` table owned by the customer |
+| `giftLists.js` | localStorage + a snapshot in the share link (`?d=`, address → governorate only) | `gift_lists` + reservations tables, realtime for `subscribeToGiftList`; the owner token checked by a policy |
 | `utils/image.js` | `/products/480/` copies | Supabase Storage image resizing |
 
 **One known exception:** the home story (`src/sections/`) reads `data/products.js` directly, because its
@@ -94,7 +95,7 @@ Texts live in `src/locales/` (both files must have the same keys). Prices: `٤٥
 | 3 | Cart drawer, cart page, checkout (UI only), order success | ✅ |
 | 4 | Account (mock): login, register, orders, addresses | ✅ |
 | 5 | Sizes, shipping, returns, contact, about, FAQ, 404 | ✅ |
-| 6 | Dudu features: لبّس دودو ✅, لستة السبوع ✅ (reservations sync per device until Supabase), دودو بيكبر معاك, order balloons, دودو تاني | in progress |
+| 6 | Dudu features: لبّس دودو ✅, لستة السبوع ✅ (reservations sync per device until Supabase), دودو بيكبر معاك ✅ (reminders saved, not sent yet), order balloons, دودو تاني | in progress |
 | 7 | Polish: all widths, keyboard, contrast, final checks | not started |
 
 ---

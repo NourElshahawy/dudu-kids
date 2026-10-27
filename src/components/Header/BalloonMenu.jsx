@@ -12,7 +12,7 @@ import useDialog from "@/hooks/useDialog.js";
 const EXTRA_LINKS = [
   { labelKey: "nav.giftList", to: "/gift-list/new" },
   { labelKey: "nav.dressDudu", to: "/dress-dudu" },
-  { labelKey: "nav.growWithDudu", to: "/grow-with-dudu", soon: true },
+  { labelKey: "nav.growWithDudu", to: "/grow-with-dudu" },
   { labelKey: "nav.duduAgain", to: "/dudu-again", soon: true },
 ];
 

@@ -32,7 +32,7 @@ const CLOUDS = [
 // Dudu's dreams, in the order they rise (soon = the page is still "coming soon")
 const DREAMS = [
   { key: "dress", labelKey: "home.night.dreams.dress", to: "/dress-dudu", Drawing: JacketThumbnail },
-  { key: "grow", labelKey: "home.night.dreams.grow", to: "/grow-with-dudu", Drawing: HeightRuler, soon: true },
+  { key: "grow", labelKey: "home.night.dreams.grow", to: "/grow-with-dudu", Drawing: HeightRuler },
   { key: "again", labelKey: "home.night.dreams.again", to: "/dudu-again", Drawing: FoldedClothes, soon: true },
   { key: "giftList", labelKey: "home.night.dreams.giftList", to: "/gift-list/new", Drawing: GiftBox },
 ];

@@ -53,7 +53,7 @@ function CheckoutSteps({ errors }) {
 export default function CheckoutPage() {
   const { items, ready, subtotal, missingSizes, clearCart } = useCart();
   const { user } = useAuth();
-  const { t, formatNumber } = useLanguage();
+  const { t, localize, formatNumber } = useLanguage();
   const navigate = useNavigate();
   const governorates = useAsync(getGovernorates);
   const savedAddresses = useAsync(() => (user ? getAddresses(user.id) : Promise.resolve([])), [user?.id]);
@@ -83,7 +83,9 @@ export default function CheckoutPage() {
     if (defaultAddress) form.fillEmpty(addressToValues(defaultAddress));
   }, [savedAddresses.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const governorate = sendToParent ? null : governorates.data?.find((entry) => entry.key === form.values.governorate);
+  // to the list's address: only its governorate is known here, and that is all the fee needs
+  const governorateKey = sendToParent ? giftList.data?.deliveryGovernorate : form.values.governorate;
+  const governorate = governorates.data?.find((entry) => entry.key === governorateKey);
   const shippingFee = governorate?.fee;
   const deliveryHint = governorate
     ? t("checkout.deliveryDays", { from: formatNumber(governorate.days[0]), to: formatNumber(governorate.days[1]) })
@@ -195,7 +197,9 @@ export default function CheckoutPage() {
               )}
               {sendToParent ? (
                 <p className="checkout-note">
-                  {t("giftList.checkout.toParentNote", { list: giftListTitle(giftList.data, t) })}
+                  {governorate
+                    ? t("giftList.checkout.toParentNoteArea", { list: giftListTitle(giftList.data, t), governorate: localize(governorate.name) })
+                    : t("giftList.checkout.toParentNote", { list: giftListTitle(giftList.data, t) })}
                 </p>
               ) : (
                 <>

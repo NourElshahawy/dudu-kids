@@ -1,0 +1,99 @@
+.child-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+}
+
+.child-form-title { font-size: var(--text-xl); }
+
+.child-form-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.child-form-label {
+  margin-bottom: var(--space-2xs);
+  padding: 0;
+  font-weight: 600;
+}
+
+.child-form-hint {
+  margin-top: var(--space-2xs);
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+}
+
+/* two fields side by side (month + year, height + weight) */
+.child-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.child-form-row > * { flex: 1 1 8rem; min-width: 0; }
+
+/* ---- chips (boy / girl, sizes) ---- */
+.child-form-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.child-form-chip { position: relative; }
+
+.child-form-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.child-form-chip span {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.3em 0.95em;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-soft), background 0.2s var(--ease-soft);
+}
+
+.child-form-chip input:checked + span {
+  border-color: var(--color-primary);
+  background: var(--tint-lavender);
+  font-weight: 700;
+}
+
+.child-form-chip input:focus-visible + span {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.child-form-chip-unsure span { border-style: dashed; }
+
+.child-form-group-invalid .child-form-chip span { border-color: var(--color-error); }
+
+.child-form-suggestion {
+  margin-top: var(--space-xs);
+  padding: 0.4em 0.9em;
+  border-radius: var(--radius-md);
+  background: var(--tint-mint);
+  color: var(--color-success);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.child-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+}

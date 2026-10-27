@@ -64,3 +64,13 @@
 }
 
 .size-picker-invalid .size-picker-option > span { border-color: var(--color-error); }
+
+/* a size one of the parent's children wears now ("مقاس يوسف") */
+.size-picker-option-child > span { border-color: var(--color-mint); background: var(--tint-mint); }
+
+.size-picker-child {
+  color: var(--color-success);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+}

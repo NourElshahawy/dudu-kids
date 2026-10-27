@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLanguage } from "@/context/LanguageContext.jsx";
+import { useChildSizeLabel, useChildSizeMap } from "@/context/ChildProfilesContext.jsx";
 import { getSizes } from "@/services/catalog.js";
 import useAsync from "@/hooks/useAsync.js";
 import { isSizeInStock } from "@/utils/product.js";
@@ -13,6 +14,8 @@ export default function QuickSizePicker({ product, onPick, onClose, toggleRef })
   const { t, localize } = useLanguage();
   const sizes = useAsync(getSizes);
   const panelRef = useRef(null);
+  const bySize = useChildSizeMap();
+  const childLabel = useChildSizeLabel();
 
   useEffect(() => {
     const handlePointer = (event) => {
@@ -32,10 +35,11 @@ export default function QuickSizePicker({ product, onPick, onClose, toggleRef })
     };
   }, [onClose, toggleRef]);
 
-  // keyboard users land on the first size they can pick
+  // keyboard users land on the child's size, or the first size they can pick
   useEffect(() => {
-    panelRef.current?.querySelector("button:not(:disabled)")?.focus();
-  }, [sizes.data]);
+    const panel = panelRef.current;
+    (panel?.querySelector(".quick-size-picker-option-child:not(:disabled)") ?? panel?.querySelector("button:not(:disabled)"))?.focus();
+  }, [sizes.data, bySize]);
 
   const productSizes = (sizes.data ?? []).filter((size) => product.sizes.includes(size.key));
 
@@ -45,16 +49,19 @@ export default function QuickSizePicker({ product, onPick, onClose, toggleRef })
       <div className="quick-size-picker-options">
         {productSizes.map((size) => {
           const inStock = isSizeInStock(product, size.key);
+          const children = bySize.get(size.key);
+          const label = [localize(size.label), children && childLabel(children), !inStock && t("product.soldOut")].filter(Boolean).join(" — ");
           return (
             <button
               key={size.key}
               type="button"
-              className="quick-size-picker-option"
+              className={`quick-size-picker-option ${children ? "quick-size-picker-option-child" : ""}`}
               disabled={!inStock}
               onClick={() => onPick(size.key)}
-              aria-label={inStock ? localize(size.label) : `${localize(size.label)} — ${t("product.soldOut")}`}
+              aria-label={label}
             >
               {localize(size.label)}
+              {children && <small className="quick-size-picker-child">{childLabel(children)}</small>}
             </button>
           );
         })}

@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "@/context/CartContext.jsx";
 import { useLanguage } from "@/context/LanguageContext.jsx";
-import { isSoldOut } from "@/utils/product.js";
+import { isSizeInStock, isSoldOut } from "@/utils/product.js";
 import { productImageProps } from "@/utils/image.js";
 import FavoriteButton from "@/components/FavoriteButton/FavoriteButton.jsx";
 import ProductPrice from "@/components/ProductPrice/ProductPrice.jsx";
@@ -13,7 +13,8 @@ import "./ProductCard.css";
 const CARD_SIZES = "(max-width: 600px) 45vw, 240px";
 
 // Quick add always adds a size: one size → straight in, several → a small picker on the card.
-export default function ProductCard({ product }) {
+// quickSize ("دودو بيكبر معاك"): that size is added in one tap and shown on the card.
+export default function ProductCard({ product, quickSize = null, quickSizeLabel = null }) {
   const { addToCart } = useCart();
   const { t, localize } = useLanguage();
   const imageRef = useRef(null);
@@ -23,6 +24,7 @@ export default function ProductCard({ product }) {
   const soldOut = isSoldOut(product);
   const url = `/product/${product.slug}`;
   const hasOneSize = product.sizes.length === 1;
+  const directSize = quickSize && isSizeInStock(product, quickSize) ? quickSize : hasOneSize ? product.sizes[0] : null;
 
   const addSize = (size) => {
     setPickerOpen(false);
@@ -31,7 +33,7 @@ export default function ProductCard({ product }) {
   const closePicker = useCallback(() => setPickerOpen(false), []);
 
   const handleAddClick = () => {
-    if (hasOneSize) addSize(product.sizes[0]);
+    if (directSize) addSize(directSize);
     else setPickerOpen((open) => !open);
   };
 
@@ -53,6 +55,7 @@ export default function ProductCard({ product }) {
           <Link to={url}>{name}</Link>
         </h3>
         <ProductPrice price={product.price} compareAtPrice={product.compareAtPrice} />
+        {directSize && quickSizeLabel && <span className="product-card-size">{quickSizeLabel}</span>}
       </div>
 
       <button
@@ -61,9 +64,9 @@ export default function ProductCard({ product }) {
         className="product-card-add"
         onClick={handleAddClick}
         disabled={soldOut}
-        aria-label={t("product.addNamedToCart", { name })}
-        aria-haspopup={hasOneSize ? undefined : "dialog"}
-        aria-expanded={hasOneSize ? undefined : pickerOpen}
+        aria-label={directSize && quickSizeLabel ? `${t("product.addNamedToCart", { name })} — ${quickSizeLabel}` : t("product.addNamedToCart", { name })}
+        aria-haspopup={directSize ? undefined : "dialog"}
+        aria-expanded={directSize ? undefined : pickerOpen}
       >
         <span aria-hidden="true">{pickerOpen ? "×" : "+"}</span>
       </button>

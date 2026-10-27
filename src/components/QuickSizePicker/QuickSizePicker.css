@@ -52,3 +52,19 @@
   text-decoration: line-through;
   cursor: not-allowed;
 }
+
+/* a size one of the parent's children wears now: marked and focused first */
+.quick-size-picker-option-child {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  border-color: var(--color-mint);
+  background: var(--tint-mint);
+}
+
+.quick-size-picker-child {
+  color: var(--color-success);
+  font-size: 0.65rem;
+  font-weight: 700;
+}

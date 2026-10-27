@@ -51,6 +51,10 @@ export function LanguageProvider({ children }) {
       formatNumber,
       /** "٢٧ أكتوبر ٢٠٢٦" / "27 Oct 2026" */
       formatDate: (date) => new Intl.DateTimeFormat(numberLocale, { day: "numeric", month: "short", year: "numeric" }).format(new Date(date)),
+      /** "مارس ٢٠٢٧" / "March 2027" */
+      formatMonth: (date) => new Intl.DateTimeFormat(numberLocale, { month: "long", year: "numeric" }).format(new Date(date)),
+      /** month names for a <select>: ["يناير", ...] */
+      monthNames: Array.from({ length: 12 }, (_, index) => new Intl.DateTimeFormat(numberLocale, { month: "long" }).format(new Date(2026, index, 15))),
       /** Picks the current language from a { ar, en } object. */
       localize: (field) => (field == null ? "" : field[lang] ?? field.ar),
       // no price yet → empty string (callers simply show nothing)

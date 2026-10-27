@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { childSizeFor, useChildSizeMap } from "@/context/ChildProfilesContext.jsx";
 import { useLanguage } from "@/context/LanguageContext.jsx";
 import { getSizes } from "@/services/catalog.js";
 import useAsync from "@/hooks/useAsync.js";
@@ -11,15 +12,17 @@ import { wornPieces } from "./outfit.js";
 /**
  * "خلصت! 🎈" → Dudu wearing the outfit, every piece with its price and a size picker, the total,
  * and "ماما، اشتريلي ده" (enabled once every piece has a size).
- * TODO (دودو بيكبر معاك): pre-select sizes from the child's profile.
+ * Sizes start at the size a child of this parent wears now ("دودو بيكبر معاك"), when the piece has it.
  */
 export default function OutfitCard({ open, outfit, anchorOf, onClose, onBuy }) {
   const { t, localize, formatPrice } = useLanguage();
   const sizes = useAsync(getSizes);
   const [chosen, setChosen] = useState({}); // productId → size key
   const pieces = wornPieces(outfit);
+  const bySize = useChildSizeMap();
+  const sizeOf = (product) => chosen[product.id] ?? childSizeFor(product, bySize);
 
-  const allSized = pieces.every((product) => chosen[product.id]);
+  const allSized = pieces.every((product) => sizeOf(product));
   const total = pieces.every((product) => product.price != null)
     ? pieces.reduce((sum, product) => sum + product.price, 0)
     : null;
@@ -45,7 +48,7 @@ export default function OutfitCard({ open, outfit, anchorOf, onClose, onBuy }) {
                     name={`outfit-size-${product.id}`}
                     product={product}
                     sizes={sizes.data}
-                    value={chosen[product.id] ?? null}
+                    value={sizeOf(product)}
                     onChange={(size) => setChosen((current) => ({ ...current, [product.id]: size }))}
                   />
                 )}
@@ -66,7 +69,7 @@ export default function OutfitCard({ open, outfit, anchorOf, onClose, onBuy }) {
               type="button"
               className="button button-primary outfit-card-buy"
               disabled={!allSized}
-              onClick={() => onBuy(pieces.map((product) => ({ product, size: chosen[product.id] })))}
+              onClick={() => onBuy(pieces.map((product) => ({ product, size: sizeOf(product) })))}
             >
               {t("dressDudu.buy")}
             </button>

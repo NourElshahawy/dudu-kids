@@ -1,0 +1,47 @@
+.my-children {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+}
+
+.my-children-title {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.my-children-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.my-children-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3em 0.9em;
+  border-radius: var(--radius-pill);
+  background: var(--tint-mint);
+}
+
+.my-children-name { font-weight: 700; }
+
+.my-children-size {
+  color: var(--color-success);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.my-children-empty {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.my-children-link { align-self: flex-start; }

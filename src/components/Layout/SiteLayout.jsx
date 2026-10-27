@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration } from "react-router-dom";
 import { AuthProvider } from "@/context/AuthContext.jsx";
 import { CartProvider } from "@/context/CartContext.jsx";
 import { FavoritesProvider } from "@/context/FavoritesContext.jsx";
+import { ChildProfilesProvider } from "@/context/ChildProfilesContext.jsx";
 import { useLanguage } from "@/context/LanguageContext.jsx";
 import SiteHeader from "@/components/Header/SiteHeader.jsx";
 import Footer from "@/components/Footer/Footer.jsx";
@@ -22,17 +23,19 @@ export default function SiteLayout() {
   return (
     <AuthProvider>
       <FavoritesProvider>
-        <CartProvider>
-          <SiteHeader />
-          <Suspense fallback={<PageLoader />}>
-            <Outlet />
-          </Suspense>
-          <Footer />
+        <ChildProfilesProvider>
+          <CartProvider>
+            <SiteHeader />
+            <Suspense fallback={<PageLoader />}>
+              <Outlet />
+            </Suspense>
+            <Footer />
 
-          {/* new page → top, back/forward → where you were.
-              Filter changes keep the position with setSearchParams(..., { preventScrollReset: true }) */}
-          <ScrollRestoration />
-        </CartProvider>
+            {/* new page → top, back/forward → where you were.
+                Filter changes keep the position with setSearchParams(..., { preventScrollReset: true }) */}
+            <ScrollRestoration />
+          </CartProvider>
+        </ChildProfilesProvider>
       </FavoritesProvider>
     </AuthProvider>
   );

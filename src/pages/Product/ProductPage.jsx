@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCart } from "@/context/CartContext.jsx";
+import { childSizeFor, useChildSizeMap } from "@/context/ChildProfilesContext.jsx";
 import { useLanguage } from "@/context/LanguageContext.jsx";
 import { getProductBySlug, getRelatedProducts } from "@/services/products.js";
 import { getCategory, getSizes } from "@/services/catalog.js";
@@ -51,6 +52,15 @@ function ProductDetails({ product }) {
   const [sizeError, setSizeError] = useState(false);
   const [added, setAdded] = useState(false);
   const [sizeChartOpen, setSizeChartOpen] = useState(false);
+
+  // "دودو بيكبر معاك": start with the size a child of this parent wears now (once, never over a choice)
+  const bySize = useChildSizeMap();
+  const childSize = childSizeFor(product, bySize);
+  const [childSizeUsed, setChildSizeUsed] = useState(false);
+  if (childSize && !childSizeUsed && !size) {
+    setChildSizeUsed(true);
+    setSize(childSize);
+  }
 
   const name = localize(product.name);
   const description = localize(product.description);

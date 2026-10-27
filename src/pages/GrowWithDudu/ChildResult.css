@@ -1,0 +1,185 @@
+.child-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+}
+
+.child-result-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+}
+
+.child-result-name { font-size: var(--text-2xl); }
+
+.child-result-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35em 1em;
+  border-radius: var(--radius-pill);
+  background: var(--tint-lavender);
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.child-result-badge-note {
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.child-result-next {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.child-result-measure {
+  padding: 0.5em 0.9em;
+  border-radius: var(--radius-md);
+  background: var(--tint-peach);
+  color: #7a4512;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.child-result-estimate {
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+}
+
+/* ---- timeline: a line of dots, now → next sizes ---- */
+.child-timeline {
+  display: flex;
+  padding: 0;
+  list-style: none;
+}
+
+.child-timeline-step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding-top: 1.4rem;
+  text-align: center;
+}
+
+/* the line between dots */
+.child-timeline-step::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  height: 3px;
+  background: var(--color-border);
+}
+
+.child-timeline-step:first-child::before { inset-inline-start: 50%; }
+.child-timeline-step:last-child::before { inset-inline-end: 50%; }
+
+.child-timeline-dot {
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc(50% - 0.5rem);
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--color-lavender);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.child-timeline-step-now .child-timeline-dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.child-timeline-size {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.child-timeline-when {
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+}
+
+/* ---- next size products ---- */
+.child-result-products {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.child-result-subtitle { font-size: var(--text-lg); }
+
+/* ---- reminder (saved only — nothing is sent yet) ---- */
+.child-reminder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--tint-blue);
+}
+
+.child-reminder-switch,
+.child-reminder-channel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.child-reminder-switch input,
+.child-reminder-channel input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--color-primary);
+}
+
+.child-reminder-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
+  padding-inline-start: var(--space-md);
+}
+
+.child-reminder-channel { font-weight: 400; }
+
+.child-reminder-soon {
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+}
+
+.child-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.child-result-delete {
+  min-height: 2.75rem;
+  padding: 0 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--color-error);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}

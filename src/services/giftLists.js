@@ -7,7 +7,8 @@
 //           createdAt, updatedAt }
 //
 // Sharing without a backend: the share link carries a snapshot of the list (?d=...) — ids, sizes,
-// quantities, names, date and how many are already taken; never the address or who reserved.
+// quantities, names, date and how many are already taken; never who reserved, and of the address only
+// the governorate (so family sending a gift there pays the right delivery fee).
 // A device that doesn't have the list builds it from the snapshot (a "guest copy" without ownerToken).
 // Reservations made on that device stay on that device until Supabase.
 import { readStorage, storageKey, writeStorage } from "@/utils/storage.js";
@@ -73,6 +74,8 @@ function publicView(list) {
     ...rest,
     isOwner,
     hasAddress: Boolean(deliveryAddress) || Boolean(list.hasAddress),
+    // the only part of the address family may know: it sets the delivery fee
+    deliveryGovernorate: deliveryAddress?.governorate ?? list.deliveryGovernorate ?? null,
     deliveryAddress: isOwner ? deliveryAddress ?? null : undefined,
     items: list.items.map((item) => ({
       ...item,
@@ -101,7 +104,8 @@ function encodeSnapshot(list) {
       p: list.parentName,
       d: list.sebouDate,
       m: list.message,
-      a: list.deliveryAddress || list.hasAddress ? 1 : 0, // only "has an address", never the address
+      a: list.deliveryAddress || list.hasAddress ? 1 : 0, // "has an address"
+      g: list.deliveryAddress?.governorate ?? list.deliveryGovernorate ?? null, // its governorate only, never the rest
       c: list.createdAt,
       u: list.updatedAt,
       i: list.items.map((item) => [item.id, item.productId, item.size, item.quantity, item.reservedQuantity]),
@@ -120,6 +124,7 @@ function decodeSnapshot(id, value) {
       sebouDate: String(data.d).slice(0, 10),
       message: cleanText(data.m, MESSAGE_MAX),
       hasAddress: data.a === 1,
+      deliveryGovernorate: data.a === 1 && typeof data.g === "string" ? data.g.slice(0, 40) : null,
       createdAt: data.c ?? null,
       updatedAt: data.u ?? data.c ?? null,
       items: cleanItems(
@@ -145,7 +150,8 @@ function mergeSnapshot(local, snapshot) {
       const shared = snapshot.items.find((entry) => entry.id === item.id);
       return shared ? { ...item, reservedQuantity: Math.min(item.quantity, Math.max(item.reservedQuantity, shared.reservedQuantity)) } : item;
     });
-    return { ...local, items };
+    // copies saved before the governorate was shared get it from the link
+    return { ...local, items, deliveryGovernorate: local.deliveryGovernorate ?? snapshot.deliveryGovernorate ?? null };
   }
   const items = snapshot.items.map((item) => {
     const old = local?.items.find((entry) => entry.id === item.id);
