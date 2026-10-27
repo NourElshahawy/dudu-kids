@@ -9,5 +9,5 @@ Disallow: /order
 Disallow: /gift-list/
 Allow: /gift-list/new
 
-# TODO: update with the real domain (same as SITE_URL in src/config/site.js)
+# same address as SITE_URL in src/config/site.js
 Sitemap: https://dudu-kids.vercel.app/sitemap.xml

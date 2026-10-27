@@ -34,8 +34,7 @@ app shows its own 404 for unknown paths) and caches the hashed files in `/assets
 
 ### Site address, share previews, SEO
 
-- **`SITE_URL`** in `src/config/site.js` is the one place for the public address (TODO: the real domain; the
-  Vercel URL for now). It fills the absolute URLs in `index.html` at build time (`vite.config.js`), the canonical
+- **`SITE_URL`** in `src/config/site.js` is the one place for the public address (https://dudu-kids.vercel.app). It fills the absolute URLs in `index.html` at build time (`vite.config.js`), the canonical
   links, `dist/sitemap.xml` and the gift list previews. Change it together with the `Sitemap:` line in
   `public/robots.txt`.
 - `index.html` has the default share tags (og / twitter, `/og/og-image.jpg`), icons and the web manifest.
@@ -135,7 +134,6 @@ Texts live in `src/locales/` (both files must have the same keys). Prices: `٤٥
 - [ ] **Legal review**: the privacy policy and terms (`locales`: `privacyPage`, `termsPage`) are a DRAFT — they need
       review by a lawyer before launch (Egypt's Personal Data Protection Law, Law 151 of 2020). Update
       `LEGAL_UPDATED` in `src/config/legal.js` whenever they change; add analytics / pixels to the privacy policy first
-- [ ] **Domain**: `SITE_URL` in `src/config/site.js` + the `Sitemap:` line in `public/robots.txt`
 
 - [ ] **Prices** — every price is a placeholder → `src/data/products.js`
 - [ ] **Sizes and stock** per product → `src/data/products.js`
