@@ -1,0 +1,25 @@
+/* the art is never mirrored: positions inside the figure stay left → right */
+.dudu-figure {
+  position: relative;
+  flex: none;
+  width: var(--figure-width, clamp(8rem, 22vw, 12rem));
+  direction: ltr;
+  animation: dudu-figure-float 4s ease-in-out infinite;
+}
+
+@keyframes dudu-figure-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+/* the balloon sits on top of the strings coming out of fly.webp */
+.dudu-figure-balloon {
+  position: relative;
+  width: 52%;
+  margin-left: 48%;
+  margin-bottom: -6%;
+  rotate: 6deg;
+  filter: drop-shadow(0 8px 12px rgb(74 59 92 / 0.15));
+}
+
+.dudu-figure-body { width: 100%; height: auto; }

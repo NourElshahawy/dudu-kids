@@ -1,0 +1,46 @@
+.contact-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.contact-layout > :first-child { flex: 2 1 22rem; min-width: 0; }
+.contact-layout > :last-child { flex: 1 1 16rem; min-width: 0; }
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.contact-form textarea { resize: vertical; }
+
+.contact-preview-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+}
+
+.contact-whatsapp {
+  width: 100%;
+  background: #25d366;
+  color: #0b3d20; /* dark green on WhatsApp green: 7.8:1 */
+}
+
+.contact-whatsapp:disabled { background: var(--tint-mint); color: var(--color-text-soft); }
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.contact-details dt {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+.contact-details dd {
+  margin: 0 0 var(--space-xs);
+  font-weight: 600;
+}

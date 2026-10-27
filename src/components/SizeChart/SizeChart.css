@@ -1,0 +1,43 @@
+.size-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  overflow-x: auto;
+}
+
+.size-chart table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+}
+
+.size-chart th,
+.size-chart td {
+  padding: 0.6em 0.9em;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.size-chart thead th {
+  background: var(--tint-lavender);
+  font-weight: 700;
+}
+
+.size-chart thead th:first-child { border-start-start-radius: var(--radius-sm); }
+.size-chart thead th:last-child { border-start-end-radius: var(--radius-sm); }
+
+.size-chart tbody th { font-weight: 600; }
+
+.size-chart tbody tr:nth-child(even) { background: rgb(241 233 248 / 0.4); }
+
+.size-chart-highlight th::after {
+  content: "•";
+  margin-inline-start: 0.4em;
+  color: var(--color-primary);
+}
+
+.size-chart-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+}

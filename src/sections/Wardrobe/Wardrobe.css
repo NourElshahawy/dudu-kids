@@ -1,0 +1,333 @@
+/* ===== Wardrobe: doors open, Dudu slides on the rod ===== */
+.wardrobe-section {
+  position: relative;
+  height: 600vh;
+}
+
+.wardrobe-scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #fbe9e1;
+}
+
+/* the room is drawn in "room units" and scaled by the camera */
+.wardrobe-room {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2000px;
+  height: 1000px;
+  transform-origin: 0 0;
+  direction: ltr;
+  will-change: transform; /* the camera moves and zooms it every frame */
+}
+
+.wardrobe-room > * { position: absolute; }
+
+.room-wall {
+  left: -2000px;
+  top: -1500px;
+  width: 6000px;
+  height: 2466px;
+  background:
+    radial-gradient(circle at 20px 20px, rgb(255 255 255 / 0.7) 5px, transparent 6px) 0 0 / 80px 80px,
+    repeating-linear-gradient(90deg, #fdeee6 0 50px, #fbe4da 50px 100px);
+}
+
+.room-floor {
+  left: -2000px;
+  top: 966px;
+  width: 6000px;
+  height: 1500px;
+  background: linear-gradient(#e9cfb3, #e2c3a2 40%);
+  border-top: 8px solid #d7b08a;
+}
+
+.room-rug {
+  left: 640px;
+  top: 940px;
+  width: 720px;
+  height: 70px;
+  border-radius: 50%;
+  background: #d7c3ea;
+  border: 6px solid #b98fd6;
+}
+
+.room-frame {
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 10px solid #e2b98c;
+  outline: 5px solid #b2662a;
+  border-radius: 18px;
+  background: #e6f2ff;
+}
+
+.room-frame img { width: 75%; }
+
+.wardrobe-body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wardrobe-glow {
+  position: absolute;
+  left: 30px;
+  top: 66px;
+  width: 500px;
+  height: 546px;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 50% 20%, rgb(255 236 190 / 0.85), transparent 70%);
+  pointer-events: none;
+}
+
+/* ---- jackets ---- */
+.hanging-jacket {
+  z-index: 0;
+  isolation: isolate;
+  transform-origin: 50% 0;
+  will-change: transform; /* swings and slides to the showcase */
+}
+
+.hanger {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 150px;
+  height: 60px;
+  translate: -50% 0;
+  overflow: visible;
+  z-index: 1;
+}
+
+.hanging-jacket .hanger { top: 0; }
+
+.hanging-jacket-button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  translate: 0 38px;
+}
+
+.hanging-jacket-button img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgb(74 59 92 / 0.2));
+  transition: scale 0.3s var(--ease-soft);
+  transform-origin: 50% 0;
+}
+
+.hanging-jacket-button:hover img { scale: 1.05; }
+
+.jacket-tag {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 12px 8px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.95);
+  box-shadow: 0 6px 14px rgb(74 59 92 / 0.15);
+  direction: rtl;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+.jacket-tag-name { font-size: 11px; font-weight: 600; color: var(--color-text); }
+.jacket-tag-price { font-size: 10px; font-weight: 600; color: #8a63b0; }
+
+.jacket-tag-add {
+  margin-top: 3px;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-lavender);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jacket-tag-add:hover { background: #a98bc4; }
+
+/* ---- showcase stand ---- */
+.showcase-stand {
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.showcase-stand > * { position: absolute; }
+
+.showcase-light {
+  left: -190px;
+  top: -40px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 244 214 / 0.95) 0%, rgb(255 244 214 / 0.5) 40%, transparent 70%);
+}
+
+.showcase-pole {
+  left: -4px;
+  top: 4px;
+  width: 8px;
+  height: 290px;
+  border-radius: 4px;
+  background: #e2b98c;
+  border: 3px solid #b2662a;
+}
+
+.showcase-base {
+  left: -70px;
+  top: 286px;
+  width: 140px;
+  height: 26px;
+  border-radius: 50%;
+  background: #d7c3ea;
+  border: 4px solid #b2662a;
+}
+
+/* ---- drawer + gift ---- */
+.drawer-inside { transform-origin: 50% 100%; }
+
+.drawer-front { transform-origin: 50% 100%; }
+
+.drawer-gift {
+  height: 150px;
+  pointer-events: none;
+}
+
+.drawer-gift img,
+.drawer-gift-top { position: absolute; }
+
+.drawer-gift-top {
+  inset: 0;
+  transform-origin: 0% 30%;
+}
+
+.drawer-gift-base { left: 0; top: 48px; width: 150px; }
+.drawer-gift-lid { left: -8px; top: 30px; width: 166px; }
+.drawer-gift-bow-left { left: 24px; top: -6px; width: 52px; }
+.drawer-gift-bow-right { left: 74px; top: -6px; width: 52px; }
+.drawer-gift-knot { left: 63px; top: 26px; width: 24px; }
+
+.gift-glow {
+  height: 150px;
+  pointer-events: none;
+}
+
+.gift-glow::before {
+  content: "";
+  position: absolute;
+  inset: -50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 240 200 / 0.9), transparent 65%);
+  animation: gift-glow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes gift-glow {
+  from { opacity: 0.5; scale: 0.9; }
+  to { opacity: 1; scale: 1.1; }
+}
+
+/* ---- doors (open in 3D) ---- */
+.wardrobe-door-left { transform-origin: 0 50%; }
+.wardrobe-door-right { transform-origin: 100% 50%; }
+
+/* ---- Dudu ---- */
+.wardrobe-dudu {
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.wardrobe-dudu-hang {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.wardrobe-dudu-hang img,
+.wardrobe-dudu-jump { position: absolute; max-width: none; }
+
+.wardrobe-dudu-hanger {
+  position: absolute;
+  left: 0;
+}
+
+/* ---- texts ---- */
+.wardrobe-intro {
+  position: absolute;
+  top: var(--header-space);
+  right: clamp(1rem, 5vw, 5rem);
+  max-width: min(30rem, 40vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  pointer-events: none;
+}
+
+.wardrobe-eyebrow { font-size: var(--text-sm); color: var(--color-text-soft); }
+.wardrobe-title { font-size: var(--text-2xl); color: var(--color-text); }
+.wardrobe-description { font-size: var(--text-base); color: var(--color-text-soft); }
+
+.wardrobe-outro {
+  position: absolute;
+  top: var(--header-space);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-text);
+  pointer-events: none;
+}
+
+.wardrobe-outro span { display: inline-block; }
+
+.wardrobe-outro {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.3em 1.2em;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.8);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 760px) {
+  .wardrobe-intro {
+    left: var(--space-sm);
+    right: var(--space-sm);
+    max-width: none;
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / 0.75);
+    backdrop-filter: blur(8px);
+    text-align: center;
+    align-items: center;
+  }
+}

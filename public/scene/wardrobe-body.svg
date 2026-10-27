@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 830">
+  <!-- feet -->
+  <rect x="34" y="800" width="44" height="28" rx="8" fill="#e2b98c" stroke="#b2662a" stroke-width="6"/>
+  <rect x="482" y="800" width="44" height="28" rx="8" fill="#e2b98c" stroke="#b2662a" stroke-width="6"/>
+  <!-- body -->
+  <rect x="6" y="36" width="548" height="772" rx="20" fill="#f6dfc2" stroke="#b2662a" stroke-width="8"/>
+  <!-- crown -->
+  <path d="M190 30 Q280 -14 370 30Z" fill="#f4b6c2" stroke="#b2662a" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="-4" y="18" width="568" height="38" rx="14" fill="#ecc9a1" stroke="#b2662a" stroke-width="7"/>
+  <!-- inside -->
+  <rect x="30" y="66" width="500" height="546" rx="10" fill="#fbeedd" stroke="#b2662a" stroke-width="6"/>
+  <g stroke="#f3dfc7" stroke-width="10">
+    <path d="M80 72V606M150 72V606M220 72V606M290 72V606M360 72V606M430 72V606M500 72V606"/>
+  </g>
+  <rect x="33" y="69" width="494" height="40" fill="#f0d9bd" opacity=".7"/>
+  <!-- rod -->
+  <rect x="44" y="96" width="14" height="30" rx="5" fill="#e8b86a" stroke="#b2662a" stroke-width="5"/>
+  <rect x="502" y="96" width="14" height="30" rx="5" fill="#e8b86a" stroke="#b2662a" stroke-width="5"/>
+  <path d="M50 110H510" stroke="#b2662a" stroke-width="16" stroke-linecap="round"/>
+  <path d="M50 110H510" stroke="#f0c77f" stroke-width="8" stroke-linecap="round"/>
+  <!-- shelf -->
+  <rect x="30" y="468" width="500" height="20" fill="#ecc9a1" stroke="#b2662a" stroke-width="6"/>
+  <!-- folded clothes on the shelf -->
+  <g stroke="#b2662a" stroke-width="5">
+    <rect x="70" y="580" width="120" height="28" rx="10" fill="#f4b6c2"/>
+    <rect x="76" y="554" width="108" height="28" rx="10" fill="#fdf3e4"/>
+    <rect x="72" y="528" width="116" height="28" rx="10" fill="#c3a6d8"/>
+    <rect x="222" y="580" width="120" height="28" rx="10" fill="#a9dcc6"/>
+    <rect x="226" y="554" width="112" height="28" rx="10" fill="#a9cdeb"/>
+    <rect x="374" y="580" width="120" height="28" rx="10" fill="#f8d3ae"/>
+    <rect x="378" y="554" width="112" height="28" rx="10" fill="#f4b6c2"/>
+    <rect x="374" y="528" width="120" height="28" rx="10" fill="#fdf3e4"/>
+    <rect x="382" y="502" width="104" height="28" rx="10" fill="#a9dcc6"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7">
+    <path d="M90 594h40M96 568h30M92 542h44M242 594h40M246 568h36M394 594h40M398 568h30M394 542h44M402 516h30"/>
+  </g>
+  <!-- drawer holes (fronts are separate) -->
+  <rect x="30" y="628" width="500" height="78" rx="10" fill="#b88a5e" stroke="#b2662a" stroke-width="6"/>
+  <rect x="30" y="716" width="500" height="78" rx="10" fill="#b88a5e" stroke="#b2662a" stroke-width="6"/>
+</svg>

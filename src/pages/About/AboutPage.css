@@ -1,0 +1,39 @@
+.about-promises {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the info-section list rule adds a start padding; promise cards don't need it */
+.info-section .about-promises { padding: 0; }
+
+.about-promise {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--tint-peach);
+}
+
+.about-promise:nth-child(2) { background: var(--tint-mint); }
+.about-promise:nth-child(3) { background: var(--tint-blue); }
+.about-promise:nth-child(4) { background: var(--tint-lavender); }
+
+.about-promise-icon { font-size: 1.6rem; }
+
+.about-promise-title { font-weight: 700; }
+
+.about-promise-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}

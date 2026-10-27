@@ -1,0 +1,72 @@
+import { useCallback, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { useCart } from "@/context/CartContext.jsx";
+import { useLanguage } from "@/context/LanguageContext.jsx";
+import { isSoldOut } from "@/utils/product.js";
+import { productImageProps } from "@/utils/image.js";
+import FavoriteButton from "@/components/FavoriteButton/FavoriteButton.jsx";
+import ProductPrice from "@/components/ProductPrice/ProductPrice.jsx";
+import QuickSizePicker from "@/components/QuickSizePicker/QuickSizePicker.jsx";
+import "./ProductCard.css";
+
+// two columns on phones, up to ~15rem per card on wide screens
+const CARD_SIZES = "(max-width: 600px) 45vw, 240px";
+
+// Quick add always adds a size: one size → straight in, several → a small picker on the card.
+export default function ProductCard({ product }) {
+  const { addToCart } = useCart();
+  const { t, localize } = useLanguage();
+  const imageRef = useRef(null);
+  const addButtonRef = useRef(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const name = localize(product.name);
+  const soldOut = isSoldOut(product);
+  const url = `/product/${product.slug}`;
+  const hasOneSize = product.sizes.length === 1;
+
+  const addSize = (size) => {
+    setPickerOpen(false);
+    addToCart(product, imageRef.current, { size });
+  };
+  const closePicker = useCallback(() => setPickerOpen(false), []);
+
+  const handleAddClick = () => {
+    if (hasOneSize) addSize(product.sizes[0]);
+    else setPickerOpen((open) => !open);
+  };
+
+  return (
+    <article className="product-card" data-category={product.category}>
+      <div className="product-card-media">
+        <Link to={url} tabIndex={-1} aria-hidden="true" className="product-card-image-link">
+          <img ref={imageRef} {...productImageProps(product.images[0], CARD_SIZES)} alt="" loading="lazy" decoding="async" />
+        </Link>
+        <FavoriteButton productId={product.id} productName={name} className="product-card-favorite" />
+        {soldOut && <span className="product-card-badge">{t("product.soldOut")}</span>}
+        {pickerOpen && (
+          <QuickSizePicker product={product} onPick={addSize} onClose={closePicker} toggleRef={addButtonRef} />
+        )}
+      </div>
+
+      <div className="product-card-info">
+        <h3 className="product-card-name">
+          <Link to={url}>{name}</Link>
+        </h3>
+        <ProductPrice price={product.price} compareAtPrice={product.compareAtPrice} />
+      </div>
+
+      <button
+        ref={addButtonRef}
+        type="button"
+        className="product-card-add"
+        onClick={handleAddClick}
+        disabled={soldOut}
+        aria-label={t("product.addNamedToCart", { name })}
+        aria-haspopup={hasOneSize ? undefined : "dialog"}
+        aria-expanded={hasOneSize ? undefined : pickerOpen}
+      >
+        <span aria-hidden="true">{pickerOpen ? "×" : "+"}</span>
+      </button>
+    </article>
+  );
+}

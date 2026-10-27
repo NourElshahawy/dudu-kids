@@ -1,0 +1,54 @@
+.account-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.account-title { font-size: var(--text-2xl); }
+
+.account-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.account-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.3em 1.1em;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.7);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-tab:hover { background: var(--color-surface); }
+
+/* NavLink marks the current tab */
+.account-tab[aria-current="page"] {
+  border-color: var(--color-primary);
+  background: var(--tint-lavender);
+}
+
+.account-logout {
+  margin-inline-start: auto;
+  color: var(--color-text-soft);
+}
+
+/* shared by the account pages */
+.account-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+}
+
+.account-card-title { font-size: var(--text-lg); }

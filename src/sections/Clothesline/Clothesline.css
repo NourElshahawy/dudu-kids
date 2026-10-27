@@ -1,0 +1,287 @@
+/* ===== Clothesline: Dudu walks on the laundry rope ===== */
+.clothesline-section {
+  position: relative;
+  height: 700vh;
+}
+
+.clothesline-scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(to bottom, var(--sky-morning-top), var(--sky-morning-bottom));
+}
+
+/* ---- far clouds (move slower than the world) ---- */
+.clothesline-clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.clothesline-clouds img {
+  position: absolute;
+  opacity: 0.75;
+}
+
+/* ---- the world that slides under the camera ---- */
+.clothesline-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  direction: ltr; /* positions are calculated left → right */
+  will-change: transform; /* the camera moves it every frame */
+}
+
+.balcony {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.clothesline-rope {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.clothesline-rope path {
+  fill: none;
+  stroke: var(--color-fur-outline);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- hanging clothes ---- */
+.hanging-item {
+  position: absolute;
+  top: 0;
+  will-change: transform; /* follows the rope every frame */
+}
+
+.hanging-garment {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: calc(var(--pin-height) * 0.12);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 0;
+  animation: garment-breeze 3.2s ease-in-out infinite alternate;
+}
+
+.hanging-garment img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgb(74 59 92 / 0.18));
+  transition: scale 0.3s var(--ease-soft);
+  transform-origin: 50% 0;
+}
+
+.hanging-garment:hover img,
+.hanging-garment:focus-visible img { scale: 1.05; }
+
+.hanging-garment:focus-visible { outline: 3px dashed var(--color-lavender); outline-offset: 6px; }
+
+@keyframes garment-breeze {
+  from { rotate: -1.6deg; }
+  to { rotate: 1.6deg; }
+}
+
+.garment-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 4px 12px rgb(74 59 92 / 0.1);
+  direction: rtl;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.garment-name {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.garment-price {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: #8a63b0;
+}
+
+.clothespin {
+  position: absolute;
+  top: calc(var(--pin-height) * -0.5);
+  height: var(--pin-height);
+  width: auto;
+  pointer-events: none;
+}
+
+.clothespin-right { left: 22%; rotate: 4deg; }
+.clothespin-left { right: 22%; rotate: -4deg; }
+
+/* ---- category signs ---- */
+.hanging-sign {
+  position: absolute;
+  top: 0;
+  translate: 0 -8%;
+  transform-origin: 50% 0;
+  animation: garment-breeze 2.6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hanging-sign img { width: 100%; height: auto; }
+
+.hanging-sign-text {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 40%;
+  bottom: 9%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+  line-height: 1.15;
+}
+
+.hanging-sign-name {
+  font-family: var(--font-heading);
+  font-size: clamp(0.85rem, 1.3vw, 1.3rem);
+  font-weight: 700;
+  color: #7a4a1e;
+}
+
+.hanging-sign-english {
+  font-size: clamp(0.6rem, 0.75vw, 0.8rem);
+  color: #a0703f;
+}
+
+/* ---- Dudu ---- */
+.walking-dudu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 60% 100%;
+  pointer-events: none;
+  will-change: transform; /* walks every frame */
+}
+
+.walking-dudu-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 60% 100%;
+}
+
+.walking-dudu-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.walking-dudu-strings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.walking-dudu-strings line {
+  stroke: #a0663a;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.walking-dudu-balloon {
+  position: absolute;
+  transform-origin: 50% 100%;
+  animation: walking-balloon-sway 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes walking-balloon-sway {
+  from { rotate: -6deg; }
+  to { rotate: 6deg; }
+}
+
+/* ---- texts ---- */
+.clothesline-intro {
+  position: absolute;
+  top: var(--header-space);
+  left: clamp(1rem, 5vw, 5rem);
+  max-width: min(34rem, 46vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  pointer-events: none;
+}
+
+.clothesline-eyebrow {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+.clothesline-title {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-2xl);
+  color: var(--color-text);
+}
+
+.clothesline-description {
+  max-width: 34ch;
+  font-size: var(--text-base);
+  color: var(--color-text-soft);
+}
+
+.clothesline-hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+.clothesline-outro {
+  position: absolute;
+  top: var(--header-space);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-text);
+  pointer-events: none;
+}
+
+/* ---- mobile ---- */
+@media (max-width: 760px) {
+  .clothesline-intro {
+    left: var(--space-sm);
+    right: var(--space-sm);
+    max-width: none;
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(8px);
+    text-align: center;
+    align-items: center;
+    z-index: 4;
+  }
+
+  .clothesline-description { font-size: var(--text-sm); }
+
+  .garment-tag { padding: 0.15rem 0.45rem; }
+}

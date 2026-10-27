@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360">
+  <defs>
+    <clipPath id="body"><path d="M30 110 Q250 180 470 110 L430 320 Q250 360 70 320 Z"/></clipPath>
+  </defs>
+  <path d="M30 110 Q250 180 470 110 L430 320 Q250 360 70 320 Z" fill="#e8c597"/>
+  <g clip-path="url(#body)" stroke="#d1a676" stroke-width="7" fill="none">
+    <path d="M0 175 Q250 230 500 175M0 225 Q250 280 500 225M0 275 Q250 330 500 275"/>
+    <path d="M90 100 V360M150 100 V360M210 100 V360M270 100 V360M330 100 V360M390 100 V360"/>
+  </g>
+  <path d="M30 110 Q250 180 470 110 L430 320 Q250 360 70 320 Z" fill="none" stroke="#b2662a" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M22 108 Q250 186 478 108" fill="none" stroke="#b2662a" stroke-width="22" stroke-linecap="round"/>
+  <path d="M22 108 Q250 186 478 108" fill="none" stroke="#f3d7b0" stroke-width="10" stroke-linecap="round"/>
+  <path d="M60 160 q-40 10 -36 50" fill="none" stroke="#b2662a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M440 160 q40 10 36 50" fill="none" stroke="#b2662a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M120 250 q12 -18 24 0 q12 18 24 0" fill="none" stroke="#f4b6c2" stroke-width="8" stroke-linecap="round"/>
+</svg>

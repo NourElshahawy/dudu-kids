@@ -1,0 +1,94 @@
+.product-gallery {
+  --gallery-tint: var(--tint-lavender);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.product-gallery[data-category="girls"] { --gallery-tint: var(--tint-peach); }
+.product-gallery[data-category="boys"] { --gallery-tint: var(--tint-blue); }
+
+/* a square that fits the page width and never takes more than 60% of the screen height */
+.product-gallery-main {
+  position: relative;
+  width: min(100%, 60vh);
+  width: min(100%, 60svh);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  padding: var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 45%, rgb(255 255 255 / 0.85), transparent 65%),
+    var(--gallery-tint);
+  cursor: zoom-in;
+}
+
+.product-gallery-main img {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-gallery-zoom-hint {
+  position: absolute;
+  bottom: var(--space-sm);
+  inset-inline-end: var(--space-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  font-size: 1.3rem;
+  box-shadow: var(--shadow-small);
+}
+
+.product-gallery-thumbs {
+  display: flex;
+  gap: var(--space-xs);
+  overflow-x: auto;
+}
+
+.product-gallery-thumb {
+  flex: 0 0 4.5rem;
+  aspect-ratio: 1;
+  padding: 0.3rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--gallery-tint);
+  cursor: pointer;
+}
+
+.product-gallery-thumb[aria-pressed="true"] { border-color: var(--color-primary); }
+
+.product-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---- big view in the modal ---- */
+.product-gallery-zoomed {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.product-gallery-zoomed img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  transition: scale 0.3s var(--ease-soft);
+}
+
+.product-gallery-zoomed-in { cursor: zoom-out; }
+.product-gallery-zoomed-in img { scale: 2.2; }

@@ -1,0 +1,34 @@
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+.breadcrumbs-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.breadcrumbs-item + .breadcrumbs-item::before {
+  content: "›";
+  font-size: 1.2em;
+}
+
+/* the arrow points the reading direction */
+:root[dir="rtl"] .breadcrumbs-item + .breadcrumbs-item::before { content: "‹"; }
+
+.breadcrumbs a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--color-lavender);
+}
+
+.breadcrumbs a:hover { color: var(--color-text); }
+
+.breadcrumbs [aria-current="page"] { color: var(--color-text); }

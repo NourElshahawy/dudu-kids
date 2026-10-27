@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#dff1ff" />
+    <link rel="icon" type="image/webp" href="/brand/logo-256.webp" />
+    <meta name="description" content="دودو كيدز: لبس أطفال ناعم ومريح من أول يوم، لحديثي الولادة والبنات والولاد، مع توصيل لكل مصر." />
+    <title>ملابس أطفال | دودو كيدز</title>
+    <script>
+      // apply the saved language before the first paint (same key as src/utils/storage.js)
+      try {
+        if (JSON.parse(localStorage.getItem("dudu:language")) === "en") {
+          document.documentElement.lang = "en";
+          document.documentElement.dir = "ltr";
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

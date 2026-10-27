@@ -1,0 +1,12 @@
+/* a real 2D grid: two columns on phones, as many as fit on wider screens */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(9.5rem, 40vw, 15rem)), 1fr));
+  gap: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+/* min-width: 0 so a card can never be stretched by its image's natural width */
+.product-grid > li { display: flex; min-width: 0; }
+.product-grid > li > * { flex: 1; min-width: 0; }

@@ -1,0 +1,57 @@
+.auth-card {
+  --figure-width: clamp(4.5rem, 14vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.auth-card-title { font-size: var(--text-xl); }
+
+.auth-card-text {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+/* the form itself reads from the start side, like every other form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  text-align: start;
+}
+
+.auth-form .button { width: 100%; min-height: 3.2rem; }
+
+.auth-error {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--tint-pink);
+  color: var(--color-error);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.auth-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+}
+
+.auth-card-footer {
+  font-size: var(--text-sm);
+}
+
+.auth-card-footer a {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

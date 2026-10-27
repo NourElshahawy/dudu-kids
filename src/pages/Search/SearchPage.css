@@ -1,0 +1,41 @@
+.search-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.search-title { font-size: var(--text-2xl); }
+
+.search-form {
+  display: flex;
+  gap: var(--space-xs);
+  width: min(100%, 40rem);
+  padding: 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-text);
+}
+
+.search-input:focus-visible {
+  outline: none; /* the whole pill shows focus instead */
+}
+
+.search-form:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.search-count {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}

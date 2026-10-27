@@ -1,0 +1,115 @@
+.site-footer {
+  position: relative;
+  padding-block: var(--space-xl) var(--space-md);
+  background: #231d45;
+  color: #d9d0ee;
+}
+
+/* soft cloud edge on top, continues the night sky */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 18px;
+  background: radial-gradient(circle at 20px -6px, #4b3d78 18px, transparent 19px) 0 0 / 40px 18px repeat-x;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.footer-brand {
+  flex: 1 1 16rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer-logo {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.footer-tagline {
+  max-width: 28ch;
+  font-size: var(--text-sm);
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.footer-social-link {
+  padding: 0.35em 0.9em;
+  border: 1px solid rgb(217 208 238 / 0.35);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  transition: background 0.25s var(--ease-soft);
+}
+
+.footer-social-link:hover { background: rgb(255 255 255 / 0.1); }
+
+.footer-column {
+  flex: 0 1 11rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer-column-title {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-sm);
+  transition: color 0.2s var(--ease-soft);
+}
+
+.footer-link:hover { color: var(--color-peach); }
+
+.footer-soon {
+  padding: 0.05em 0.5em;
+  border-radius: var(--radius-pill);
+  background: rgb(195 166 216 / 0.25);
+  color: var(--color-lavender);
+  font-size: 0.7rem;
+}
+
+.footer-bottom {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgb(217 208 238 / 0.15);
+  font-size: var(--text-xs);
+  color: #a99fc4;
+}
+
+@media (max-width: 760px) {
+  .footer-column { flex-basis: calc(50% - var(--space-lg)); }
+  /* the floating basket never covers the last lines of the page */
+  .site-footer-basket-room { padding-bottom: calc(var(--space-md) + var(--basket-clearance)); }
+}

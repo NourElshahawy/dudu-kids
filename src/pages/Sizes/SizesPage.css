@@ -1,0 +1,31 @@
+.measure-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.measure-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--tint-blue);
+  text-align: center;
+}
+
+.measure-illustration {
+  width: clamp(6rem, 24vw, 8rem);
+  height: auto;
+}
+
+.measure-card-title { font-size: var(--text-base); }
+
+.measure-card-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}

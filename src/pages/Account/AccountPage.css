@@ -1,0 +1,79 @@
+.account-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.account-overview > .account-card { flex: 1 1 20rem; min-width: 0; }
+
+.account-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.account-profile dt {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+.account-profile dd {
+  margin: 0 0 var(--space-xs);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.account-shortcuts {
+  flex: 1 1 20rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.account-shortcut {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+  transition: translate 0.25s var(--ease-soft), box-shadow 0.25s var(--ease-soft);
+}
+
+.account-shortcut:hover {
+  translate: 0 -2px;
+  box-shadow: var(--shadow-soft);
+}
+
+.account-shortcut-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--tint-lavender);
+  font-size: 1.4rem;
+}
+
+.account-shortcut-heart { color: var(--color-heart); }
+
+.account-shortcut-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-shortcut-title { font-weight: 700; }
+
+.account-shortcut-count {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+.account-mock-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+}

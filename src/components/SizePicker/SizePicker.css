@@ -1,0 +1,66 @@
+.size-picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.size-picker-title {
+  margin-bottom: var(--space-xs);
+  padding: 0;
+  font-weight: 600;
+}
+
+.size-picker-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.size-picker-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.size-picker-option > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.5rem;
+  min-height: 3rem;
+  padding: 0.3em 0.9em;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-soft), background 0.2s var(--ease-soft);
+}
+
+.size-picker-option input:checked + span {
+  border-color: var(--color-primary);
+  background: var(--tint-lavender);
+  font-weight: 700;
+}
+
+.size-picker-option input:focus-visible + span {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.size-picker-option input:disabled + span {
+  border-style: dashed;
+  color: var(--color-text-soft);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.size-picker-sold-out {
+  font-size: 0.7rem;
+  text-decoration: none;
+}
+
+.size-picker-invalid .size-picker-option > span { border-color: var(--color-error); }

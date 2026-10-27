@@ -1,0 +1,92 @@
+.not-found {
+  position: relative;
+  overflow: hidden;
+}
+
+/* clouds drifting behind Dudu (the art never mirrors, so left/right are physical) */
+.not-found-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.not-found-cloud {
+  position: absolute;
+  opacity: 0.85;
+  animation: not-found-drift 14s ease-in-out infinite alternate;
+}
+
+.not-found-cloud-1 { left: -6%; top: 22%; width: clamp(9rem, 30vw, 20rem); }
+.not-found-cloud-2 { right: -4%; top: 12%; width: clamp(7rem, 22vw, 14rem); animation-delay: -5s; }
+.not-found-cloud-3 { right: 18%; top: 68%; width: clamp(4rem, 10vw, 7rem); animation-delay: -9s; }
+
+.not-found-star {
+  position: absolute;
+  left: 22%;
+  top: 14%;
+  width: 1.6rem;
+  animation: not-found-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes not-found-drift {
+  from { translate: 0 0; }
+  to { translate: 2.5rem -0.6rem; }
+}
+
+@keyframes not-found-twinkle {
+  from { opacity: 0.3; scale: 0.8; }
+  to { opacity: 1; scale: 1.1; }
+}
+
+.not-found-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  max-width: 34rem;
+  padding-block: var(--space-md);
+  text-align: center;
+}
+
+.not-found-dudu {
+  --figure-width: clamp(8rem, 30vw, 12rem);
+  position: relative;
+  rotate: -6deg; /* a little lost, a little tilted */
+}
+
+.not-found-question {
+  position: absolute;
+  top: 45%;
+  inset-inline-start: -1.4rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  animation: not-found-wobble 2s ease-in-out infinite alternate;
+}
+
+@keyframes not-found-wobble {
+  from { rotate: -12deg; }
+  to { rotate: 12deg; }
+}
+
+.not-found-code {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-lavender);
+}
+
+.not-found-title { font-size: var(--text-2xl); }
+
+.not-found-text { color: var(--color-text-soft); }
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}

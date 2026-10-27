@@ -1,0 +1,64 @@
+/* ===== Floating laundry basket = the cart ===== */
+.laundry-basket {
+  position: fixed;
+  left: clamp(0.75rem, 3vw, 2.5rem);
+  bottom: var(--basket-bottom);
+  width: var(--basket-width);
+  aspect-ratio: 500 / 360;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 50;
+}
+
+.laundry-basket-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.laundry-basket-contents {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: -14%;
+  height: 52%;
+  display: flex;
+  justify-content: center;
+}
+
+.laundry-basket-contents img {
+  position: absolute;
+  height: 100%;
+  width: auto;
+}
+
+.laundry-basket-count {
+  position: absolute;
+  top: 2%;
+  right: 4%;
+  min-width: 1.8rem;
+  height: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.4rem;
+  border-radius: var(--radius-pill);
+  background: #8a63b0;
+  color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgb(74 59 92 / 0.25);
+}
+
+.falling-item {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 51;
+  pointer-events: none;
+  object-fit: contain;
+}
+

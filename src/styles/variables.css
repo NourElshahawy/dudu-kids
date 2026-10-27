@@ -1,0 +1,96 @@
+:root {
+  /* ---- brand colors (from the logo) ---- */
+  --color-lavender: #c3a6d8;
+  --color-pink: #f4b6c2;
+  --color-sky-blue: #a9cdeb;
+  --color-mint: #a9dcc6;
+  --color-peach: #f8d3ae;
+
+  --color-fur: #ffd4aa;
+  --color-fur-outline: #b2662a;
+  --color-overalls: #aaaad4;
+
+  /* ---- text ---- */
+  --color-text: #4a3b5c;
+  --color-text-soft: #7d6f8f;
+  --color-surface: #ffffff;
+
+  /* ---- actions (dark enough for white text: 5.6:1) ---- */
+  --color-primary: #7a55a3;
+  --color-primary-strong: #66448c;
+  --color-on-primary: #ffffff;
+  --color-focus: #7a55a3;
+
+  /* ---- soft backgrounds, one per balloon colour ---- */
+  --tint-lavender: #f1e9f8;
+  --tint-peach: #fdeedf;
+  --tint-blue: #e6f1fa;
+  --tint-mint: #e3f4ec;
+  --tint-pink: #fbe7eb;
+
+  /* ---- states ---- */
+  --color-heart: #e0637f;
+  --color-error: #b4234a;     /* 6:1 on white */
+  --color-success: #2f7a5b;   /* 5.2:1 on white */
+  --color-border: #e6dcef;
+  --color-backdrop: rgb(43 35 80 / 0.45);
+
+  /* ---- inner pages background (soft morning sky) ---- */
+  --page-background: linear-gradient(to bottom, #dff1ff, #f3e8fb 45%, #fff3d6);
+
+  /* ---- sky (the scroll story moves through these) ---- */
+  --sky-morning-top: #dff1ff;
+  --sky-morning-bottom: #fff3d6;
+  --sky-noon-top: #bfe3ff;
+  --sky-noon-bottom: #fff8e6;
+  --sky-sunset-top: #c9b6e6;
+  --sky-sunset-bottom: #f9c9d4;
+  --sky-night-top: #2b2350;
+  --sky-night-bottom: #5a4a8a;
+
+  /* ---- fonts ---- */
+  --font-heading: "Baloo Bhaijaan 2 Variable", "Readex Pro Variable", system-ui, sans-serif;
+  --font-body: "Readex Pro Variable", system-ui, sans-serif;
+
+  /* ---- font sizes ---- */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.2vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.6rem + 2vw, 3.5rem);
+  --text-3xl: clamp(2.75rem, 2rem + 3.5vw, 5.5rem);
+
+  /* ---- spacing ---- */
+  --space-2xs: clamp(0.25rem, 0.23rem + 0.1vw, 0.35rem);
+  --space-xs: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
+  --space-sm: clamp(0.75rem, 0.65rem + 0.5vw, 1.25rem);
+  --space-md: clamp(1rem, 0.85rem + 0.75vw, 1.75rem);
+  --space-lg: clamp(1.5rem, 1.2rem + 1.5vw, 3rem);
+  --space-xl: clamp(2rem, 1.5rem + 2.5vw, 4.5rem);
+  --space-2xl: clamp(3rem, 2rem + 5vw, 8rem);
+
+  /* ---- shape & motion ---- */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 30px rgb(74 59 92 / 0.12);
+  --shadow-small: 0 4px 12px rgb(74 59 92 / 0.08);
+  --shadow-lift: 0 16px 34px rgb(74 59 92 / 0.18);
+
+  /* ---- layers: basket 50, logo + menu balloon 60, open menu 70 ---- */
+  --z-overlay: 80;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --page-width: 1280px;
+
+  /* space kept free at the top for the logo + menu balloon */
+  --header-space: clamp(6rem, 14vh, 8.5rem);
+
+  /* floating laundry basket (bottom corner) and the room it needs under the last content:
+     its height (500:360 artwork) + the pieces sticking out of it (14%) + its distance from the edge */
+  --basket-width: clamp(6rem, 10vw, 9rem);
+  --basket-bottom: clamp(0.5rem, 3vh, 2rem);
+  --basket-clearance: calc(var(--basket-bottom) + var(--basket-width) * 0.72 * 1.14 + var(--space-xs));
+}

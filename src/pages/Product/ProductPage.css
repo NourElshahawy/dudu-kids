@@ -1,0 +1,105 @@
+.product-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.product-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-xl);
+}
+
+/* min-width: 0 — flex items may otherwise refuse to shrink below an image's
+   natural width (900px), which pushed the page wider than the phone */
+.product-layout > * { min-width: 0; }
+
+.product-layout > .product-gallery { flex: 1 1 22rem; }
+
+.product-info {
+  flex: 1 1 20rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.product-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.product-name { font-size: var(--text-2xl); }
+
+.product-error {
+  margin-top: calc(-1 * var(--space-xs));
+  color: var(--color-error);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.product-size-help {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.product-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.product-add {
+  flex: 1 1 12rem;
+  min-height: 3.25rem;
+  font-size: var(--text-lg);
+}
+
+.product-added {
+  min-height: 1.5em; /* keeps the layout still when the message appears */
+  margin-top: calc(-1 * var(--space-sm));
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.product-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.7);
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
+.product-notes a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.product-description {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.product-section-title { font-size: var(--text-lg); }
+
+.product-related {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000">
+  <defs>
+    <pattern id="bricks" width="80" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40H80M40 0V20M0 20H80M0 0V20M80 20V40" stroke="#ecc9a6" stroke-width="2" fill="none" opacity=".55"/>
+    </pattern>
+  </defs>
+  <!-- wall -->
+  <rect x="0" y="0" width="470" height="1000" fill="#f8dfc4"/>
+  <rect x="0" y="0" width="470" height="1000" fill="url(#bricks)"/>
+  <rect x="455" y="0" width="22" height="1000" fill="#efcca9"/>
+  <!-- balcony door frame -->
+  <rect x="70" y="150" width="320" height="520" rx="24" fill="#fff4e8" stroke="#b2662a" stroke-width="8"/>
+  <rect x="96" y="176" width="268" height="494" rx="10" fill="#6f5a8f"/>
+  <!-- shutters (شيش) -->
+  <g stroke="#b2662a" stroke-width="7">
+    <rect x="96" y="176" width="134" height="494" rx="8" fill="#c3a6d8"/>
+    <rect x="230" y="176" width="134" height="494" rx="8" fill="#c3a6d8"/>
+  </g>
+  <g stroke="#a98bc4" stroke-width="5" stroke-linecap="round">
+    <path d="M118 210H208M118 240H208M118 270H208M118 300H208M118 330H208M118 360H208M118 390H208M118 420H208"/>
+    <path d="M252 210H342M252 240H342M252 270H342M252 300H342M252 330H342M252 360H342M252 390H342M252 420H342"/>
+    <path d="M118 470H208M118 500H208M118 530H208M118 560H208M118 590H208M118 620H208"/>
+    <path d="M252 470H342M252 500H342M252 530H342M252 560H342M252 590H342M252 620H342"/>
+  </g>
+  <circle cx="218" cy="440" r="7" fill="#b2662a"/><circle cx="242" cy="440" r="7" fill="#b2662a"/>
+  <!-- arch top -->
+  <path d="M60 150 Q230 70 400 150" fill="#f3c9d4" stroke="#b2662a" stroke-width="8" stroke-linejoin="round"/>
+  <!-- slab -->
+  <path d="M0 668 H560 Q590 668 590 690 V712 Q590 730 560 730 H0Z" fill="#e9cdb0" stroke="#b2662a" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M0 730 H540 L520 760 H0Z" fill="#d9b796" stroke="#b2662a" stroke-width="7" stroke-linejoin="round"/>
+  <!-- plant pot -->
+  <path d="M88 600 h96 l-12 70 h-72z" fill="#f4b6a0" stroke="#b2662a" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="80" y="588" width="112" height="22" rx="8" fill="#f8c7b3" stroke="#b2662a" stroke-width="7"/>
+  <g fill="#a9dcc6" stroke="#5f9c82" stroke-width="5">
+    <ellipse cx="112" cy="560" rx="18" ry="36" transform="rotate(-25 112 560)"/>
+    <ellipse cx="160" cy="556" rx="18" ry="36" transform="rotate(25 160 556)"/>
+    <ellipse cx="136" cy="540" rx="18" ry="42"/>
+  </g>
+  <circle cx="136" cy="500" r="13" fill="#f4b6c2" stroke="#b2662a" stroke-width="5"/>
+  <!-- railing -->
+  <g stroke="#7d6a9a" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M10 470 H570"/>
+    <path d="M10 500 H570" stroke-width="5"/>
+    <path d="M40 470V668M110 500V668M180 500V668M250 470V668M320 500V668M390 500V668M460 470V668M560 470V668"/>
+    <path d="M110 560 q35 -40 70 0 q-35 40 -70 0" stroke-width="6"/>
+    <path d="M320 560 q35 -40 70 0 q-35 40 -70 0" stroke-width="6"/>
+    <path d="M250 600 q-26 -30 0 -56 q26 26 0 56" stroke-width="6"/>
+    <path d="M460 600 q-26 -30 0 -56 q26 26 0 56" stroke-width="6"/>
+  </g>
+  <!-- clothesline bracket (where the rope is tied) -->
+  <g stroke="#7d6a9a" stroke-linecap="round">
+    <path d="M560 668 V380" stroke-width="12"/>
+    <path d="M520 400 H600" stroke-width="12"/>
+  </g>
+  <circle cx="592" cy="400" r="10" fill="#fff" stroke="#7d6a9a" stroke-width="6"/>
+</svg>

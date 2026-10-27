@@ -1,0 +1,119 @@
+/* ===== Night: the day ends, Dudu sleeps on a cloud ===== */
+.night-section {
+  position: relative;
+  height: 260vh;
+}
+
+.night-scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.night-stars,
+.night-clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.night-stars img {
+  position: absolute;
+  animation: night-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes night-twinkle {
+  from { opacity: 0.35; scale: 0.8; }
+  to { opacity: 1; scale: 1.1; }
+}
+
+.night-moon {
+  position: absolute;
+  top: clamp(1.5rem, 8vh, 4rem);
+  left: clamp(1rem, 10vw, 9rem);
+  width: clamp(5rem, 11vw, 9rem);
+}
+
+.night-cloud { position: absolute; }
+
+/* ---- Dudu + text ---- */
+.night-content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.night-dudu {
+  width: min(19rem, 60vw, 38svh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.night-dudu-figure {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 880 / 1035;
+  z-index: 1;
+  animation: night-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes night-breathe {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3%; }
+}
+
+.night-dudu-figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.night-dudu-zzz {
+  transform-origin: 80% 15%;
+  animation: night-zzz 2.8s ease-in-out infinite;
+}
+
+@keyframes night-zzz {
+  0% { opacity: 0; translate: -2% 4%; }
+  30%, 70% { opacity: 1; }
+  100% { opacity: 0; translate: 2% -4%; }
+}
+
+.night-dudu-cloud {
+  width: 120%;
+  margin-top: -22%;
+  filter: brightness(0.92);
+}
+
+.night-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.night-title {
+  font-size: var(--text-3xl);
+  color: #fdfbff;
+}
+
+.night-description {
+  max-width: 36ch;
+  font-size: var(--text-lg);
+  color: #d9d0ee;
+}
+
+@media (max-width: 760px) {
+  .night-title { font-size: var(--text-2xl); }
+  .night-description { font-size: var(--text-base); }
+}

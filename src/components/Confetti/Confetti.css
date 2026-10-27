@@ -1,0 +1,22 @@
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti img {
+  position: absolute;
+  top: -40px;
+  animation: confetti-drop 4s linear infinite;
+}
+
+@keyframes confetti-drop {
+  from { translate: 0 0; rotate: 0deg; }
+  to { translate: 30px 110vh; rotate: 540deg; }
+}
+
+/* reduced motion: no falling pieces at all */
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+}

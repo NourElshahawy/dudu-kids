@@ -1,0 +1,27 @@
+# dependencies
+node_modules
+
+# build output (Vercel builds it from source)
+dist
+dist-ssr
+
+# environment variables — keys never go into git (Supabase keys will live here)
+.env
+.env.*
+!.env.example
+
+# Vercel CLI
+.vercel
+
+# logs
+*.log
+npm-debug.log*
+
+# editors and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+desktop.ini
+*.local

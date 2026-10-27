@@ -1,0 +1,93 @@
+import { lazy } from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import { LanguageProvider } from "@/context/LanguageContext.jsx";
+import SiteLayout from "@/components/Layout/SiteLayout.jsx";
+import Home from "@/pages/Home/Home.jsx";
+import RequireAuth from "@/components/RequireAuth/RequireAuth.jsx";
+
+// every page except home is loaded on demand
+const ComingSoon = lazy(() => import("@/pages/ComingSoon/ComingSoon.jsx"));
+const NotFound = lazy(() => import("@/pages/NotFound/NotFound.jsx"));
+const ShopPage = lazy(() => import("@/pages/Shop/ShopPage.jsx"));
+const ProductPage = lazy(() => import("@/pages/Product/ProductPage.jsx"));
+const SearchPage = lazy(() => import("@/pages/Search/SearchPage.jsx"));
+const FavoritesPage = lazy(() => import("@/pages/Favorites/FavoritesPage.jsx"));
+const CartPage = lazy(() => import("@/pages/Cart/CartPage.jsx"));
+const CheckoutPage = lazy(() => import("@/pages/Checkout/CheckoutPage.jsx"));
+const OrderSuccessPage = lazy(() => import("@/pages/OrderSuccess/OrderSuccessPage.jsx"));
+const LoginPage = lazy(() => import("@/pages/Account/LoginPage.jsx"));
+const RegisterPage = lazy(() => import("@/pages/Account/RegisterPage.jsx"));
+const AccountPage = lazy(() => import("@/pages/Account/AccountPage.jsx"));
+const OrdersPage = lazy(() => import("@/pages/Account/OrdersPage.jsx"));
+const AddressesPage = lazy(() => import("@/pages/Account/AddressesPage.jsx"));
+const SizesPage = lazy(() => import("@/pages/Sizes/SizesPage.jsx"));
+const ShippingPage = lazy(() => import("@/pages/Shipping/ShippingPage.jsx"));
+const ReturnsPage = lazy(() => import("@/pages/Returns/ReturnsPage.jsx"));
+const ContactPage = lazy(() => import("@/pages/Contact/ContactPage.jsx"));
+const AboutPage = lazy(() => import("@/pages/About/AboutPage.jsx"));
+const FaqPage = lazy(() => import("@/pages/Faq/FaqPage.jsx"));
+
+// placeholder until the page is built in its phase (pageKey = locales "pages.<key>")
+const soon = (pageKey) => <ComingSoon key={pageKey} pageKey={pageKey} />;
+
+const router = createBrowserRouter([
+  {
+    element: <SiteLayout />,
+    children: [
+      { index: true, element: <Home /> },
+
+      // shop
+      { path: "shop", element: <ShopPage /> },
+      { path: "shop/:category", element: <ShopPage /> },
+      { path: "product/:slug", element: <ProductPage /> },
+      { path: "search", element: <SearchPage /> },
+      { path: "favorites", element: <FavoritesPage /> },
+
+      // cart & checkout
+      { path: "cart", element: <CartPage /> },
+      { path: "checkout", element: <CheckoutPage /> },
+      { path: "order/success", element: <OrderSuccessPage /> },
+
+      // account
+      { path: "account/login", element: <LoginPage /> },
+      { path: "account/register", element: <RegisterPage /> },
+      {
+        element: <RequireAuth />, // logged-in customers only
+        children: [
+          { path: "account", element: <AccountPage /> },
+          { path: "account/orders", element: <OrdersPage /> },
+          { path: "account/addresses", element: <AddressesPage /> },
+        ],
+      },
+
+      // help & info
+      { path: "sizes", element: <SizesPage /> },
+      { path: "shipping", element: <ShippingPage /> },
+      { path: "returns", element: <ReturnsPage /> },
+      { path: "contact", element: <ContactPage /> },
+      { path: "about", element: <AboutPage /> },
+      { path: "faq", element: <FaqPage /> },
+
+      // the dudu features
+      { path: "dress-dudu", element: soon("dressDudu") },
+      { path: "grow-with-dudu", element: soon("growWithDudu") },
+      { path: "gift-list/new", element: soon("giftListNew") },
+      { path: "gift-list/:id", element: soon("giftList") },
+      { path: "dudu-again", element: soon("duduAgain") },
+
+      { path: "*", element: <NotFound /> },
+    ],
+  },
+]);
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      {/* Framer Motion skips movement when the visitor asks for reduced motion */}
+      <MotionConfig reducedMotion="user">
+        <RouterProvider router={router} />
+      </MotionConfig>
+    </LanguageProvider>
+  );
+}

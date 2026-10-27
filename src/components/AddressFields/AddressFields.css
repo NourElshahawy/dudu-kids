@@ -1,0 +1,18 @@
+.address-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.address-fields-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.address-fields-row > * { flex: 1 1 6rem; }
+
+/* phones: building on its own row, floor + apartment side by side */
+@media (max-width: 520px) {
+  .address-fields-row > :first-child { flex-basis: 100%; }
+}
