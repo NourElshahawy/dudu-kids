@@ -41,8 +41,8 @@ function OrderCard({ order, governorateName, sizeLabel }) {
 
         <div className="order-card-details">
           <ul className="order-card-items">
-            {order.items.map((item) => (
-              <li key={`${item.productId}-${item.size}`}>
+            {order.items.map((item, index) => (
+              <li key={`${item.productId}-${item.size}-${index}`}>
                 <Link to={`/product/${item.slug}`}>{localize(item.name)}</Link>
                 <span className="order-card-item-meta">
                   {sizeLabel(item.size)} × {formatNumber(item.quantity)}
@@ -51,9 +51,13 @@ function OrderCard({ order, governorateName, sizeLabel }) {
               </li>
             ))}
           </ul>
-          <OrderTotals subtotal={order.subtotal} shippingFee={order.shippingFee} />
+          <OrderTotals
+            subtotal={order.subtotal}
+            shippingFee={order.shippingFee}
+            shippingHint={order.address ? undefined : t("giftList.checkout.shippingLater")}
+          />
           <p className="order-card-address">
-            🚚 {addressLine(order.address, governorateName(order.address.governorate), t)}
+            🚚 {order.address ? addressLine(order.address, governorateName(order.address.governorate), t) : t("giftList.checkout.toParent")}
           </p>
           <p className="order-card-address">💳 {t(`checkout.payment.${order.payment}.name`)}</p>
         </div>

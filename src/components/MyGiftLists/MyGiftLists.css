@@ -1,0 +1,65 @@
+.my-gift-lists {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+}
+
+.my-gift-lists-compact {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--tint-mint);
+  box-shadow: none;
+}
+
+.my-gift-lists-title {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.my-gift-lists-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: 0;
+  list-style: none;
+}
+
+.my-gift-lists-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 2.75rem;
+  padding: 0.4rem var(--space-xs);
+  border-radius: var(--radius-md);
+  transition: background 0.2s var(--ease-soft);
+}
+
+.my-gift-lists-link:hover { background: rgb(195 166 216 / 0.18); }
+
+.my-gift-lists-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.my-gift-lists-name {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.my-gift-lists-meta,
+.my-gift-lists-empty,
+.my-gift-lists-note {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.my-gift-lists-note { font-size: var(--text-xs); }
+
+.my-gift-lists-new { align-self: flex-start; }

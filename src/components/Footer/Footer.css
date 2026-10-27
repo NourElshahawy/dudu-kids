@@ -131,15 +131,34 @@
   }
 }
 
-.footer-credit-phone {
-  display: inline-block;
-  color: #d9d0ee;
+/* the credit line: one link to the developer's WhatsApp, quiet next to the shop's brand */
+.footer-credit {
+  color: #c9bfe0;
   text-decoration: underline;
-  text-underline-offset: 0.25em;
-  transition: color 0.2s var(--ease-soft);
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: color 0.25s var(--ease-soft), text-decoration-color 0.25s var(--ease-soft);
 }
 
-.footer-credit-phone:hover { color: var(--color-peach); }
+.footer-credit:hover,
+.footer-credit:focus-visible {
+  color: #e6def5;
+  text-decoration-color: rgb(248 211 174 / 0.6);
+}
+
+.footer-credit-name {
+  color: var(--color-peach);
+  font-weight: 600;
+}
+
+.footer-credit-icon {
+  display: inline-block;
+  filter: drop-shadow(0 0 4px rgb(248 211 174 / 0.55));
+  transition: filter 0.3s var(--ease-soft);
+}
+
+.footer-credit:hover .footer-credit-icon,
+.footer-credit:focus-visible .footer-credit-icon { filter: drop-shadow(0 0 7px rgb(248 211 174 / 0.9)); }
 
 @media (max-width: 760px) {
   .footer-bottom { flex-direction: column; }

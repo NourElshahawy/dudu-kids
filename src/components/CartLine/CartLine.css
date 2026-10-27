@@ -95,3 +95,14 @@
   font-weight: 700;
   white-space: nowrap;
 }
+
+/* a gift from a "لستة السبوع" */
+.cart-line-gift {
+  align-self: flex-start;
+  padding: 0.1em 0.7em;
+  border-radius: var(--radius-pill);
+  background: var(--tint-mint);
+  color: var(--color-success);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}

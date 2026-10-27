@@ -134,11 +134,19 @@ function ProductDetails({ product }) {
             {added && t("product.added")}
           </p>
 
-          {product.dressAnchor && (
-            <Link to={`/dress-dudu?wear=${encodeURIComponent(product.id)}`} className="button button-secondary product-dress-dudu">
-              {t("product.dressDudu")}
+          <div className="product-extras">
+            {product.dressAnchor && (
+              <Link to={`/dress-dudu?wear=${encodeURIComponent(product.id)}`} className="button button-secondary">
+                {t("product.dressDudu")}
+              </Link>
+            )}
+            <Link
+              to={`/gift-list/new?product=${encodeURIComponent(product.id)}${size ? `&size=${encodeURIComponent(size)}` : ""}`}
+              className="button button-secondary"
+            >
+              {t("product.addToGiftList")}
             </Link>
-          )}
+          </div>
 
           <ul className="product-notes">
             <li>

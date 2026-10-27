@@ -9,13 +9,12 @@ import "./Footer.css";
 // the features that make dudu kids different (soon = still being built in phase 6)
 const SERVICE_LINKS = [
   { labelKey: "nav.dressDudu", to: "/dress-dudu" },
-  { labelKey: "nav.giftList", to: "/gift-list/new", soon: true },
+  { labelKey: "nav.giftList", to: "/gift-list/new" },
   { labelKey: "nav.growWithDudu", to: "/grow-with-dudu", soon: true },
   { labelKey: "nav.duduAgain", to: "/dudu-again", soon: true },
 ];
 
-// who built the site (the number opens WhatsApp)
-const DEVELOPER_PHONE = "01065801252";
+// who built the site: the credit line opens their WhatsApp with a ready message
 const DEVELOPER_WHATSAPP = "https://wa.me/201065801252";
 
 const HELP_LINKS = [
@@ -101,16 +100,14 @@ export default function Footer() {
           © {year} <span lang="en">dudu kids</span>. {t("footer.rights")}
         </p>
         <p>
-          {t("footer.credit")} ·{" "}
           <a
-            href={DEVELOPER_WHATSAPP}
-            className="footer-credit-phone"
-            dir="ltr"
+            href={`${DEVELOPER_WHATSAPP}?text=${encodeURIComponent(t("footer.creditMessage"))}`}
+            className="footer-credit"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${t("footer.creditWhatsapp")}: ${DEVELOPER_PHONE}`}
           >
-            {DEVELOPER_PHONE}
+            {t("footer.creditLead")} <span className="footer-credit-name">{t("footer.creditName")}</span>{" "}
+            <span className="footer-credit-icon" aria-hidden="true">💬</span>
           </a>
         </p>
       </div>

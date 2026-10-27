@@ -3,6 +3,7 @@ import { useLanguage } from "@/context/LanguageContext.jsx";
 import { getSizes } from "@/services/catalog.js";
 import useAsync from "@/hooks/useAsync.js";
 import { smallImage } from "@/utils/image.js";
+import { giftTagText } from "@/utils/giftList.js";
 import OrderTotals from "@/components/OrderTotals/OrderTotals.jsx";
 
 /** Order summary next to the checkout form */
@@ -28,6 +29,7 @@ export default function CheckoutSummary({ items, subtotal, shippingFee, shipping
             <span className="checkout-summary-text">
               <span className="checkout-summary-name">{localize(item.product.name)}</span>
               <span className="checkout-summary-size">{t("product.size")}: {sizeLabel(item.size)}</span>
+              {item.gift && <span className="checkout-summary-gift">🎁 {giftTagText(item.gift, t)}</span>}
             </span>
             {item.product.price != null && (
               <span className="checkout-summary-price">{formatPrice(item.product.price * item.quantity)}</span>

@@ -60,8 +60,11 @@
   gap: var(--space-2xs) var(--space-md);
 }
 
-.product-dress-dudu {
-  align-self: flex-start;
+/* "لبّسيها لدودو" + "ضيفيها للستة السبوع" */
+.product-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
   margin-top: calc(-1 * var(--space-xs));
 }
 

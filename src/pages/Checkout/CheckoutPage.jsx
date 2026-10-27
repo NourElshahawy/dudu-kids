@@ -6,10 +6,12 @@ import { useLanguage } from "@/context/LanguageContext.jsx";
 import { getGovernorates } from "@/services/shipping.js";
 import { createOrder } from "@/services/orders.js";
 import { getAddresses } from "@/services/addresses.js";
+import { getGiftList } from "@/services/giftLists.js";
 import useAsync from "@/hooks/useAsync.js";
 import useForm from "@/hooks/useForm.js";
 import usePageTitle from "@/hooks/usePageTitle.js";
 import { normalizeEgyptianPhone } from "@/utils/validation.js";
+import { giftListTitle } from "@/utils/giftList.js";
 import DuduMessage from "@/components/DuduMessage/DuduMessage.jsx";
 import FormField from "@/components/FormField/FormField.jsx";
 import AddressFields from "@/components/AddressFields/AddressFields.jsx";
@@ -55,7 +57,19 @@ export default function CheckoutPage() {
   const navigate = useNavigate();
   const governorates = useAsync(getGovernorates);
   const savedAddresses = useAsync(() => (user ? getAddresses(user.id) : Promise.resolve([])), [user?.id]);
-  const form = useForm(INITIAL_VALUES, validateCheckout);
+
+  // gifts from a "لستة السبوع": the list's address can be used (never shown) when they all come from one list
+  const giftItems = items.filter((item) => item.gift);
+  const hasGifts = giftItems.length > 0;
+  const giftListIds = [...new Set(giftItems.map((item) => item.gift.listId))];
+  const singleListId = giftListIds.length === 1 ? giftListIds[0] : null;
+  const giftList = useAsync(() => (singleListId ? getGiftList(singleListId) : Promise.resolve(null)), [singleListId]);
+  const canSendToParent = Boolean(giftList.data?.hasAddress);
+
+  const form = useForm(INITIAL_VALUES, (values) =>
+    validateCheckout(values, { hasGifts, sendToParent: canSendToParent && values.delivery === "parent" })
+  );
+  const sendToParent = hasGifts && canSendToParent && form.values.delivery === "parent";
   const [placing, setPlacing] = useState(false);
   usePageTitle("pages.checkout");
 
@@ -69,7 +83,7 @@ export default function CheckoutPage() {
     if (defaultAddress) form.fillEmpty(addressToValues(defaultAddress));
   }, [savedAddresses.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const governorate = governorates.data?.find((entry) => entry.key === form.values.governorate);
+  const governorate = sendToParent ? null : governorates.data?.find((entry) => entry.key === form.values.governorate);
   const shippingFee = governorate?.fee;
   const deliveryHint = governorate
     ? t("checkout.deliveryDays", { from: formatNumber(governorate.days[0]), to: formatNumber(governorate.days[1]) })
@@ -104,10 +118,17 @@ export default function CheckoutPage() {
     setPlacing(true);
     const order = await createOrder({
       userId: user?.id ?? null,
-      customer: { name: values.name.trim(), phone: normalizeEgyptianPhone(values.phone), email: values.email.trim() || null },
-      address: cleanAddress(values),
+      customer: {
+        name: values.name.trim(),
+        phone: normalizeEgyptianPhone(values.phone),
+        email: values.email.trim() || null,
+        giverName: hasGifts ? values.giverName.trim() : null,
+      },
+      // to the list's address: the shop looks it up from the list (the giver never sees it)
+      address: sendToParent ? null : cleanAddress(values),
+      deliverTo: sendToParent ? { type: "gift-list", listId: singleListId } : { type: "address" },
       payment: values.payment,
-      items: items.map(({ product, size, quantity }) => ({
+      items: items.map(({ product, size, quantity, gift }) => ({
         productId: product.id,
         slug: product.slug,
         name: product.name,
@@ -115,10 +136,12 @@ export default function CheckoutPage() {
         size,
         quantity,
         price: product.price,
+        gift: gift ? { listId: gift.listId, itemId: gift.itemId, babyName: gift.babyName, parentName: gift.parentName } : null,
       })),
       subtotal,
-      shippingFee,
-      total: subtotal + shippingFee,
+      // the list's address: the fee is confirmed on the phone call
+      shippingFee: shippingFee ?? null,
+      total: shippingFee == null ? null : subtotal + shippingFee,
     });
     clearCart();
     navigate(`/order/success?order=${order.id}`, { replace: true });
@@ -145,14 +168,43 @@ export default function CheckoutPage() {
               <FormField label={t("checkout.email")} name="email" error={form.error("email")} optional>
                 <input {...form.field("email")} type="email" autoComplete="email" dir="ltr" maxLength={120} />
               </FormField>
+              {hasGifts && (
+                <FormField label={t("giftList.checkout.giverName")} name="giverName" error={form.error("giverName")} hint={t("giftList.checkout.giverHint")}>
+                  <input {...form.field("giverName")} type="text" maxLength={40} />
+                </FormField>
+              )}
             </fieldset>
 
             <fieldset className="checkout-section">
               <legend className="checkout-section-title">{t("checkout.addressTitle")}</legend>
-              {savedAddresses.data?.length > 0 && (
-                <SavedAddressPicker addresses={savedAddresses.data} onChoose={(address) => form.assign(addressToValues(address))} />
+              {hasGifts && canSendToParent && (
+                <div className="checkout-gift-delivery" role="radiogroup" aria-label={t("giftList.checkout.deliveryTitle")}>
+                  {["parent", "mine"].map((choice) => (
+                    <label key={choice} className="checkout-gift-delivery-option">
+                      <input
+                        type="radio"
+                        name="delivery"
+                        value={choice}
+                        checked={form.values.delivery === choice}
+                        onChange={() => form.setValue("delivery", choice)}
+                      />
+                      <span>{choice === "parent" ? t("giftList.checkout.toParent") : t("giftList.checkout.toMe")}</span>
+                    </label>
+                  ))}
+                </div>
               )}
-              <AddressFields form={form} />
+              {sendToParent ? (
+                <p className="checkout-note">
+                  {t("giftList.checkout.toParentNote", { list: giftListTitle(giftList.data, t) })}
+                </p>
+              ) : (
+                <>
+                  {savedAddresses.data?.length > 0 && (
+                    <SavedAddressPicker addresses={savedAddresses.data} onChoose={(address) => form.assign(addressToValues(address))} />
+                  )}
+                  <AddressFields form={form} />
+                </>
+              )}
             </fieldset>
 
             <fieldset className="checkout-section">
@@ -171,7 +223,7 @@ export default function CheckoutPage() {
             items={items}
             subtotal={subtotal}
             shippingFee={shippingFee}
-            shippingHint={t("checkout.chooseGovernorateForShipping")}
+            shippingHint={t(sendToParent ? "giftList.checkout.shippingLater" : "checkout.chooseGovernorateForShipping")}
             deliveryHint={deliveryHint}
           />
         </div>

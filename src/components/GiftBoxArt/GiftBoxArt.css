@@ -1,0 +1,18 @@
+/* positions as in the wardrobe drawer (150 x 160 units) */
+.gift-box-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 150 / 160;
+  direction: ltr;
+}
+
+.gift-box-art img {
+  position: absolute;
+  max-width: none;
+}
+
+.gift-box-art-base { left: 0; top: 30%; width: 100%; }
+.gift-box-art-lid { left: -5.3%; top: 18.75%; width: 110.7%; }
+.gift-box-art-bow-left { left: 16%; top: -3.75%; width: 34.7%; }
+.gift-box-art-bow-right { left: 49.3%; top: -3.75%; width: 34.7%; }
+.gift-box-art-knot { left: 42%; top: 16.25%; width: 16%; }

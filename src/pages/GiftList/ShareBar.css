@@ -1,0 +1,38 @@
+.share-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--tint-mint);
+  text-align: center;
+}
+
+.share-bar-title {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.share-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+/* WhatsApp green, dark enough for white text */
+.share-bar-whatsapp {
+  background: #1d7d4f;
+  color: #ffffff;
+}
+
+.share-bar-whatsapp:hover { background: #166640; }
+
+.share-bar-status {
+  min-height: 1.5em;
+  color: var(--color-success);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}

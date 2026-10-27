@@ -34,7 +34,7 @@ const DREAMS = [
   { key: "dress", labelKey: "home.night.dreams.dress", to: "/dress-dudu", Drawing: JacketThumbnail },
   { key: "grow", labelKey: "home.night.dreams.grow", to: "/grow-with-dudu", Drawing: HeightRuler, soon: true },
   { key: "again", labelKey: "home.night.dreams.again", to: "/dudu-again", Drawing: FoldedClothes, soon: true },
-  { key: "giftList", labelKey: "home.night.dreams.giftList", to: "/gift-list/new", Drawing: GiftBox, soon: true },
+  { key: "giftList", labelKey: "home.night.dreams.giftList", to: "/gift-list/new", Drawing: GiftBox },
 ];
 
 // The sky / moon / Dudu keep the scroll distance they had before the dreams were added

@@ -6,6 +6,7 @@ import { getAddresses } from "@/services/addresses.js";
 import useAsync from "@/hooks/useAsync.js";
 import usePageTitle from "@/hooks/usePageTitle.js";
 import AccountLayout from "@/components/AccountLayout/AccountLayout.jsx";
+import MyGiftLists from "@/components/MyGiftLists/MyGiftLists.jsx";
 import "./AccountPage.css";
 
 export default function AccountPage() {
@@ -55,6 +56,8 @@ export default function AccountPage() {
           </Link>
         </div>
       </div>
+
+      <MyGiftLists />
 
       <p className="account-mock-note">{t("auth.mockNote")}</p>
     </AccountLayout>

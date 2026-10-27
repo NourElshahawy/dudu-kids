@@ -1,0 +1,114 @@
+.gift-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* ---- category chips ---- */
+.gift-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-xs);
+}
+
+.gift-picker-chip {
+  min-height: 2.75rem;
+  padding: 0.4em 1.1em;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gift-picker-chip[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--tint-lavender);
+  color: var(--color-primary-strong);
+}
+
+/* ---- cards: two per row on phones, more on wider screens ---- */
+.gift-picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.gift-picker-card {
+  flex: 0 1 calc(50% - var(--space-sm) / 2);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-xs);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+}
+
+@media (min-width: 761px) {
+  .gift-picker-card { flex-basis: calc((100% - 3 * var(--space-sm)) / 4); }
+}
+
+.gift-picker-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: var(--tint-lavender);
+}
+
+.gift-picker-card[data-category="girls"] .gift-picker-image { background: var(--tint-peach); }
+.gift-picker-card[data-category="boys"] .gift-picker-image { background: var(--tint-blue); }
+
+.gift-picker-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.gift-picker-name {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.gift-picker-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.gift-picker-size select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.gift-picker-controls .quantity-stepper { align-self: center; }
+
+.gift-picker-add {
+  min-height: 2.75rem;
+  padding-inline: 0.8em;
+  font-size: var(--text-sm);
+}
+
+.gift-picker-in-list,
+.gift-picker-sold-out {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+.gift-picker-in-list { color: var(--color-success); }
+.gift-picker-sold-out { color: var(--color-text-soft); }

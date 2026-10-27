@@ -1,0 +1,47 @@
+.gift-details-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.gift-details-fields textarea { resize: vertical; }
+
+.gift-details-preview {
+  padding: 0.4em 0.9em;
+  border-radius: var(--radius-md);
+  background: var(--tint-lavender);
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.gift-details-preview strong { color: var(--color-text); }
+
+.gift-details-address-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--tint-mint);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gift-details-address-toggle input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.3rem;
+  accent-color: var(--color-primary);
+}
+
+.gift-details-address-toggle span {
+  display: flex;
+  flex-direction: column;
+}
+
+.gift-details-address-toggle small {
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}

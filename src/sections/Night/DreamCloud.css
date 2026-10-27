@@ -154,19 +154,5 @@
   line-height: 1.5;
 }
 
-/* ---- the gift box, built from the scene pieces (positions as in the wardrobe drawer) ---- */
-.dream-gift {
-  position: relative;
-  display: block;
-  height: 100%;
-  aspect-ratio: 150 / 160;
-  direction: ltr;
-}
-
-.dream-gift img { position: absolute; }
-
-.dream-gift-base { left: 0; top: 30%; width: 100%; }
-.dream-gift-lid { left: -5.3%; top: 18.75%; width: 110.7%; }
-.dream-gift-bow-left { left: 16%; top: -3.75%; width: 34.7%; }
-.dream-gift-bow-right { left: 49.3%; top: -3.75%; width: 34.7%; }
-.dream-gift-knot { left: 42%; top: 16.25%; width: 16%; }
+/* ---- the gift box (GiftBoxArt) fills the picture height ---- */
+.dream-gift { height: 100%; }

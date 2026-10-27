@@ -11,22 +11,28 @@ const CartContext = createContext(null);
 // pieces from the home story have no size yet; this caps their quantity until one is chosen
 const MAX_WITHOUT_SIZE = 10;
 
-// one line per product + size; size is null for pieces added from the home story
-const itemKey = (productId, size) => `${productId}:${size ?? "none"}`;
+// one line per product + size; size is null for pieces added from the home story.
+// A gift from a "لستة السبوع" is its own line: gift = { listId, itemId, max, babyName, parentName }
+// (max = how many the list still needs when it was added).
+const itemKey = (productId, size, gift) =>
+  `${productId}:${size ?? "none"}${gift ? `:gift:${gift.listId}:${gift.itemId}` : ""}`;
 
-export const maxQuantity = (item) => (item.size ? item.product.stock[item.size] ?? 0 : MAX_WITHOUT_SIZE);
+export const maxQuantity = (item) => {
+  const stock = item.size ? item.product.stock[item.size] ?? 0 : MAX_WITHOUT_SIZE;
+  return item.gift ? Math.min(stock, item.gift.max) : stock;
+};
 
-function addItem(items, { product, size, quantity }) {
-  const key = itemKey(product.id, size);
+function addItem(items, { product, size, quantity, gift = null }) {
+  const key = itemKey(product.id, size, gift);
   const existing = items.find((item) => item.key === key);
-  const limit = maxQuantity({ product, size });
+  const limit = maxQuantity({ product, size, gift });
   if (limit <= 0) return items;
 
   if (existing) {
     const total = Math.min(existing.quantity + quantity, limit);
     return items.map((item) => (item.key === key ? { ...item, quantity: total } : item));
   }
-  return [...items, { key, product, size, quantity: Math.min(quantity, limit) }];
+  return [...items, { key, product, size, quantity: Math.min(quantity, limit), gift }];
 }
 
 // One basket for the whole site: any page can drop a product into it
@@ -47,7 +53,7 @@ export function CartProvider({ children }) {
       const byId = new Map(products.map((product) => [product.id, product]));
       const restored = lines
         .filter((line) => byId.has(line.productId))
-        .reduce((list, line) => addItem(list, { product: byId.get(line.productId), size: line.size ?? null, quantity: line.quantity }), []);
+        .reduce((list, line) => addItem(list, { product: byId.get(line.productId), size: line.size ?? null, quantity: line.quantity, gift: line.gift ?? null }), []);
       setItems((current) => current.reduce(addItem, restored));
       setReady(true);
     })();
@@ -58,16 +64,17 @@ export function CartProvider({ children }) {
 
   useEffect(() => {
     if (!ready) return;
-    saveCartLines(items.map((item) => ({ productId: item.product.id, size: item.size, quantity: item.quantity })));
+    saveCartLines(items.map((item) => ({ productId: item.product.id, size: item.size, quantity: item.quantity, gift: item.gift ?? null })));
   }, [items, ready]);
 
   /**
    * addToCart(product, element) — the piece falls from `element` into the basket (no size: home story).
    * addToCart(product, element, { size, quantity }) — product page and quick add.
+   * addToCart(product, element, { size, quantity, gift }) — a gift from a "لستة السبوع".
    */
-  const addToCart = useCallback((product, fromElement, { size = null, quantity = 1 } = {}) => {
+  const addToCart = useCallback((product, fromElement, { size = null, quantity = 1, gift = null } = {}) => {
     if (!fromElement || !basketRef.current) {
-      setItems((current) => addItem(current, { product, size, quantity }));
+      setItems((current) => addItem(current, { product, size, quantity, gift }));
       return;
     }
 
@@ -81,6 +88,7 @@ export function CartProvider({ children }) {
         product,
         size,
         quantity,
+        gift,
         from: { x: from.left, y: from.top, width: from.width, height: from.height },
         to: { x: basket.left + basket.width / 2, y: basket.top + basket.height * 0.35 },
       },

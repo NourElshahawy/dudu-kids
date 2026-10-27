@@ -5,6 +5,7 @@ import { getSizes } from "@/services/catalog.js";
 import useAsync from "@/hooks/useAsync.js";
 import { isSizeInStock } from "@/utils/product.js";
 import { smallImage } from "@/utils/image.js";
+import { giftTagText } from "@/utils/giftList.js";
 import QuantityStepper from "@/components/QuantityStepper/QuantityStepper.jsx";
 import "./CartLine.css";
 
@@ -30,6 +31,12 @@ export default function CartLine({ item, onNavigate }) {
           <Link to={url} className="cart-line-name" onClick={onNavigate}>{name}</Link>
           {product.price != null && <p className="cart-line-total">{formatPrice(product.price * quantity)}</p>}
         </div>
+
+        {item.gift && (
+          <p className="cart-line-gift">
+            <span aria-hidden="true">🎁</span> {giftTagText(item.gift, t)}
+          </p>
+        )}
 
         {size ? (
           <p className="cart-line-size">{t("product.size")}: {sizeLabel(size)}</p>

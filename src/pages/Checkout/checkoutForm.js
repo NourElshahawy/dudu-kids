@@ -6,6 +6,9 @@ export const INITIAL_VALUES = {
   name: "",
   phone: "",
   email: "",
+  // gifts from a "لستة السبوع": who the gift is from + where it goes ("parent" = the list's address)
+  giverName: "",
+  delivery: "parent",
   // address
   ...EMPTY_ADDRESS,
   // payment
@@ -22,13 +25,17 @@ export const PAYMENT_METHODS = [
 
 // which fields belong to each step (for the progress at the top)
 export const STEPS = [
-  { key: "contact", fields: ["name", "phone", "email"] },
+  { key: "contact", fields: ["name", "phone", "email", "giverName"] },
   { key: "address", fields: ADDRESS_FIELDS },
   { key: "payment", fields: ["payment"] },
 ];
 
-/** Returns { field: "locale.key" } for every invalid field. */
-export function validateCheckout(values) {
+/**
+ * Returns { field: "locale.key" } for every invalid field.
+ * hasGifts: the basket has gifts from a list (the giver's name is required)
+ * sendToParent: they go to the list's saved address (no address to fill in)
+ */
+export function validateCheckout(values, { hasGifts = false, sendToParent = false } = {}) {
   const errors = {};
   // keeps the first problem found for each field
   const set = (field, message) => {
@@ -39,7 +46,8 @@ export function validateCheckout(values) {
   set("phone", phoneError(values.phone));
   set("email", emailError(values.email, { optional: true }));
 
-  Object.entries(validateAddress(values)).forEach(([field, message]) => set(field, message));
+  if (hasGifts) set("giverName", nameError(values.giverName));
+  if (!sendToParent) Object.entries(validateAddress(values)).forEach(([field, message]) => set(field, message));
 
   set("payment", values.payment ? null : "validation.payment");
   return errors;

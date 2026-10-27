@@ -1,0 +1,151 @@
+.gift-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 48rem;
+}
+
+.gift-list-created,
+.gift-list-preview-note {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-weight: 600;
+}
+
+.gift-list-created { background: var(--tint-mint); color: var(--color-success); }
+
+.gift-list-preview-note { background: var(--tint-peach); }
+
+.gift-list-preview-note a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---- the gifts ---- */
+.gift-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.gift-list-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.gift-list-section-title { font-size: var(--text-xl); }
+
+.gift-list-section-count {
+  color: var(--color-text-soft);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.gift-list-subtitle {
+  margin-top: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+
+.gift-list-hint { color: var(--color-text-soft); font-size: var(--text-sm); }
+
+.gift-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- كله / لسه متاح ---- */
+.gift-list-filter {
+  display: flex;
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+}
+
+.gift-list-filter button {
+  min-height: 2.5rem;
+  padding: 0.3em 1em;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gift-list-filter button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ---- owner ---- */
+.gift-list-editing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.gift-list-editing-actions,
+.gift-list-owner-actions,
+.gift-list-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.gift-list-editing-actions { justify-content: flex-end; }
+
+.gift-list-modal-actions {
+  justify-content: flex-end;
+  margin-top: var(--space-sm);
+}
+
+.gift-list-text-button,
+.gift-list-delete {
+  min-height: 2.75rem;
+  padding: 0 0.4rem;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.gift-list-text-button { color: var(--color-primary); }
+
+.gift-list-delete {
+  margin-inline-start: auto;
+  color: var(--color-error);
+}
+
+.gift-list-delete-confirm {
+  background: var(--color-error);
+  color: #ffffff;
+}
+
+.gift-list-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* development only: reminds us that reservations don't sync between devices yet */
+.gift-list-dev-note {
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+}

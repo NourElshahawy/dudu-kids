@@ -1,0 +1,50 @@
+.gift-list-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.gift-list-header-box {
+  width: clamp(5rem, 16vw, 7.5rem);
+  margin-bottom: var(--space-xs);
+  animation: gift-list-box-wiggle 3.2s ease-in-out infinite;
+}
+
+@keyframes gift-list-box-wiggle {
+  0%, 80%, 100% { rotate: 0deg; }
+  85% { rotate: -4deg; }
+  90% { rotate: 4deg; }
+  95% { rotate: -2deg; }
+}
+
+.gift-list-header-title { font-size: var(--text-2xl); }
+
+.gift-list-header-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs) var(--space-xs);
+  color: var(--color-text-soft);
+}
+
+.gift-list-header-countdown {
+  padding: 0.15em 0.8em;
+  border-radius: var(--radius-pill);
+  background: var(--tint-peach);
+  color: #9a5a1e;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.gift-list-header-message {
+  max-width: 34ch;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.7);
+  color: var(--color-text);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}

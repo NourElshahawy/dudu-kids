@@ -1,4 +1,6 @@
 // Small drawings inside Dudu's dream clouds (brand colours, same outline as the scene artwork)
+import GiftBoxArt from "@/components/GiftBoxArt/GiftBoxArt.jsx";
+
 const OUTLINE = "#b2662a";
 
 /** "I'm growing so fast": a height ruler with a little star on top */
@@ -46,15 +48,7 @@ export function FoldedClothes() {
 
 /** "The sebou' list": the gift box from the scene, built from the same pieces */
 export function GiftBox() {
-  return (
-    <span className="dream-gift" aria-hidden="true">
-      <img src="/scene/gift-box-base.svg" alt="" className="dream-gift-base" />
-      <img src="/scene/gift-box-lid.svg" alt="" className="dream-gift-lid" />
-      <img src="/scene/gift-bow-left.svg" alt="" className="dream-gift-bow-left" />
-      <img src="/scene/gift-bow-right.svg" alt="" className="dream-gift-bow-right" />
-      <img src="/scene/gift-bow-knot.svg" alt="" className="dream-gift-knot" />
-    </span>
-  );
+  return <GiftBoxArt className="dream-gift" />;
 }
 
 /** "Dress me!": a jacket thumbnail */
