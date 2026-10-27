@@ -141,3 +141,54 @@
   justify-content: center;
   gap: var(--space-xs);
 }
+
+/* ---- small card: clothes the child has outgrown → دودو تاني ---- */
+.order-success-again {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--tint-mint);
+  box-shadow: var(--shadow-small);
+}
+
+.order-success-again-balloon {
+  flex: none;
+  width: clamp(2.25rem, 6vw, 3rem);
+  height: auto;
+}
+
+.order-success-again-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.order-success-again-title {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.order-success-again-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.order-success-again-soon {
+  padding: 0.05em 0.5em;
+  border-radius: var(--radius-pill);
+  background: rgb(195 166 216 / 0.3);
+  color: #7d5fa0;
+  font-size: 0.7rem;
+  text-decoration: none;
+}

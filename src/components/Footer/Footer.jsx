@@ -14,6 +14,10 @@ const SERVICE_LINKS = [
   { labelKey: "nav.duduAgain", to: "/dudu-again", soon: true },
 ];
 
+// who built the site (the number opens WhatsApp)
+const DEVELOPER_PHONE = "01065801252";
+const DEVELOPER_WHATSAPP = "https://wa.me/201065801252";
+
 const HELP_LINKS = [
   { labelKey: "footer.sizes", to: "/sizes" },
   { labelKey: "footer.shipping", to: "/shipping" },
@@ -67,7 +71,9 @@ export default function Footer() {
     <footer className={`site-footer ${isBasketHidden(pathname) ? "" : "site-footer-basket-room"}`}>
       <div className="page-container footer-content">
         <div className="footer-brand">
-          <p className="footer-logo" lang="en">dudu kids</p>
+          <Link to="/" className="footer-logo" aria-label={t("nav.logoLabel")}>
+            <img src="/brand/logo-256.webp" alt="dudu kids" width="256" height="248" loading="lazy" />
+          </Link>
           <p className="footer-tagline">{t("footer.tagline")}</p>
           <div className="footer-social">
             {SOCIAL_LINKS.map((social) =>
@@ -93,6 +99,19 @@ export default function Footer() {
       <div className="page-container footer-bottom">
         <p>
           © {year} <span lang="en">dudu kids</span>. {t("footer.rights")}
+        </p>
+        <p>
+          {t("footer.credit")} ·{" "}
+          <a
+            href={DEVELOPER_WHATSAPP}
+            className="footer-credit-phone"
+            dir="ltr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${t("footer.creditWhatsapp")}: ${DEVELOPER_PHONE}`}
+          >
+            {DEVELOPER_PHONE}
+          </a>
         </p>
       </div>
     </footer>

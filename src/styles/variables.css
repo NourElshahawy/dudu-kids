@@ -85,6 +85,12 @@
 
   --page-width: 1280px;
 
+  /* fixed logo (top-left); the account + favourites buttons sit right next to it */
+  --logo-top: clamp(0.6rem, 2vh, 1.1rem);
+  --logo-left: clamp(0.6rem, 2vw, 1.5rem);
+  --logo-width: clamp(4.8rem, 8vw, 7.2rem);
+  --header-button-size: 2.75rem; /* 44px touch target */
+
   /* space kept free at the top for the logo + menu balloon */
   --header-space: clamp(6rem, 14vh, 8.5rem);
 

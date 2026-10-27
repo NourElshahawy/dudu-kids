@@ -183,7 +183,9 @@ export default function GiftScene({ width, height, progress }) {
 
         <motion.div className="gift-text-block gift-panel" style={{ opacity: panelOpacity, pointerEvents: panelPointer }}>
           <p className="gift-eyebrow">{t("home.gift.panelEyebrow")}</p>
-          <h2 className="gift-title">{t("home.gift.panelTitle")}</h2>
+          <h2 className="gift-title">
+            <Link to="/shop/gifts" className="gift-title-link">{t("home.gift.panelTitle")}</Link>
+          </h2>
           <p className="gift-description">
             {t("common.pieces", { count: formatNumber(giftProducts.length) })}
             {total != null && <> · {formatPrice(total)}</>}

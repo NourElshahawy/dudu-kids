@@ -30,12 +30,23 @@
   gap: var(--space-xs);
 }
 
+/* the real logo in a white rounded card, like the one in the corner */
 .footer-logo {
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1;
+  display: block;
+  width: clamp(5.5rem, 9vw, 7.5rem);
+  padding: 0.3rem;
+  border-radius: 1.4rem;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.25);
+  transition: scale 0.3s var(--ease-soft);
+}
+
+.footer-logo:hover { scale: 1.04; }
+
+.footer-logo img {
+  width: 100%;
+  height: auto;
+  border-radius: 1.1rem;
 }
 
 .footer-tagline {
@@ -101,6 +112,10 @@
 }
 
 .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-md);
   margin-top: var(--space-lg);
   padding-top: var(--space-sm);
   border-top: 1px solid rgb(217 208 238 / 0.15);
@@ -108,7 +123,26 @@
   color: #a99fc4;
 }
 
+/* wide screens: the bottom row starts after the floating basket (it sits bottom-left) */
+@media (min-width: 761px) {
+  .site-footer-basket-room .footer-bottom {
+    /* basket's right edge − the container's left edge (0 when the screen is wide enough) */
+    padding-left: max(0px, calc(clamp(0.75rem, 3vw, 2.5rem) + var(--basket-width) - (100vw - min(100vw - 2 * var(--space-md), var(--page-width))) / 2 + var(--space-sm)));
+  }
+}
+
+.footer-credit-phone {
+  display: inline-block;
+  color: #d9d0ee;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s var(--ease-soft);
+}
+
+.footer-credit-phone:hover { color: var(--color-peach); }
+
 @media (max-width: 760px) {
+  .footer-bottom { flex-direction: column; }
   .footer-column { flex-basis: calc(50% - var(--space-lg)); }
   /* the floating basket never covers the last lines of the page */
   .site-footer-basket-room { padding-bottom: calc(var(--space-md) + var(--basket-clearance)); }

@@ -51,13 +51,15 @@ export default function DressDuduPage() {
   const anchorOf = useCallback((product) => overrides[product.id] ?? product.dressAnchor, [overrides]);
   const pieces = wornPieces(outfit);
 
-  // ---- keep the outfit across reloads ----
+  // ---- keep the outfit across reloads; ?wear=<product id> (from a product page) puts that piece on too ----
+  const wearId = searchParams.get("wear");
   useEffect(() => {
     let active = true;
     (async () => {
       const ids = await loadOutfitIds();
-      const found = await getProductsByIds(SLOTS.map((slot) => ids[slot]).filter(Boolean));
+      const found = await getProductsByIds([...SLOTS.map((slot) => ids[slot]).filter(Boolean), ...(wearId ? [wearId] : [])]);
       if (!active) return;
+      // the worn piece comes last, so it replaces whatever was in its slot
       setOutfit(found.filter((product) => product.dressAnchor).reduce(dress, EMPTY_OUTFIT));
       setRestored(true);
     })();
@@ -65,7 +67,7 @@ export default function DressDuduPage() {
       active = false;
       clearTimeout(happyTimer.current);
     };
-  }, []);
+  }, [wearId]);
 
   useEffect(() => {
     if (restored) saveOutfitIds(toIds(outfit));

@@ -1,4 +1,5 @@
 import { motion, useSpring, useTransform } from "framer-motion";
+import { Link } from "react-router-dom";
 import { products } from "@/data/products.js";
 import { useCart } from "@/context/CartContext.jsx";
 import { useLanguage } from "@/context/LanguageContext.jsx";
@@ -64,6 +65,8 @@ export default function WardrobeScene({ width, height, progress }) {
   // ---- texts ----
   const introOpacity = useTransform(progress, [0, TIMING.doorsStart], [1, 0]);
   const outroOpacity = useTransform(progress, [TIMING.lidCloseStart, TIMING.lidCloseEnd], [0, 1]);
+  // the title link can only be clicked while the intro is still visible
+  const introPointer = useTransform(introOpacity, (value) => (value > 0.3 ? "auto" : "none"));
 
   const hangWidth = DUDU_HANG.height * DUDU_HANG.ratio;
   const jumpWidth = DUDU_JUMP.height * DUDU_JUMP.ratio;
@@ -190,7 +193,11 @@ export default function WardrobeScene({ width, height, progress }) {
 
       <motion.div className="wardrobe-intro" style={{ opacity: introOpacity }}>
         <p className="wardrobe-eyebrow">{t("home.wardrobe.eyebrow")}</p>
-        <h2 className="wardrobe-title">{t("home.wardrobe.title")}</h2>
+        <h2 className="wardrobe-title">
+          <motion.span className="wardrobe-title-motion" style={{ pointerEvents: introPointer }}>
+            <Link to="/shop?tag=jackets" className="wardrobe-title-link">{t("home.wardrobe.title")}</Link>
+          </motion.span>
+        </h2>
         <p className="wardrobe-description">{t("home.wardrobe.description")}</p>
       </motion.div>
 

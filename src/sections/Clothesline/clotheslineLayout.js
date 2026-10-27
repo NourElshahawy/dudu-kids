@@ -43,7 +43,7 @@ export function buildLayout(width, height) {
   // right → left: sign, its products, next sign ...
   const groups = ["newborn", "girls", "boys"];
   const sequence = groups.flatMap((category) => [
-    { type: "sign", key: `sign-${category}`, label: categoryName(category) },
+    { type: "sign", key: `sign-${category}`, category, label: categoryName(category) },
     ...products
       .filter((product) => product.homeSection === "clothesline" && product.category === category)
       .map((product) => ({ type: "item", key: product.id, product })),

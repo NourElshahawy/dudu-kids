@@ -1,0 +1,124 @@
+/* ===== Good night + shop shortcuts (after the night sky, before the footer) ===== */
+.night-goodnight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-xl) var(--space-md) var(--space-2xl);
+  /* same colour as the bottom of the night sky and the footer's cloud edge */
+  background: #4b3d78;
+}
+
+.night-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.night-title {
+  font-size: var(--text-3xl);
+  color: #fdfbff;
+}
+
+.night-description {
+  max-width: 36ch;
+  font-size: var(--text-lg);
+  color: #d9d0ee;
+}
+
+.night-shortcuts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.night-shop-all {
+  min-height: 3.25rem;
+  padding-inline: 2em;
+  font-size: var(--text-lg);
+}
+
+/* ---- small category balloons (same artwork as the menu) ---- */
+.night-balloons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.night-balloon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(4.75rem, 9vw, 6.5rem);
+  border-radius: var(--radius-md);
+}
+
+.night-balloon:focus-visible {
+  outline: 3px dashed #f4effb;
+  outline-offset: 4px;
+}
+
+.night-balloon-body {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 8px 14px rgb(20 14 48 / 0.35));
+  transition: scale 0.3s var(--ease-soft);
+  animation: night-balloon-bob 3s ease-in-out infinite alternate;
+}
+
+.night-balloon:hover .night-balloon-body,
+.night-balloon:focus-visible .night-balloon-body { scale: 1.08; }
+
+@keyframes night-balloon-bob {
+  from { rotate: -4deg; translate: 0 0; }
+  to { rotate: 4deg; translate: 0 -7px; }
+}
+
+.night-balloon-body img { width: 100%; height: auto; }
+
+.night-balloon-label {
+  position: absolute;
+  inset: 16% 8% 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.night-balloon-name {
+  font-family: var(--font-heading);
+  font-size: clamp(0.72rem, 0.68rem + 0.25vw, 0.95rem);
+  font-weight: 700;
+  color: #4a3b5c;
+}
+
+.night-balloon-subtitle {
+  font-size: clamp(0.58rem, 0.56rem + 0.12vw, 0.7rem);
+  color: #6e5f80;
+}
+
+.night-balloon-string {
+  width: 10px;
+  height: clamp(1.75rem, 4vh, 2.5rem);
+  margin-top: -3px;
+  overflow: visible;
+}
+
+.night-balloon-string path {
+  fill: none;
+  stroke: #d9c4a8;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (max-width: 760px) {
+  .night-title { font-size: var(--text-2xl); }
+  .night-description { font-size: var(--text-base); }
+}

@@ -117,9 +117,12 @@ function ProductDetails({ product }) {
             <p id="size-error" className="product-error" role="alert">{t("product.chooseSizeFirst")}</p>
           )}
 
-          <button type="button" className="product-size-help" onClick={() => setSizeChartOpen(true)}>
-            {t("product.sizeHelp")}
-          </button>
+          <div className="product-help-links">
+            <button type="button" className="product-size-help" onClick={() => setSizeChartOpen(true)}>
+              {t("product.sizeHelp")}
+            </button>
+            <Link to="/grow-with-dudu" className="product-size-help">{t("product.growHelp")}</Link>
+          </div>
 
           <div className="product-buy">
             <QuantityStepper value={quantity} onChange={setQuantity} max={maxQuantity} />
@@ -130,6 +133,12 @@ function ProductDetails({ product }) {
           <p className="product-added" role="status">
             {added && t("product.added")}
           </p>
+
+          {product.dressAnchor && (
+            <Link to={`/dress-dudu?wear=${encodeURIComponent(product.id)}`} className="button button-secondary product-dress-dudu">
+              {t("product.dressDudu")}
+            </Link>
+          )}
 
           <ul className="product-notes">
             <li>

@@ -1,7 +1,10 @@
 /* ===== Night: the day ends, Dudu sleeps on a cloud ===== */
-.night-section {
+.night-section { position: relative; }
+
+/* the sticky night sky; longer than before so the dreams have time to rise */
+.night-story {
   position: relative;
-  height: 260vh;
+  height: 400vh;
 }
 
 .night-scene {
@@ -38,7 +41,7 @@
 
 .night-cloud { position: absolute; }
 
-/* ---- Dudu + text ---- */
+/* ---- dreams + Dudu ---- */
 .night-content {
   position: relative;
   height: 100%;
@@ -46,8 +49,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-md);
-  padding: var(--space-lg) var(--space-md);
+  justify-content: safe center;
+  gap: clamp(0.25rem, 1.5svh, var(--space-sm));
+  padding: var(--header-space) var(--space-md) var(--space-md);
 }
 
 .night-dudu {
@@ -94,26 +98,43 @@
   filter: brightness(0.92);
 }
 
-.night-text {
+/* ---- Dudu's dreams: above his head, never on top of him ---- */
+/* wide screens: one arc (the outer clouds sit lower), dots point to the middle */
+.night-dreams {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-xs);
-  text-align: center;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vw, 2.5rem);
+  width: min(100%, 56rem);
 }
 
-.night-title {
-  font-size: var(--text-3xl);
-  color: #fdfbff;
-}
+.night-dreams > .dream { width: clamp(8.5rem, 13vw, 11.5rem); }
 
-.night-description {
-  max-width: 36ch;
-  font-size: var(--text-lg);
-  color: #d9d0ee;
-}
+.night-dreams > .dream:first-child,
+.night-dreams > .dream:last-child { margin-top: clamp(1.5rem, 5svh, 3rem); }
 
+/* Dudu is in the middle: the first half of the row trails its dots towards the end, the second half towards the start */
+.night-dreams > .dream:nth-child(-n + 2) .dream-dots { --dots-align: flex-start; --dot-start: 0.7rem; --dot-end: 0rem; }
+.night-dreams > .dream:nth-child(n + 3) .dream-dots { --dots-align: flex-end; --dot-start: 0rem; --dot-end: 0.7rem; }
+
+/* phones: two by two, the first two dreams in the row nearest Dudu */
 @media (max-width: 760px) {
-  .night-title { font-size: var(--text-2xl); }
-  .night-description { font-size: var(--text-base); }
+  .night-dreams {
+    flex-wrap: wrap-reverse;
+    align-items: flex-end;
+    gap: 0.4rem var(--space-sm);
+    width: min(100%, 22rem);
+  }
+
+  .night-dreams > .dream {
+    width: calc(50% - var(--space-sm) / 2);
+    max-width: 10rem;
+    --dots-height: 1.1rem;
+  }
+
+  .night-dreams > .dream:first-child,
+  .night-dreams > .dream:last-child { margin-top: 0; }
+
+  .night-dreams > .dream:nth-child(odd) .dream-dots { --dots-align: flex-start; --dot-start: 0.5rem; --dot-end: 0rem; }
+  .night-dreams > .dream:nth-child(even) .dream-dots { --dots-align: flex-end; --dot-start: 0rem; --dot-end: 0.5rem; }
 }

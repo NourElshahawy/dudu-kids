@@ -10,7 +10,11 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: linear-gradient(to bottom, var(--sky-morning-top), var(--sky-morning-bottom));
+  background: linear-gradient(
+    to bottom,
+    var(--sky-morning-top),
+    var(--sky-morning-bottom)
+  );
 }
 
 /* ---- far clouds (move slower than the world) ---- */
@@ -86,13 +90,22 @@
 }
 
 .hanging-garment:hover img,
-.hanging-garment:focus-visible img { scale: 1.05; }
+.hanging-garment:focus-visible img {
+  scale: 1.05;
+}
 
-.hanging-garment:focus-visible { outline: 3px dashed var(--color-lavender); outline-offset: 6px; }
+.hanging-garment:focus-visible {
+  outline: 3px dashed var(--color-lavender);
+  outline-offset: 6px;
+}
 
 @keyframes garment-breeze {
-  from { rotate: -1.6deg; }
-  to { rotate: 1.6deg; }
+  from {
+    rotate: -1.6deg;
+  }
+  to {
+    rotate: 1.6deg;
+  }
 }
 
 .garment-tag {
@@ -129,8 +142,14 @@
   pointer-events: none;
 }
 
-.clothespin-right { left: 22%; rotate: 4deg; }
-.clothespin-left { right: 22%; rotate: -4deg; }
+.clothespin-right {
+  left: 22%;
+  rotate: 4deg;
+}
+.clothespin-left {
+  right: 22%;
+  rotate: -4deg;
+}
 
 /* ---- category signs ---- */
 .hanging-sign {
@@ -142,7 +161,46 @@
   will-change: transform;
 }
 
-.hanging-sign img { width: 100%; height: auto; }
+.hanging-sign img {
+  width: 100%;
+  height: auto;
+  -webkit-user-drag: none;
+}
+
+/* the sign is a link to its category; on hover / focus it swings a bit more */
+.hanging-sign-link {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-sm);
+  transform-origin: 50% 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hanging-sign-link:hover,
+.hanging-sign-link:focus-visible {
+  animation: sign-swing 1.1s ease-in-out infinite;
+}
+
+.hanging-sign-link:focus-visible {
+  outline: 3px dashed var(--color-lavender);
+  outline-offset: 4px;
+}
+
+@keyframes sign-swing {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: 5deg; }
+  75% { rotate: -5deg; }
+}
+
+/* reduced motion: no swinging, a small lift instead */
+@media (prefers-reduced-motion: reduce) {
+  .hanging-sign-link:hover,
+  .hanging-sign-link:focus-visible {
+    animation: none;
+    scale: 1.04;
+  }
+}
 
 .hanging-sign-text {
   position: absolute;
@@ -215,8 +273,12 @@
 }
 
 @keyframes walking-balloon-sway {
-  from { rotate: -6deg; }
-  to { rotate: 6deg; }
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
 }
 
 /* ---- texts ---- */
@@ -229,6 +291,17 @@
   flex-direction: column;
   gap: var(--space-xs);
   pointer-events: none;
+  left: var(--space-sm);
+  right: var(--space-sm);
+  max-width: 50%;
+  margin: auto;
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  align-items: center;
+  z-index: 4;
 }
 
 .clothesline-eyebrow {
@@ -250,9 +323,31 @@
 }
 
 .clothesline-hint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: var(--space-xs);
   font-size: var(--text-sm);
   color: var(--color-text-soft);
 }
+
+.clothesline-shop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 2.75rem; /* touch target */
+  padding-inline: 0.4em;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.clothesline-shop-link:hover { color: var(--color-primary-strong); }
+
+/* keyboard users always see the intro while they are on its link */
+.clothesline-intro:focus-within { opacity: 1 !important; }
 
 .clothesline-outro {
   position: absolute;
@@ -281,7 +376,11 @@
     z-index: 4;
   }
 
-  .clothesline-description { font-size: var(--text-sm); }
+  .clothesline-description {
+    font-size: var(--text-sm);
+  }
 
-  .garment-tag { padding: 0.15rem 0.45rem; }
+  .garment-tag {
+    padding: 0.15rem 0.45rem;
+  }
 }

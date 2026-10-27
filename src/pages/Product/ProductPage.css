@@ -52,6 +52,19 @@
   cursor: pointer;
 }
 
+/* "not sure about the size?" + "when will my child outgrow it?" */
+.product-help-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-md);
+}
+
+.product-dress-dudu {
+  align-self: flex-start;
+  margin-top: calc(-1 * var(--space-xs));
+}
+
 .product-buy {
   display: flex;
   flex-wrap: wrap;

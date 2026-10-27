@@ -1,0 +1,172 @@
+/* ===== One of Dudu's dream clouds (thought dots + a cloud link) ===== */
+.dream {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* keyboard users always see a dream while they are on its link */
+.dream:focus-within .dream-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+.dream-reveal {
+  width: 100%;
+  transform-origin: 50% 100%;
+}
+
+/* ---- the thought dots between the cloud and Dudu's head (below the cloud) ---- */
+.dream-dots {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: var(--dots-align, center);
+  /* each dot moves a bit further towards Dudu (set per side by the layout) */
+  --dot-start: 0rem;
+  --dot-end: 0rem;
+  gap: 0.2rem;
+  width: 70%;
+  height: var(--dots-height, 1.5rem);
+  padding-top: 0.25rem;
+  pointer-events: none;
+}
+
+.dream-dot {
+  display: block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #f4effb;
+  box-shadow: 0 0 10px rgb(232 222 248 / 0.6);
+}
+
+.dream-dot:nth-child(2) {
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-inline: var(--dot-start) var(--dot-end);
+}
+
+.dream-dot:nth-child(3) {
+  width: 0.3rem;
+  height: 0.3rem;
+  margin-inline: calc(var(--dot-start) * 2) calc(var(--dot-end) * 2);
+}
+
+/* ---- the cloud ---- */
+.dream-cloud {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  transition: translate 0.35s var(--ease-soft);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dream-cloud:hover,
+.dream-cloud:focus-visible { translate: 0 -6px; }
+
+.dream-cloud:focus-visible {
+  outline: 3px dashed #f4effb;
+  outline-offset: 5px;
+}
+
+.dream-cloud-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: clamp(0.45rem, 1.2svh, 0.75rem) clamp(0.5rem, 1.5vw, 0.9rem) clamp(0.5rem, 1.4svh, 0.8rem);
+  border-radius: 1.6rem;
+  background: linear-gradient(to bottom, #ffffff, #efe6fa);
+  box-shadow: 0 10px 26px rgb(20 14 48 / 0.35), 0 0 24px rgb(232 222 248 / 0.35);
+  text-align: center;
+  animation: dream-float 4.2s ease-in-out infinite;
+}
+
+/* two bumps on top make it a cloud */
+.dream-cloud-body::before,
+.dream-cloud-body::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.dream-cloud-body::before {
+  width: 34%;
+  aspect-ratio: 1;
+  top: -16%;
+  inset-inline-start: 14%;
+}
+
+.dream-cloud-body::after {
+  width: 24%;
+  aspect-ratio: 1;
+  top: -9%;
+  inset-inline-end: 14%;
+}
+
+.dream:nth-child(2) .dream-cloud-body { animation-delay: -1.1s; }
+.dream:nth-child(3) .dream-cloud-body { animation-delay: -2.3s; }
+.dream:nth-child(4) .dream-cloud-body { animation-delay: -3.2s; }
+
+@keyframes dream-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+.dream-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(2.4rem, 7svh, 3.75rem);
+}
+
+.dream-photo,
+.dream-drawing {
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+
+.dream-photo { filter: drop-shadow(0 4px 6px rgb(74 59 92 / 0.2)); }
+
+.dream-label {
+  font-family: var(--font-heading);
+  font-size: clamp(0.85rem, 0.8rem + 0.3vw, 1.05rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.dream-soon {
+  padding: 0.05em 0.55em;
+  border-radius: var(--radius-pill);
+  background: rgb(195 166 216 / 0.35);
+  color: #6f5596;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ---- the gift box, built from the scene pieces (positions as in the wardrobe drawer) ---- */
+.dream-gift {
+  position: relative;
+  display: block;
+  height: 100%;
+  aspect-ratio: 150 / 160;
+  direction: ltr;
+}
+
+.dream-gift img { position: absolute; }
+
+.dream-gift-base { left: 0; top: 30%; width: 100%; }
+.dream-gift-lid { left: -5.3%; top: 18.75%; width: 110.7%; }
+.dream-gift-bow-left { left: 16%; top: -3.75%; width: 34.7%; }
+.dream-gift-bow-right { left: 49.3%; top: -3.75%; width: 34.7%; }
+.dream-gift-knot { left: 42%; top: 16.25%; width: 16%; }

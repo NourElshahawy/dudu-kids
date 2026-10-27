@@ -34,6 +34,8 @@ const en = {
     dressDudu: "Dress Dudu",
     growWithDudu: "Grow with Dudu",
     duduAgain: "Dudu again",
+    login: "Log in to your account",
+    favoritesCount: "Favourites: {count}",
   },
 
   basket: {
@@ -53,6 +55,8 @@ const en = {
     about: "About Dudu",
     faq: "FAQ",
     rights: "All rights reserved.",
+    credit: "Design & development: Nour Elshahawy",
+    creditWhatsapp: "Message Nour Elshahawy on WhatsApp",
   },
 
   home: {
@@ -63,6 +67,8 @@ const en = {
       titleLine2: "hang on the line",
       description: "Scroll down and walk with Dudu along the clothesline. Tap any piece and it drops into the basket.",
       hint: "Scroll down",
+      shopNow: "Or go straight to the shop",
+      signLabel: "{name} section",
       outro: "Dudu went inside... follow him",
       duduAlt: "Dudu walking on the line",
     },
@@ -92,6 +98,14 @@ const en = {
       title: "Good night",
       description: "Dudu is tired after a long day and fell asleep. Tomorrow he'll wake up with new things for you.",
       duduAlt: "Dudu sleeping",
+      dreamsLabel: "Dudu's dreams",
+      dreams: {
+        dress: "Dress me!",
+        grow: "I'm growing so fast",
+        again: "My old clothes",
+        giftList: "The sebou' list",
+      },
+      shopAll: "See all products",
     },
   },
 
@@ -109,6 +123,8 @@ const en = {
     chooseSizeFirst: "Please choose a size first 🙂",
     chooseSize: "Choose a size",
     sizeHelp: "Not sure about the size?",
+    growHelp: "Not sure when your child will outgrow it?",
+    dressDudu: "Try it on Dudu 🧸",
     zoom: "Enlarge image",
     zoomIn: "Tap to zoom in",
     zoomOut: "Tap to zoom out",
@@ -246,6 +262,8 @@ const en = {
     payment: "Payment",
     notFoundTitle: "We can't find this order",
     notFoundText: "It may have been placed on another device. Contact us if you need help.",
+    againTitle: "Got clothes your child has outgrown?",
+    againLink: "Learn about Dudu again",
   },
 
   auth: {

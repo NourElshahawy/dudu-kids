@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Link } from "react-router-dom";
 import { motion, useTransform, useVelocity } from "framer-motion";
 import { buildLayout, cameraX, duduAt, ropeY, TIMING } from "./clotheslineLayout.js";
 import HangingItem from "./HangingItem.jsx";
@@ -31,9 +32,11 @@ export default function ClotheslineWorld({ width, height, progress }) {
 
   const introOpacity = useTransform(progress, [0, TIMING.hopOnStart], [1, 0]);
   const outroOpacity = useTransform(progress, [TIMING.onLeftRail, TIMING.atDoor], [0, 1]);
+  // the shop link can only be clicked while the intro is still visible
+  const introPointer = useTransform(introOpacity, (value) => (value > 0.3 ? "auto" : "none"));
 
   const { addToCart } = useCart();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <>
@@ -93,7 +96,12 @@ export default function ClotheslineWorld({ width, height, progress }) {
           {t("home.clothesline.description")}
         </p>
         <p className="clothesline-hint">
-          {t("home.clothesline.hint")} <span aria-hidden="true">↓</span>
+          <span>{t("home.clothesline.hint")} <span aria-hidden="true">↓</span></span>
+          <motion.span style={{ pointerEvents: introPointer }}>
+            <Link to="/shop" className="clothesline-shop-link">
+              {t("home.clothesline.shopNow")} <span aria-hidden="true">{lang === "ar" ? "←" : "→"}</span>
+            </Link>
+          </motion.span>
         </p>
       </motion.div>
 

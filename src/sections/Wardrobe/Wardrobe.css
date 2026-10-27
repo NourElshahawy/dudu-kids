@@ -331,3 +331,23 @@
     align-items: center;
   }
 }
+
+/* ---- title link → the jackets in the shop ---- */
+.wardrobe-title-motion { display: inline-block; }
+
+.wardrobe-title-link {
+  text-decoration: underline;
+  text-decoration-color: rgb(122 85 163 / 0.35);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  transition: color 0.25s var(--ease-soft), text-decoration-color 0.25s var(--ease-soft);
+}
+
+.wardrobe-title-link:hover,
+.wardrobe-title-link:focus-visible {
+  color: var(--color-primary);
+  text-decoration-color: currentColor;
+}
+
+/* keyboard users always see the intro while they are on its link */
+.wardrobe-intro:focus-within { opacity: 1 !important; }

@@ -1,11 +1,11 @@
 /* ===== Logo (top-left) ===== */
 .site-logo {
   position: fixed;
-  top: clamp(0.6rem, 2vh, 1.1rem);
-  left: clamp(0.6rem, 2vw, 1.5rem);
+  top: var(--logo-top);
+  left: var(--logo-left);
   z-index: 60;
   display: block;
-  width: clamp(4.8rem, 8vw, 7.2rem);
+  width: var(--logo-width);
   padding: 0.3rem;
   border-radius: 1.4rem;
   background: #ffffff;
@@ -19,6 +19,63 @@
   width: 100%;
   height: auto;
   border-radius: 1.1rem;
+}
+
+/* ===== Account + favourites (right next to the logo, same place in both languages) ===== */
+.header-shortcuts {
+  position: fixed;
+  top: calc(var(--logo-top) + (var(--logo-width) - var(--header-button-size)) / 2);
+  left: calc(var(--logo-left) + var(--logo-width) + clamp(0.4rem, 1vw, 0.75rem));
+  z-index: 60;
+  display: flex;
+  gap: clamp(0.4rem, 1vw, 0.6rem);
+  direction: ltr; /* account first, then favourites, in both languages */
+}
+
+.header-shortcut {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--header-button-size);
+  height: var(--header-button-size);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--color-primary);
+  box-shadow: 0 8px 22px rgb(74 59 92 / 0.16);
+  transition: scale 0.3s var(--ease-soft);
+}
+
+.header-shortcut:hover { scale: 1.08; }
+
+.header-shortcut svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.header-shortcut-heart { color: var(--color-heart); }
+
+.header-shortcut-initial {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.header-shortcut-count {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.25rem;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
 }
 
 /* ===== Menu balloon (top-right) ===== */

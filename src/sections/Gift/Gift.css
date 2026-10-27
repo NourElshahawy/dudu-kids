@@ -229,3 +229,18 @@
   .gift-description { font-size: var(--text-sm); }
   .gift-button { padding: 0.6em 1.1em; font-size: var(--text-sm); }
 }
+
+/* ---- set title link → the gifts collection ---- */
+.gift-title-link {
+  text-decoration: underline;
+  text-decoration-color: rgb(122 85 163 / 0.35);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  transition: color 0.25s var(--ease-soft), text-decoration-color 0.25s var(--ease-soft);
+}
+
+.gift-title-link:hover,
+.gift-title-link:focus-visible {
+  color: var(--color-primary);
+  text-decoration-color: currentColor;
+}

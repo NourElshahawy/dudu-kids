@@ -69,6 +69,17 @@ function OrderDetails({ order }) {
         </section>
       </div>
 
+      <aside className="order-success-again">
+        <img src="/mascot/balloon-mint.webp" alt="" className="order-success-again-balloon" />
+        <span className="order-success-again-text">
+          <span className="order-success-again-title">{t("orderSuccess.againTitle")}</span>
+          <Link to="/dudu-again" className="order-success-again-link">
+            {t("orderSuccess.againLink")}
+            <span className="order-success-again-soon">{t("common.soon")}</span>
+          </Link>
+        </span>
+      </aside>
+
       <div className="order-success-actions">
         <Link to="/shop" className="button button-primary">{t("cart.keepShopping")}</Link>
         <Link to="/" className="button button-secondary">{t("common.backHome")}</Link>
