@@ -1,0 +1,84 @@
+/* Dudu's layers all share one 830 x 1085 canvas, so they stack with inset: 0.
+   Size the component from outside (width); the height follows the canvas. */
+.dressable-dudu {
+  position: relative;
+  aspect-ratio: 830 / 1085;
+  direction: ltr; /* the art never mirrors: % positions are left → right */
+  animation: dressable-dudu-float 3.6s ease-in-out infinite;
+}
+
+.dressable-dudu-jump,
+.dressable-dudu-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.dudu-layer,
+.dudu-piece,
+.dudu-paw {
+  position: absolute;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.dudu-layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* a piece is centred on its anchor point; its paws sit behind it */
+.dudu-piece { translate: -50% -50%; }
+
+.dudu-piece-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 4px rgb(74 59 92 / 0.18));
+}
+
+/* a paw cut out of Dudu's art (size and crop are set inline) */
+.dudu-paw {
+  max-width: none;
+  height: auto;
+}
+
+/* the resting right arm = the left arm mirrored around Dudu's middle */
+.dudu-mirror {
+  position: absolute;
+  inset: 0;
+  scale: -1 1;
+  transform-origin: 48.2% 50%;
+}
+
+/* ---- idle: float + blink ---- */
+@keyframes dressable-dudu-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -1.5%; }
+}
+
+.dudu-eyes-open { animation: dudu-eyes-open-blink 4.5s infinite; }
+.dudu-eyes-closed { opacity: 0; animation: dudu-eyes-closed-blink 4.5s infinite; }
+
+@keyframes dudu-eyes-open-blink {
+  0%, 93%, 97%, 100% { opacity: 1; }
+  94%, 96% { opacity: 0; }
+}
+
+@keyframes dudu-eyes-closed-blink {
+  0%, 93%, 97%, 100% { opacity: 0; }
+  94%, 96% { opacity: 1; }
+}
+
+/* ---- just dressed: eyes closed happily ---- */
+.dressable-dudu-happy .dudu-eyes-open { animation: none; opacity: 0; }
+.dressable-dudu-happy .dudu-eyes-closed { animation: none; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dressable-dudu,
+  .dudu-eyes-open,
+  .dudu-eyes-closed { animation: none; }
+  .dudu-eyes-closed { opacity: 0; }
+}

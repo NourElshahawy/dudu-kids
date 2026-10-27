@@ -6,12 +6,12 @@ import useAsync from "@/hooks/useAsync.js";
 import { isBasketHidden } from "@/utils/basket.js";
 import "./Footer.css";
 
-// the features that make dudu kids different (built in phase 6)
+// the features that make dudu kids different (soon = still being built in phase 6)
 const SERVICE_LINKS = [
-  { labelKey: "nav.giftList", to: "/gift-list/new" },
-  { labelKey: "nav.growWithDudu", to: "/grow-with-dudu" },
   { labelKey: "nav.dressDudu", to: "/dress-dudu" },
-  { labelKey: "nav.duduAgain", to: "/dudu-again" },
+  { labelKey: "nav.giftList", to: "/gift-list/new", soon: true },
+  { labelKey: "nav.growWithDudu", to: "/grow-with-dudu", soon: true },
+  { labelKey: "nav.duduAgain", to: "/dudu-again", soon: true },
 ];
 
 const HELP_LINKS = [
@@ -29,7 +29,7 @@ const SOCIAL_LINKS = [
   { label: "WhatsApp", url: whatsappLink() },
 ];
 
-function FooterColumn({ title, links, soon = false }) {
+function FooterColumn({ title, links }) {
   const { t } = useLanguage();
 
   return (
@@ -40,7 +40,7 @@ function FooterColumn({ title, links, soon = false }) {
           <li key={link.to}>
             <Link to={link.to} className="footer-link">
               {link.label}
-              {soon && <span className="footer-soon">{t("common.soon")}</span>}
+              {link.soon && <span className="footer-soon">{t("common.soon")}</span>}
             </Link>
           </li>
         ))}
@@ -86,7 +86,7 @@ export default function Footer() {
         </div>
 
         <FooterColumn title={t("footer.shop")} links={shopLinks} />
-        <FooterColumn title={t("footer.fromDudu")} links={translate(SERVICE_LINKS)} soon />
+        <FooterColumn title={t("footer.fromDudu")} links={translate(SERVICE_LINKS)} />
         <FooterColumn title={t("footer.help")} links={translate(HELP_LINKS)} />
       </div>
 

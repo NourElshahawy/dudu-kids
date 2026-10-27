@@ -2,8 +2,11 @@ import { useLanguage } from "@/context/LanguageContext.jsx";
 import { isSizeInStock } from "@/utils/product.js";
 import "./SizePicker.css";
 
-/** Radio buttons for the product's sizes; sold-out sizes are shown but disabled */
-export default function SizePicker({ product, sizes, value, onChange, invalid = false, describedBy }) {
+/**
+ * Radio buttons for the product's sizes; sold-out sizes are shown but disabled.
+ * name: give each picker its own when several are on one screen (e.g. the outfit card).
+ */
+export default function SizePicker({ product, sizes, value, onChange, invalid = false, describedBy, name = "size" }) {
   const { t, localize } = useLanguage();
   const productSizes = sizes.filter((size) => product.sizes.includes(size.key));
 
@@ -17,7 +20,7 @@ export default function SizePicker({ product, sizes, value, onChange, invalid = 
             <label key={size.key} className="size-picker-option">
               <input
                 type="radio"
-                name="size"
+                name={name}
                 value={size.key}
                 checked={value === size.key}
                 disabled={!inStock}

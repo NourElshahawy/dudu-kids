@@ -27,6 +27,7 @@ const ReturnsPage = lazy(() => import("@/pages/Returns/ReturnsPage.jsx"));
 const ContactPage = lazy(() => import("@/pages/Contact/ContactPage.jsx"));
 const AboutPage = lazy(() => import("@/pages/About/AboutPage.jsx"));
 const FaqPage = lazy(() => import("@/pages/Faq/FaqPage.jsx"));
+const DressDuduPage = lazy(() => import("@/pages/DressDudu/DressDuduPage.jsx"));
 
 // placeholder until the page is built in its phase (pageKey = locales "pages.<key>")
 const soon = (pageKey) => <ComingSoon key={pageKey} pageKey={pageKey} />;
@@ -70,7 +71,7 @@ const router = createBrowserRouter([
       { path: "faq", element: <FaqPage /> },
 
       // the dudu features
-      { path: "dress-dudu", element: soon("dressDudu") },
+      { path: "dress-dudu", element: <DressDuduPage /> },
       { path: "grow-with-dudu", element: soon("growWithDudu") },
       { path: "gift-list/new", element: soon("giftListNew") },
       { path: "gift-list/:id", element: soon("giftList") },

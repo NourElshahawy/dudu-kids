@@ -1,0 +1,98 @@
+/* DEV ONLY editor — plain, technical look on purpose */
+.anchor-handle {
+  position: absolute;
+  translate: -50% -50%;
+  outline: 2px dashed rgb(122 85 163 / 0.7);
+  cursor: move;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.anchor-handle-selected { outline: 3px solid #e0637f; background: rgb(224 99 127 / 0.08); }
+
+.anchor-handle-label {
+  position: absolute;
+  top: -1.4em;
+  left: 0;
+  padding: 0 0.3em;
+  background: #222;
+  color: #fff;
+  font: 11px/1.4 monospace;
+  white-space: nowrap;
+}
+
+.anchor-panel {
+  position: fixed;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: min(24rem, calc(100vw - 1rem));
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  background: #1f1b2b;
+  color: #eee;
+  font: 12px/1.4 monospace;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
+}
+
+.anchor-panel-title { font-weight: 700; color: #f8d3ae; }
+
+.anchor-panel-help { color: #bbb; }
+
+.anchor-panel-piece {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 0.3rem;
+}
+
+.anchor-panel-piece-selected { background: rgb(224 99 127 / 0.25); }
+
+.anchor-panel button {
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid #555;
+  border-radius: 0.3rem;
+  background: #2d2840;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.anchor-panel-select { border: 0 !important; background: none !important; text-decoration: underline; }
+
+.anchor-panel-buttons { display: flex; gap: 0.25rem; }
+
+.anchor-panel-code {
+  margin: 0;
+  padding: 0.4rem;
+  border-radius: 0.3rem;
+  background: #110e19;
+  white-space: pre-wrap;
+  user-select: all;
+}
+
+.anchor-panel-copy { align-self: flex-start; }
+
+/* paw points of the selected piece */
+.anchor-paw {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.anchor-paw-hands { background: #e0007a; }
+.anchor-paw-feet { background: #0090d0; }

@@ -3,7 +3,10 @@
 //
 // price: number in EGP (null is still handled safely: the price is just not shown)
 // homeSection: where the product hangs in the home story ("clothesline" | "wardrobe" | null)
-// dressAnchor: where the piece sits on Dudu in "لبّس دودو" (filled in phase 6)
+// dressAnchor: where the piece sits on Dudu in "لبّس دودو" (/dress-dudu)
+//   slot: "top" | "bottom" | "full"; x, y = centre of the piece in % of Dudu's canvas (830 x 1085);
+//   width = piece width in % of the canvas width; rotate in degrees.
+//   Tune them with the editor: npm run dev → /dress-dudu?edit=1
 //
 // Colours are taken from the product photos.
 // TODO: confirm with the shop — sizes and stock below are placeholders.
@@ -30,7 +33,8 @@ export const products = [
     colors: [{ key: "ivory-floral", name: { ar: "عاجي مشجّر", en: "Ivory floral" }, hex: "#eee8de" }],
     stock: { "0-3m": 4, "3-6m": 6, "6-9m": 3, "9-12m": 0 },
     homeSection: "clothesline",
-    dressAnchor: null,
+    dressAnchor: { slot: "full", x: 49, y: 65, width: 70, rotate: 0,
+      hands: [[4, 58], [96, 58]], feet: [[31, 99], [68, 99]] },
     createdAt: "2026-10-01",
   },
   {
@@ -50,7 +54,7 @@ export const products = [
     colors: [{ key: "blush-pink-floral", name: { ar: "بينك فاتح مشجّر", en: "Blush pink floral" }, hex: "#f1d3cf" }],
     stock: { "0-3m": 5, "3-6m": 5, "6-9m": 2 },
     homeSection: "clothesline",
-    dressAnchor: null,
+    dressAnchor: { slot: "full", x: 49, y: 67, width: 80, rotate: 0 },
     createdAt: "2026-10-02",
   },
   {
@@ -70,7 +74,8 @@ export const products = [
     colors: [{ key: "heather-gray", name: { ar: "رمادي", en: "Heather gray" }, hex: "#bdbdbd" }],
     stock: { "0-3m": 3, "3-6m": 0, "6-9m": 4, "9-12m": 2 },
     homeSection: "clothesline",
-    dressAnchor: null,
+    dressAnchor: { slot: "full", x: 50, y: 70, width: 86, rotate: 0,
+      hands: [[3, 55], [97, 55]], feet: [[29, 100], [71, 100]] },
     createdAt: "2026-10-03",
   },
 
@@ -92,7 +97,8 @@ export const products = [
     colors: [{ key: "blush-pink-charcoal", name: { ar: "بينك فاتح ورمادي غامق", en: "Blush pink & charcoal" }, hex: "#efcdc4" }],
     stock: { "12-18m": 2, "18-24m": 4, "2y": 3, "3y": 1 },
     homeSection: "clothesline",
-    dressAnchor: null,
+    dressAnchor: { slot: "full", x: 49, y: 70, width: 76, rotate: 0,
+      hands: [[3, 60], [97, 59]], feet: [[30, 98], [66, 98]] },
     createdAt: "2026-10-04",
   },
   {
@@ -112,7 +118,8 @@ export const products = [
     colors: [{ key: "cream", name: { ar: "كريمي", en: "Cream" }, hex: "#e6dccb" }],
     stock: { "12-18m": 3, "18-24m": 3, "2y": 2, "3y": 0, "4y": 2 },
     homeSection: "clothesline",
-    dressAnchor: null,
+    dressAnchor: { slot: "top", x: 50, y: 70, width: 90, rotate: 0,
+      hands: [[6, 84], [94, 84]] },
     createdAt: "2026-10-05",
   },
   {
@@ -132,7 +139,8 @@ export const products = [
     colors: [{ key: "dusty-pink", name: { ar: "وردي هادي", en: "Dusty pink" }, hex: "#e6c3c3" }],
     stock: { "12-18m": 2, "18-24m": 4, "2y": 4, "3y": 2, "4y": 1 },
     homeSection: "clothesline",
-    dressAnchor: null,
+    dressAnchor: { slot: "top", x: 50, y: 70, width: 90, rotate: 0,
+      hands: [[6, 84], [94, 84]] },
     createdAt: "2026-10-06",
   },
 
@@ -154,7 +162,8 @@ export const products = [
     colors: [{ key: "light-beige", name: { ar: "بيج فاتح", en: "Light beige" }, hex: "#e9e3d6" }],
     stock: { "18-24m": 2, "2y": 3, "3y": 3, "4y": 2, "5y": 0 },
     homeSection: "clothesline",
-    dressAnchor: null,
+    dressAnchor: { slot: "top", x: 50, y: 70, width: 90, rotate: 0,
+      hands: [[5, 88], [95, 88]] },
     createdAt: "2026-10-07",
   },
   {
@@ -174,7 +183,8 @@ export const products = [
     colors: [{ key: "light-gray", name: { ar: "رمادي فاتح", en: "Light gray" }, hex: "#d4d8d7" }],
     stock: { "18-24m": 1, "2y": 4, "3y": 2, "4y": 3, "5y": 2 },
     homeSection: "clothesline",
-    dressAnchor: null,
+    dressAnchor: { slot: "top", x: 50, y: 70, width: 90, rotate: 0,
+      hands: [[5, 88], [95, 88]] },
     createdAt: "2026-10-08",
   },
   {
@@ -194,7 +204,8 @@ export const products = [
     colors: [{ key: "dark-denim", name: { ar: "جينز غامق", en: "Dark denim" }, hex: "#3f5470" }],
     stock: { "2y": 3, "3y": 5, "4y": 4, "5y": 2, "6y": 0 },
     homeSection: "clothesline",
-    dressAnchor: null,
+    dressAnchor: { slot: "bottom", x: 48, y: 74, width: 56, rotate: 0,
+      feet: [[22, 98], [78, 98]] },
     createdAt: "2026-10-09",
   },
 
@@ -216,7 +227,8 @@ export const products = [
     colors: [{ key: "black", name: { ar: "أسود", en: "Black" }, hex: "#232323" }],
     stock: { "3y": 2, "4y": 3, "5y": 2, "6y": 1 },
     homeSection: "wardrobe",
-    dressAnchor: null,
+    dressAnchor: { slot: "top", x: 50, y: 70, width: 90, rotate: 0,
+      hands: [[8, 97], [92, 97]] },
     createdAt: "2026-10-10",
   },
   {
@@ -236,7 +248,8 @@ export const products = [
     colors: [{ key: "dark-brown", name: { ar: "بني غامق", en: "Dark brown" }, hex: "#5e4a3e" }],
     stock: { "3y": 1, "4y": 2, "5y": 0, "6y": 2 },
     homeSection: "wardrobe",
-    dressAnchor: null,
+    dressAnchor: { slot: "top", x: 50, y: 70, width: 90, rotate: 0,
+      hands: [[8, 97], [92, 97]] },
     createdAt: "2026-10-11",
   },
   {
@@ -256,7 +269,8 @@ export const products = [
     colors: [{ key: "camel", name: { ar: "جملي", en: "Camel" }, hex: "#9c7356" }],
     stock: { "2y": 2, "3y": 2, "4y": 3, "5y": 1, "6y": 1 },
     homeSection: "wardrobe",
-    dressAnchor: null,
+    dressAnchor: { slot: "top", x: 50, y: 70, width: 90, rotate: 0,
+      hands: [[6, 88], [94, 88]] },
     createdAt: "2026-10-12",
   },
   {
@@ -276,7 +290,8 @@ export const products = [
     colors: [{ key: "navy", name: { ar: "كحلي", en: "Navy" }, hex: "#2f3e57" }],
     stock: { "2y": 3, "3y": 2, "4y": 0, "5y": 2, "6y": 2 },
     homeSection: "wardrobe",
-    dressAnchor: null,
+    dressAnchor: { slot: "top", x: 50, y: 70, width: 90, rotate: 0,
+      hands: [[6, 88], [94, 88]] },
     createdAt: "2026-10-13",
   },
   {
@@ -296,7 +311,8 @@ export const products = [
     colors: [{ key: "brown-leopard", name: { ar: "ليوبارد بني", en: "Brown leopard" }, hex: "#6e5240" }],
     stock: { "2y": 2, "3y": 3, "4y": 2, "5y": 2, "6y": 0 },
     homeSection: "wardrobe",
-    dressAnchor: null,
+    dressAnchor: { slot: "top", x: 50, y: 69, width: 94, rotate: 0,
+      hands: [[5, 90], [95, 90]] },
     createdAt: "2026-10-14",
   },
 ];
