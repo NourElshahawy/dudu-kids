@@ -9,6 +9,7 @@ import { isSizeInStock } from "@/utils/product.js";
 import { countdownText, giftListTitle } from "@/utils/giftList.js";
 import MyGiftLists from "@/components/MyGiftLists/MyGiftLists.jsx";
 import GiftBoxArt from "@/components/GiftBoxArt/GiftBoxArt.jsx";
+import LegalConsent from "@/components/LegalConsent/LegalConsent.jsx";
 import GiftListDetailsFields from "./GiftListDetailsFields.jsx";
 import GiftItemsEditor from "./GiftItemsEditor.jsx";
 import GiftPicker from "./GiftPicker.jsx";
@@ -177,6 +178,7 @@ export default function GiftListNewPage() {
             <GiftItemsEditor items={items} onQuantity={setQuantity} onRemove={remove} />
             <button type="button" className="gift-new-edit" onClick={() => goTo("gifts")}>{t("giftList.new.addMore")}</button>
 
+            <LegalConsent context="giftList" />
             <div className="gift-new-actions">
               <button type="button" className="gift-new-back" onClick={() => goTo("gifts")}>{t("giftList.new.back")}</button>
               <button type="button" className="button button-primary gift-new-create" onClick={create} disabled={!items.length || creating}>

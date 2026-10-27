@@ -31,6 +31,8 @@ const GiftListNewPage = lazy(() => import("@/pages/GiftList/GiftListNewPage.jsx"
 const GiftListPage = lazy(() => import("@/pages/GiftList/GiftListPage.jsx"));
 const GrowWithDuduPage = lazy(() => import("@/pages/GrowWithDudu/GrowWithDuduPage.jsx"));
 const DuduAgainPage = lazy(() => import("@/pages/DuduAgain/DuduAgainPage.jsx"));
+const PrivacyPage = lazy(() => import("@/pages/Legal/PrivacyPage.jsx"));
+const TermsPage = lazy(() => import("@/pages/Legal/TermsPage.jsx"));
 
 
 const router = createBrowserRouter([
@@ -70,6 +72,8 @@ const router = createBrowserRouter([
       { path: "contact", element: <ContactPage /> },
       { path: "about", element: <AboutPage /> },
       { path: "faq", element: <FaqPage /> },
+      { path: "privacy", element: <PrivacyPage /> },
+      { path: "terms", element: <TermsPage /> },
 
       // the dudu features
       { path: "dress-dudu", element: <DressDuduPage /> },

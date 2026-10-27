@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext.jsx";
 import { useChildName, useChildProfiles } from "@/context/ChildProfilesContext.jsx";
 import usePageTitle from "@/hooks/usePageTitle.js";
@@ -106,7 +107,9 @@ export default function GrowWithDuduPage() {
 
         <section className="grow-privacy" aria-labelledby="grow-privacy-title">
           <h2 id="grow-privacy-title" className="grow-privacy-title">{t("grow.privacy.title")}</h2>
-          <p>{t("grow.privacy.text")}</p>
+          <p>
+            {t("grow.privacy.text")} <Link to="/privacy#children" className="grow-privacy-link">{t("grow.privacy.more")}</Link>
+          </p>
           {profiles.length > 0 && (
             <button type="button" className="grow-privacy-delete" onClick={() => setConfirm("all")}>
               {t("grow.privacy.deleteAll")}

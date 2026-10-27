@@ -13,6 +13,7 @@ import usePageTitle from "@/hooks/usePageTitle.js";
 import { normalizeEgyptianPhone } from "@/utils/validation.js";
 import { giftListTitle } from "@/utils/giftList.js";
 import DuduMessage from "@/components/DuduMessage/DuduMessage.jsx";
+import LegalConsent from "@/components/LegalConsent/LegalConsent.jsx";
 import FormField from "@/components/FormField/FormField.jsx";
 import AddressFields from "@/components/AddressFields/AddressFields.jsx";
 import { addressToValues, cleanAddress } from "@/components/AddressFields/addressForm.js";
@@ -223,6 +224,7 @@ export default function CheckoutPage() {
             <button type="submit" className="button button-primary checkout-submit" disabled={unpriced}>
               {t("checkout.placeOrder")}
             </button>
+            <LegalConsent context="checkout" />
           </form>
 
           <CheckoutSummary

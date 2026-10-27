@@ -15,8 +15,9 @@ Needs Node `^20.19.0 || >=22.12.0`.
 ```powershell
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # production build → dist/
+npm run build      # production build → dist/ (+ dist/sitemap.xml, scripts/sitemap.mjs)
 npm run preview    # serve the production build → http://localhost:4173
+npm test           # unit tests (node --test, no libraries): the gift list share preview
 ```
 
 Test on a phone on the same Wi-Fi: `npm run dev -- --host`, then open the "Network" address it prints.
@@ -30,6 +31,31 @@ Test on a phone on the same Wi-Fi: `npm run dev -- --host`, then open the "Netwo
 
 `vercel.json` sends every path to `index.html` (so `/shop/girls` or a refresh on `/product/...` works; the
 app shows its own 404 for unknown paths) and caches the hashed files in `/assets/` for a year.
+
+### Site address, share previews, SEO
+
+- **`SITE_URL`** in `src/config/site.js` is the one place for the public address (TODO: the real domain; the
+  Vercel URL for now). It fills the absolute URLs in `index.html` at build time (`vite.config.js`), the canonical
+  links, `dist/sitemap.xml` and the gift list previews. Change it together with the `Sitemap:` line in
+  `public/robots.txt`.
+- `index.html` has the default share tags (og / twitter, `/og/og-image.jpg`), icons and the web manifest.
+  `usePageTitle` keeps title, description, og tags and canonical in step per page in the browser.
+- **Gift list links**: crawlers (WhatsApp, Facebook) don't run JavaScript, so `middleware.js` (Vercel Routing
+  Middleware, only for `/gift-list/:id`) returns `index.html` with `/og/og-gift-list.jpg` and
+  "لستة سبوع بيبي <name>" read from the link's `?d=` snapshot. The rewrite itself is `seo/giftListPreview.js`
+  (tested by `npm test`). Every other route never reaches the middleware.
+
+**Check after each deploy**
+
+1. `<site>/robots.txt` and `<site>/sitemap.xml` open; the sitemap lists the shop, products and info pages.
+2. Facebook Sharing Debugger (developers.facebook.com/tools/debug): paste the home URL → the dudu image and the
+   Arabic title. Then a real gift list link (from "ابعتي على واتساب") → "لستة سبوع بيبي …" + the gift list image.
+   "Scrape Again" refreshes Facebook's cached copy.
+3. Send a gift list link to yourself on WhatsApp: the preview card shows the gift list image and the baby's name
+   (WhatsApp caches previews per link — test with a new list if you changed something).
+4. `curl -s <site>/gift-list/<id>?d=<…> | grep og:title` shows the name; `curl -s <site>/shop | grep og:title`
+   still shows the default title (the middleware didn't touch it).
+5. On a phone: "Add to home screen" uses the dudu icon (`site.webmanifest`).
 
 ---
 
@@ -105,6 +131,11 @@ Texts live in `src/locales/` (both files must have the same keys). Prices: `٤٥
 ## TODO
 
 ### Real data from the shop (before launch)
+
+- [ ] **Legal review**: the privacy policy and terms (`locales`: `privacyPage`, `termsPage`) are a DRAFT — they need
+      review by a lawyer before launch (Egypt's Personal Data Protection Law, Law 151 of 2020). Update
+      `LEGAL_UPDATED` in `src/config/legal.js` whenever they change; add analytics / pixels to the privacy policy first
+- [ ] **Domain**: `SITE_URL` in `src/config/site.js` + the `Sitemap:` line in `public/robots.txt`
 
 - [ ] **Prices** — every price is a placeholder → `src/data/products.js`
 - [ ] **Sizes and stock** per product → `src/data/products.js`

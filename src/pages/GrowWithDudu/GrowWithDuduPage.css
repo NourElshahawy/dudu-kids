@@ -96,3 +96,10 @@
   background: var(--color-error);
   color: #ffffff;
 }
+
+.grow-privacy-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

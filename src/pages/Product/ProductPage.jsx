@@ -66,7 +66,9 @@ function ProductDetails({ product }) {
   const description = localize(product.description);
   const soldOut = isSoldOut(product);
   const maxQuantity = size ? product.stock[size] : 1;
-  usePageTitle("pages.product", { title: name, description });
+  // product description meta (search results show ~160 characters) + canonical /product/<slug> via usePageTitle
+  const metaDescription = description.length > 160 ? `${description.slice(0, 157).trim()}…` : description;
+  usePageTitle("pages.product", { title: name, description: metaDescription });
 
   useEffect(() => {
     if (!added) return;

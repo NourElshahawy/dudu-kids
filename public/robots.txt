@@ -1,0 +1,13 @@
+# dudu kids — everyone is welcome; private pages stay out of search results
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /checkout
+Disallow: /cart
+Disallow: /order
+# gift lists are private links shared with family (the page to make one, /gift-list/new, is fine)
+Disallow: /gift-list/
+Allow: /gift-list/new
+
+# TODO: update with the real domain (same as SITE_URL in src/config/site.js)
+Sitemap: https://dudu-kids.vercel.app/sitemap.xml

@@ -54,6 +54,8 @@ const en = {
     contact: "Contact us",
     about: "About Dudu",
     faq: "FAQ",
+    privacy: "Privacy policy",
+    terms: "Terms & conditions",
     rights: "All rights reserved.",
     creditLead: "Want your Brand to tell a story like Dudu? Talk to",
     creditName: "Nour Elshahawy",
@@ -708,6 +710,7 @@ const en = {
       title: "What do we save?",
       text: "The name (if you write one), boy or girl, birth month and year, the size, and height and weight if you add them. No photos and no full birthday. For now it's saved on this device only.",
       deleteAll: "Delete my data",
+      more: "Read the privacy policy",
     },
     confirm: {
       oneTitle: "Delete {name}?",
@@ -799,9 +802,249 @@ const en = {
     },
   },
 
-  comingSoon: {
-    eyebrow: "Coming soon",
-    text: "Dudu is still getting this page ready. Come back soon!",
+  legal: {
+    updated: "Last updated: {date}",
+    contents: "Contents",
+    contactFallback: "the “Contact us” page on this site",
+    channels: { whatsapp: "WhatsApp", phone: "phone", email: "email" },
+    creditKnown: "Credit per piece: like new {likeNew}, good {good}, worn {used} — after we see the pieces.",
+    links: {
+      privacy: "Privacy policy",
+      terms: "Terms & conditions",
+      contact: "Contact us",
+      shipping: "Delivery fees and times per governorate",
+      returns: "Exchange & returns details",
+      giftList: "Make a sebou' list",
+      duduAgain: "About Dudu again",
+      grow: "Grow with Dudu (you can delete your children's data there)",
+    },
+    consent: {
+      checkout: "By placing the order you agree to the {terms} and the {privacy}.",
+      register: "By creating an account you agree to the {terms} and the {privacy}.",
+      giftList: "By creating the list you agree to the {terms} and the {privacy}. Anyone with the link can see the list (not your address).",
+    },
+  },
+
+  privacyPage: {
+    title: "Privacy policy",
+    intro: "We try to know as little as possible about you and your child, and to tell you clearly what we keep and why. This policy follows Egypt's Personal Data Protection Law (Law No. 151 of 2020).",
+    sections: [
+      {
+        id: "who",
+        title: "Who we are",
+        paragraphs: [
+          "dudu kids is a children's clothing shop in Egypt that sells online through this site. We are responsible for your data on this site.",
+          "You can reach us through: {contact}.",
+        ],
+      },
+      {
+        id: "collect",
+        title: "What we collect",
+        items: [
+          "Account: name, email, mobile number and password (if you create an account — you can also order without one).",
+          "Orders: pieces and sizes, name, mobile number, email if given, address, and the payment method you chose.",
+          "Saved addresses: if you save an address in your account.",
+          "Sebou' lists: the baby's name (optional), your name, the sebou' date, a message (optional), the gifts, and a delivery address if you choose to. Bought gifts are saved with the buyer's name.",
+          "Grow with Dudu: the child's name (optional), boy or girl (optional), birth month and year, size, and height and weight if you add them.",
+          "Dudu again: the pieces you want to send, name, mobile number, governorate and area, and the pickup time.",
+          "“Contact us” messages: name, mobile number and the message.",
+        ],
+      },
+      {
+        id: "why",
+        title: "Why we collect it",
+        items: [
+          "To prepare and deliver your order and call you to confirm it.",
+          "To answer your questions and exchange or return requests.",
+          "To make features like sebou' lists and Grow with Dudu work.",
+          "To improve the site. We never sell your data and don't use it for advertising.",
+        ],
+      },
+      {
+        id: "children",
+        title: "Children's data",
+        paragraphs: [
+          "Only a parent enters a child's details. We ask for the minimum: no photos, no full birthday (month and year only), and the name is optional.",
+          "We use it only to estimate the next size and suggest clothes. You can edit or delete it anytime on the Grow with Dudu page (“Delete my data”).",
+        ],
+      },
+      {
+        id: "storage",
+        title: "Where it's stored",
+        paragraphs: [
+          "Today: most data is saved on your own device (in the browser) and doesn't reach us. Clearing your browser data deletes it.",
+          "Once our database is running: orders, accounts and other data will be stored with a secure hosting provider, and we'll update this policy to say exactly where.",
+        ],
+      },
+      {
+        id: "sharing",
+        title: "Who we share it with",
+        items: [
+          "The delivery company: name, mobile number and address, to deliver the order.",
+          "Payment providers (like Vodafone Cash, InstaPay and card payments once available): only what they need to take the payment.",
+          "WhatsApp: if you message us there, the chat follows WhatsApp's policy.",
+          "The hosting provider the site runs on.",
+          "Sebou' lists: anyone with the link sees the names and gifts, and only the governorate of the address (for the delivery fee) — never the rest of it.",
+          "An official authority, when the law requires it.",
+        ],
+      },
+      {
+        id: "cookies",
+        title: "Cookies and browser storage",
+        paragraphs: [
+          "We use browser storage (local storage) to remember your basket, favourites, language, sign-in, your lists and your children's details. The site needs this to work.",
+          "There is no advertising tracking and no third-party analytics today. If we ever add any, we'll update this policy and ask for your consent where needed.",
+        ],
+      },
+      {
+        id: "retention",
+        title: "How long we keep it",
+        items: [
+          "Orders: as long as needed for delivery, exchanges and the records the law requires.",
+          "Your account: until you ask us to delete it.",
+          "Sebou' lists and children's details: until you delete them.",
+          "Contact messages and Dudu again requests: until the request is done, then for a reasonable time.",
+        ],
+      },
+      {
+        id: "rights",
+        title: "Your rights",
+        paragraphs: ["You have the right to:"],
+        items: [
+          "Know what data we hold about you and get a copy.",
+          "Correct anything that's wrong.",
+          "Ask us to delete your data.",
+          "Object to how we use it or withdraw your consent.",
+          "Complain to the Personal Data Protection Center if you feel your rights weren't respected.",
+        ],
+      },
+      {
+        id: "security",
+        title: "Security",
+        paragraphs: ["We take reasonable steps to protect your data, but no online system is 100% secure. Keep your password private."],
+      },
+      {
+        id: "changes",
+        title: "Changes to this policy",
+        paragraphs: ["If we change something important we'll write it here and update the “last updated” date above."],
+      },
+      {
+        id: "contact",
+        title: "How to reach us",
+        paragraphs: ["For any question about your data, or to use one of your rights: {contact}. We'll reply as soon as we can."],
+      },
+    ],
+  },
+
+  termsPage: {
+    title: "Terms & conditions",
+    intro: "These are the rules for buying from dudu kids and using this site. By using the site you agree to them.",
+    sections: [
+      {
+        id: "about",
+        title: "About the shop",
+        paragraphs: ["dudu kids is a children's clothing shop in Egypt, from newborn to 12 years. You can reach us through: {contact}."],
+      },
+      {
+        id: "accounts",
+        title: "Accounts",
+        items: [
+          "You can order without an account.",
+          "If you create one, your details must be correct, and you're responsible for your password.",
+          "We may suspend an account that misuses the site.",
+        ],
+      },
+      {
+        id: "prices",
+        title: "Prices",
+        items: [
+          "Prices are in Egyptian pounds (EGP).",
+          "Prices can change at any time, but you pay the price shown when you placed your order.",
+          "The delivery fee is added separately per governorate and shown before you confirm.",
+        ],
+      },
+      {
+        id: "orders",
+        title: "Orders and confirmation",
+        items: [
+          "After you send an order, we call you to confirm it.",
+          "The order is confirmed after that call. If a piece is sold out or a price is wrong, we tell you before confirming and you can cancel.",
+          "We may decline an order if the details aren't correct or we can't deliver to the governorate.",
+        ],
+      },
+      {
+        id: "payment",
+        title: "Payment",
+        items: [
+          "Cash on delivery.",
+          "Vodafone Cash and InstaPay: we send the payment details on WhatsApp after confirming.",
+          "Online card payment: coming soon.",
+        ],
+      },
+      {
+        id: "delivery",
+        title: "Delivery",
+        paragraphs: ["We deliver to every governorate in Egypt. Fees range from {minFee} to {maxFee} depending on the governorate, and delivery usually takes {minDays} to {maxDays} days after confirmation. Times are estimates and can be delayed by the delivery company."],
+      },
+      {
+        id: "returns",
+        title: "Exchange & returns",
+        items: [
+          "You can ask for an exchange or a return within {exchangeDays} days of delivery.",
+          "The piece must be as you received it: unworn, unwashed and with its tag.",
+          "For returns, the money is sent back within {refundDays} days after the piece reaches us.",
+        ],
+      },
+      {
+        id: "giftLists",
+        title: "Sebou' lists",
+        items: [
+          "The list's owner is responsible for its gifts and details, and anyone with the link can see it.",
+          "When someone buys a gift from the list and confirms the order, the gift is marked “taken” so nobody buys it twice.",
+          "For now the reservation is saved on the device the order was placed from; once our system is connected everyone will see it.",
+          "If the owner saved an address, the gift can be delivered there without the buyer seeing it.",
+        ],
+      },
+      {
+        id: "duduAgain",
+        title: "Dudu again",
+        items: [
+          "We pick up clothes the child outgrew and check their condition first.",
+          "{creditRule}",
+          "Credit is used on future orders and can't be paid out as cash.",
+          "We'll call you about pieces we can't accept: we return them or donate them, as you prefer.",
+        ],
+      },
+      {
+        id: "ip",
+        title: "Intellectual property",
+        paragraphs: ["The Dudu character, the illustrations, product photos, the site's design and texts belong to dudu kids. Please don't copy or use them without written permission."],
+      },
+      {
+        id: "liability",
+        title: "Limits of liability",
+        items: [
+          "We try to show photos, colours and sizes accurately, but colours can look a little different on each screen.",
+          "Grow with Dudu estimates are approximate; measure your child before buying.",
+          "Our liability for any order is limited to that order's value, as far as the law allows.",
+        ],
+      },
+      {
+        id: "law",
+        title: "Governing law",
+        paragraphs: ["These terms are governed by Egyptian law, and any dispute goes to the competent Egyptian courts — without affecting your rights under the Consumer Protection Law."],
+      },
+      {
+        id: "changes",
+        title: "Changes to these terms",
+        paragraphs: ["We may update these terms. Orders follow the terms in place when they were confirmed, and the “last updated” date above shows the latest change."],
+      },
+      {
+        id: "contact",
+        title: "How to reach us",
+        paragraphs: ["For any question: {contact}."],
+      },
+    ],
   },
 
   notFound: {
@@ -831,6 +1074,8 @@ const en = {
     returns: { title: "Exchange & returns", description: "The dudu kids exchange and returns policy." },
     contact: { title: "Contact us", description: "Talk to dudu kids on WhatsApp or send us a message." },
     about: { title: "About Dudu", description: "The dudu kids story." },
+    privacy: { title: "Privacy policy", description: "How dudu kids handles your data and your children's data." },
+    terms: { title: "Terms & conditions", description: "Buying, delivery and exchange terms at dudu kids." },
     faq: { title: "FAQ", description: "Answers to the questions we get most." },
     dressDudu: { title: "Dress Dudu", description: "A game for kids: drag the clothes and dress Dudu." },
     growWithDudu: { title: "Grow with Dudu", description: "Find out when your child will need the next size." },

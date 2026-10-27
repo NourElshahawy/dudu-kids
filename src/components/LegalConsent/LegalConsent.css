@@ -1,0 +1,12 @@
+.legal-consent {
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.legal-consent a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

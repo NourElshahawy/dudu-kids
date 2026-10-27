@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import LegalConsent from "@/components/LegalConsent/LegalConsent.jsx";
 import { useAuth } from "@/context/AuthContext.jsx";
 import { useLanguage } from "@/context/LanguageContext.jsx";
 import useForm from "@/hooks/useForm.js";
@@ -68,6 +69,7 @@ export default function RegisterPage() {
         <button type="submit" className="button button-primary" disabled={busy}>
           {t(busy ? "auth.creating" : "auth.createAccount")}
         </button>
+        <LegalConsent context="register" />
         <p className="auth-note">{t("auth.mockNote")}</p>
       </form>
     </AuthCard>

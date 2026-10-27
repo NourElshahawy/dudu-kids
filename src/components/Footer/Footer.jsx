@@ -24,6 +24,8 @@ const HELP_LINKS = [
   { labelKey: "footer.faq", to: "/faq" },
   { labelKey: "footer.contact", to: "/contact" },
   { labelKey: "footer.about", to: "/about" },
+  { labelKey: "footer.privacy", to: "/privacy" },
+  { labelKey: "footer.terms", to: "/terms" },
 ];
 
 const SOCIAL_LINKS = [
