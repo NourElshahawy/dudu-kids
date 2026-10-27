@@ -11,7 +11,7 @@ const SERVICE_LINKS = [
   { labelKey: "nav.dressDudu", to: "/dress-dudu" },
   { labelKey: "nav.giftList", to: "/gift-list/new" },
   { labelKey: "nav.growWithDudu", to: "/grow-with-dudu" },
-  { labelKey: "nav.duduAgain", to: "/dudu-again", soon: true },
+  { labelKey: "nav.duduAgain", to: "/dudu-again" },
 ];
 
 // who built the site: the credit line opens their WhatsApp with a ready message

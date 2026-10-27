@@ -4,7 +4,8 @@
 //
 // A profile: { id, name, sex: "boy" | "girl" | "skip", birthMonth (1-12), birthYear,
 //              currentSize (size key or null = "not sure"), heightCm, weightKg,
-//              reminder: null | "whatsapp" | "email"  (saved for later — nothing is sent yet), createdAt }
+//              reminder: null | "whatsapp" | "email"  (saved for later — nothing is sent yet),
+//              restockReminder: "tell me when the next size arrives" (saved for later too), createdAt }
 import { readStorage, removeStorage, writeStorage } from "@/utils/storage.js";
 import { randomId } from "@/utils/id.js";
 
@@ -32,9 +33,10 @@ function clean(input, base = {}) {
     birthMonth: Math.min(12, Math.max(1, Number(next.birthMonth) || 1)),
     birthYear: Number(next.birthYear),
     currentSize: next.currentSize || null,
-    heightCm: numberOrNull(next.heightCm, 30, 150),
-    weightKg: numberOrNull(next.weightKg, 1, 50),
+    heightCm: numberOrNull(next.heightCm, 30, 180),
+    weightKg: numberOrNull(next.weightKg, 1, 80),
     reminder: REMINDERS.includes(next.reminder) ? next.reminder : null,
+    restockReminder: Boolean(next.restockReminder),
     createdAt: base.createdAt ?? new Date().toISOString(),
   };
 }

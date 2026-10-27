@@ -129,6 +129,8 @@ export default function CheckoutPage() {
       // to the list's address: the shop looks it up from the list (the giver never sees it)
       address: sendToParent ? null : cleanAddress(values),
       deliverTo: sendToParent ? { type: "gift-list", listId: singleListId } : { type: "address" },
+      // where it goes (also for the list's address, whose governorate is known): fee + the home "order balloon"
+      shippingGovernorate: governorate?.key ?? null,
       payment: values.payment,
       items: items.map(({ product, size, quantity, gift }) => ({
         productId: product.id,

@@ -41,3 +41,13 @@ export const paymentDetails = {
     },
   },
 };
+
+// "دودو تاني": clothes the child outgrew → store credit.
+// TODO: every rule below is waiting for the shop. While creditPerPiece values are null, the page says
+// "قيمة الرصيد بتتحدد بعد ما نشوف الهدوم" instead of showing amounts.
+export const duduAgainRules = {
+  // EGP of store credit per piece, by condition. TODO: set with the shop, e.g. { "like-new": 80, good: 50, used: 25 }
+  creditPerPiece: { "like-new": null, good: null, used: null },
+  minPieces: null, // TODO: smallest pickup the shop accepts (null = no minimum shown)
+  creditValidMonths: null, // TODO: how long the credit can be used
+};

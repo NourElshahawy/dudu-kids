@@ -14,24 +14,27 @@ export default function SizeChart({ highlight = [] }) {
     <AsyncContent state={sizes}>
       {(list) => (
         <div className="size-chart">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t("sizeChart.size")}</th>
-                <th scope="col">{t("sizeChart.height")}</th>
-                <th scope="col">{t("sizeChart.weight")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((size) => (
-                <tr key={size.key} className={highlight.includes(size.key) ? "size-chart-highlight" : ""}>
-                  <th scope="row">{localize(size.label)}</th>
-                  <td>{range(size.heightCm)}</td>
-                  <td>{range(size.weightKg)}</td>
+          {/* the table scrolls inside its own box on narrow screens, never the page */}
+          <div className="size-chart-scroll" tabIndex={0} role="region" aria-label={t("sizeChart.size")}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{t("sizeChart.size")}</th>
+                  <th scope="col">{t("sizeChart.height")}</th>
+                  <th scope="col">{t("sizeChart.weight")}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {list.map((size) => (
+                  <tr key={size.key} className={highlight.includes(size.key) ? "size-chart-highlight" : ""}>
+                    <th scope="row">{localize(size.label)}</th>
+                    <td>{range(size.heightCm)}</td>
+                    <td>{range(size.weightKg)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="size-chart-note">{t("sizeChart.note")}</p>
         </div>
       )}

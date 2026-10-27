@@ -7,7 +7,6 @@ import Home from "@/pages/Home/Home.jsx";
 import RequireAuth from "@/components/RequireAuth/RequireAuth.jsx";
 
 // every page except home is loaded on demand
-const ComingSoon = lazy(() => import("@/pages/ComingSoon/ComingSoon.jsx"));
 const NotFound = lazy(() => import("@/pages/NotFound/NotFound.jsx"));
 const ShopPage = lazy(() => import("@/pages/Shop/ShopPage.jsx"));
 const ProductPage = lazy(() => import("@/pages/Product/ProductPage.jsx"));
@@ -31,9 +30,8 @@ const DressDuduPage = lazy(() => import("@/pages/DressDudu/DressDuduPage.jsx"));
 const GiftListNewPage = lazy(() => import("@/pages/GiftList/GiftListNewPage.jsx"));
 const GiftListPage = lazy(() => import("@/pages/GiftList/GiftListPage.jsx"));
 const GrowWithDuduPage = lazy(() => import("@/pages/GrowWithDudu/GrowWithDuduPage.jsx"));
+const DuduAgainPage = lazy(() => import("@/pages/DuduAgain/DuduAgainPage.jsx"));
 
-// placeholder until the page is built in its phase (pageKey = locales "pages.<key>")
-const soon = (pageKey) => <ComingSoon key={pageKey} pageKey={pageKey} />;
 
 const router = createBrowserRouter([
   {
@@ -78,7 +76,7 @@ const router = createBrowserRouter([
       { path: "grow-with-dudu", element: <GrowWithDuduPage /> },
       { path: "gift-list/new", element: <GiftListNewPage /> },
       { path: "gift-list/:id", element: <GiftListPage /> },
-      { path: "dudu-again", element: soon("duduAgain") },
+      { path: "dudu-again", element: <DuduAgainPage /> },
 
       { path: "*", element: <NotFound /> },
     ],

@@ -2,8 +2,17 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  overflow-x: auto;
+  min-width: 0;
 }
+
+.size-chart-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: var(--radius-sm);
+}
+
+.size-chart-scroll:focus-visible { outline-offset: 2px; }
 
 .size-chart table {
   width: 100%;

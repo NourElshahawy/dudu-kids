@@ -1,0 +1,160 @@
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.request-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-md);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+}
+
+.request-section-title {
+  float: inline-start; /* keeps the legend inside the rounded card */
+  width: 100%;
+  margin-bottom: var(--space-xs);
+  padding: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+/* ---- the pieces ---- */
+.request-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.request-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border-radius: var(--radius-md);
+  background: var(--tint-mint);
+}
+
+.request-item-number {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-top: 1.7rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.request-item-fields {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.request-item-field {
+  flex: 1 1 7rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.request-item-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.request-item-field select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.request-item-field-invalid select { border-color: var(--color-error); }
+
+.request-item-remove {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: 1.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-error);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.request-items-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.request-items-count {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* governorate + area side by side when there is room */
+.request-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.request-row > * { flex: 1 1 12rem; min-width: 0; }
+
+.request-form textarea { resize: vertical; }
+
+.request-note {
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+}
+
+.request-submit {
+  min-height: 3.25rem;
+  font-size: var(--text-lg);
+}
+
+/* ---- sent ---- */
+.request-sent {
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+}
+
+.request-sent-number {
+  width: 100%;
+  text-align: center;
+  font-weight: 600;
+}

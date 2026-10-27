@@ -113,7 +113,6 @@ function OrderDetails({ order }) {
           <span className="order-success-again-title">{t("orderSuccess.againTitle")}</span>
           <Link to="/dudu-again" className="order-success-again-link">
             {t("orderSuccess.againLink")}
-            <span className="order-success-again-soon">{t("common.soon")}</span>
           </Link>
         </span>
       </aside>

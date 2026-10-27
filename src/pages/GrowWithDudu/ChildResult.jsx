@@ -14,25 +14,70 @@ import "./ChildResult.css";
 const CATEGORIES_FOR = { boy: ["newborn", "boys"], girl: ["newborn", "girls"], skip: null };
 const MAX_SUGGESTIONS = 8;
 
-/** "جهّزي المقاس الجاي": pieces in stock in the next size, the + adds that size */
-function NextSizeProducts({ profile, size }) {
+/** in-stock pieces in a size, for this child (boy / girl narrows the categories) */
+const piecesIn = (products, profile, sizeKey) => {
+  const categories = CATEGORIES_FOR[profile.sex];
+  return products
+    .filter((product) => !categories || categories.includes(product.category))
+    .filter((product) => product.sizes.includes(sizeKey) && isSizeInStock(product, sizeKey))
+    .slice(0, MAX_SUGGESTIONS);
+};
+
+/** "فكّريني لما ينزل" — saved with the profile; nothing is sent yet */
+function RestockToggle({ profile, size }) {
   const { t, localize } = useLanguage();
-  const products = useAsync(async () => {
+  const { update } = useChildProfiles();
+
+  return (
+    <div className="child-restock">
+      <label className="child-reminder-switch">
+        <input
+          type="checkbox"
+          role="switch"
+          checked={Boolean(profile.restockReminder)}
+          onChange={(event) => update(profile.id, { restockReminder: event.target.checked })}
+        />
+        <span>{t("grow.restock.label", { size: localize(size.label) })}</span>
+      </label>
+      <p className="child-reminder-soon">{t("grow.restock.soon")}</p>
+    </div>
+  );
+}
+
+/**
+ * "جهّزي المقاس الجاي": in-stock pieces in the next size, the + adds that size.
+ * Nothing in that size yet → say so, show the closest bigger size that has pieces, and offer a reminder.
+ */
+function NextSizeProducts({ profile, size, sizes }) {
+  const { t, localize } = useLanguage();
+  const suggestions = useAsync(async () => {
     const all = await getProducts();
-    const categories = CATEGORIES_FOR[profile.sex];
-    return all
-      .filter((product) => !categories || categories.includes(product.category))
-      .filter((product) => product.sizes.includes(size.key) && isSizeInStock(product, size.key))
-      .slice(0, MAX_SUGGESTIONS);
+    const next = piecesIn(all, profile, size.key);
+    if (next.length) return { size, products: next, fallback: false };
+    const bigger = sizes.slice(sizes.findIndex((entry) => entry.key === size.key) + 1);
+    for (const candidate of bigger) {
+      const products = piecesIn(all, profile, candidate.key);
+      if (products.length) return { size: candidate, products, fallback: true };
+    }
+    return { size: null, products: [], fallback: true };
   }, [profile.sex, size.key]);
 
   return (
-    <AsyncContent
-      state={products}
-      isEmpty={(list) => !list.length}
-      empty={<DuduMessage text={t("grow.result.noProducts")} balloon="mint" compact />}
-    >
-      {(list) => <ProductGrid products={list} quickSize={size.key} quickSizeLabel={t("grow.result.sizeTag", { size: localize(size.label) })} />}
+    <AsyncContent state={suggestions}>
+      {({ size: shown, products, fallback }) => (
+        <>
+          {fallback && <p className="child-result-missing">{t("grow.result.noneInSize", { size: localize(size.label) })}</p>}
+          {fallback && <RestockToggle profile={profile} size={size} />}
+          {shown ? (
+            <>
+              {fallback && <p className="child-result-fallback">{t("grow.result.biggerInstead", { size: localize(shown.label) })}</p>}
+              <ProductGrid products={products} quickSize={shown.key} quickSizeLabel={t("grow.result.sizeTag", { size: localize(shown.label) })} />
+            </>
+          ) : (
+            <DuduMessage text={t("grow.result.noProducts")} balloon="mint" compact />
+          )}
+        </>
+      )}
     </AsyncContent>
   );
 }
@@ -140,7 +185,7 @@ export default function ChildResult({ profile, onEdit, onDelete }) {
           <h3 id={`next-${profile.id}`} className="child-result-subtitle">
             {t("grow.result.prepare", { size: sizeLabel(next.size) })}
           </h3>
-          <NextSizeProducts profile={profile} size={next.size} />
+          <NextSizeProducts profile={profile} size={next.size} sizes={sizes.data} />
         </section>
       )}
 

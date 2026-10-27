@@ -12,12 +12,12 @@ export const CHILD_VALUES = {
 };
 
 export const UNSURE = "unsure";
-export const OLDEST_MONTHS = 84; // the sizes go up to 6 years (until 7)
+export const OLDEST_MONTHS = 156; // the sizes go up to 12 years (until 13)
 
-/** the birth years to choose from: this year back to 7 years ago */
+/** the birth years to choose from: this year back to 13 years ago */
 export function birthYears(now = new Date()) {
   const year = now.getFullYear();
-  return Array.from({ length: 8 }, (_, index) => year - index);
+  return Array.from({ length: 14 }, (_, index) => year - index);
 }
 
 /** "٧٥" / "9,5" → 75 / 9.5 */
@@ -41,8 +41,8 @@ export function validateChild(values, now = new Date()) {
     else if (months >= OLDEST_MONTHS) errors.birthYear = "validation.childTooOld";
   }
   if (!values.currentSize) errors.currentSize = "validation.chooseSizeOrUnsure";
-  if (values.heightCm.trim() && !inRange(values.heightCm, 30, 150)) errors.heightCm = "validation.height";
-  if (values.weightKg.trim() && !inRange(values.weightKg, 1, 50)) errors.weightKg = "validation.weight";
+  if (values.heightCm.trim() && !inRange(values.heightCm, 30, 180)) errors.heightCm = "validation.height";
+  if (values.weightKg.trim() && !inRange(values.weightKg, 1, 80)) errors.weightKg = "validation.weight";
   return errors;
 }
 
@@ -53,8 +53,8 @@ export const childFromValues = (values) => ({
   birthMonth: Number(values.birthMonth),
   birthYear: Number(values.birthYear),
   currentSize: values.currentSize === UNSURE ? null : values.currentSize || null,
-  heightCm: inRange(values.heightCm, 30, 150) ? toNumber(values.heightCm) : null,
-  weightKg: inRange(values.weightKg, 1, 50) ? toNumber(values.weightKg) : null,
+  heightCm: inRange(values.heightCm, 30, 180) ? toNumber(values.heightCm) : null,
+  weightKg: inRange(values.weightKg, 1, 80) ? toNumber(values.weightKg) : null,
 });
 
 /** a saved profile → form values */

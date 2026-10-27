@@ -183,3 +183,23 @@
   text-underline-offset: 0.25em;
   cursor: pointer;
 }
+
+/* nothing in the next size yet → the closest bigger size instead */
+.child-result-missing {
+  font-weight: 700;
+}
+
+.child-result-fallback {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.child-restock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--tint-blue);
+}

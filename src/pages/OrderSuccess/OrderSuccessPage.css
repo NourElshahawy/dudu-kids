@@ -184,14 +184,6 @@
   text-underline-offset: 0.25em;
 }
 
-.order-success-again-soon {
-  padding: 0.05em 0.5em;
-  border-radius: var(--radius-pill);
-  background: rgb(195 166 216 / 0.3);
-  color: #7d5fa0;
-  font-size: 0.7rem;
-  text-decoration: none;
-}
 
 /* ---- "the gift is reserved in the list" ---- */
 .order-success-gift {

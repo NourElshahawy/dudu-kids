@@ -64,6 +64,8 @@ Pages and components never import `data/` — they call `src/services/*` (all as
 | `products.js`, `catalog.js`, `shipping.js` | static files in `data/` | Supabase tables |
 | `auth.js` | fake auth in localStorage (same API as Supabase Auth) | Supabase Auth |
 | `orders.js`, `addresses.js`, `favorites.js`, `cart.js`, `contact.js` | localStorage | Supabase tables |
+| `duduAgain.js` | localStorage (pickup requests, UI only) | a `dudu_again_requests` table + a WhatsApp note to the shop |
+| `orders.js` → `subscribeToNewOrders` | demo balloons in development only; the visitor's own last order | Supabase Realtime on `orders` (governorate only) |
 | `childProfiles.js` | localStorage (month + year of birth only, no photos) | a `child_profiles` table owned by the customer |
 | `giftLists.js` | localStorage + a snapshot in the share link (`?d=`, address → governorate only) | `gift_lists` + reservations tables, realtime for `subscribeToGiftList`; the owner token checked by a policy |
 | `utils/image.js` | `/products/480/` copies | Supabase Storage image resizing |
@@ -95,7 +97,7 @@ Texts live in `src/locales/` (both files must have the same keys). Prices: `٤٥
 | 3 | Cart drawer, cart page, checkout (UI only), order success | ✅ |
 | 4 | Account (mock): login, register, orders, addresses | ✅ |
 | 5 | Sizes, shipping, returns, contact, about, FAQ, 404 | ✅ |
-| 6 | Dudu features: لبّس دودو ✅, لستة السبوع ✅ (reservations sync per device until Supabase), دودو بيكبر معاك ✅ (reminders saved, not sent yet), order balloons, دودو تاني | in progress |
+| 6 | Dudu features: لبّس دودو ✅, لستة السبوع ✅ (reservations sync per device until Supabase), دودو بيكبر معاك ✅ (reminders saved, not sent yet), order balloons ✅, دودو تاني ✅ (UI only) | ✅ |
 | 7 | Polish: all widths, keyboard, contrast, final checks | not started |
 
 ---
@@ -106,7 +108,8 @@ Texts live in `src/locales/` (both files must have the same keys). Prices: `٤٥
 
 - [ ] **Prices** — every price is a placeholder → `src/data/products.js`
 - [ ] **Sizes and stock** per product → `src/data/products.js`
-- [ ] **Size chart** height / weight ranges → `src/data/sizes.js`
+- [ ] **Size chart** height / weight ranges (newborn – 12 years) → `src/data/sizes.js`
+- [ ] **دودو تاني** credit per piece by condition, minimum pieces, credit validity → `src/config/shop.js` (`duduAgainRules`)
 - [ ] **Shipping fees and delivery times** for the 27 governorates → `src/data/shipping.js`
 - [ ] **Contact details**: WhatsApp number, phone, email, working hours, address → `src/config/shop.js`
 - [ ] **Social links**: Instagram, Facebook → `src/config/shop.js` (until then the footer links go to /contact)

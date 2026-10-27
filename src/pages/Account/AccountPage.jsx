@@ -8,6 +8,7 @@ import usePageTitle from "@/hooks/usePageTitle.js";
 import AccountLayout from "@/components/AccountLayout/AccountLayout.jsx";
 import MyGiftLists from "@/components/MyGiftLists/MyGiftLists.jsx";
 import MyChildren from "@/components/MyChildren/MyChildren.jsx";
+import MyDuduAgainRequests from "@/components/MyDuduAgainRequests/MyDuduAgainRequests.jsx";
 import "./AccountPage.css";
 
 export default function AccountPage() {
@@ -60,6 +61,7 @@ export default function AccountPage() {
 
       <MyChildren />
       <MyGiftLists />
+      <MyDuduAgainRequests user={user} />
 
       <p className="account-mock-note">{t("auth.mockNote")}</p>
     </AccountLayout>

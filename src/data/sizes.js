@@ -1,4 +1,4 @@
-// The shop sells by age. Order matters: each size is followed by the next one up.
+// The shop sells by age (newborn to 12 years). Order matters: each size is followed by the next one up.
 // minMonths / maxMonths = the child's age range for the size (used by "دودو بيكبر معاك").
 // TODO: confirm with the shop — every height / weight range below is a placeholder.
 export const sizes = [
@@ -13,4 +13,11 @@ export const sizes = [
   { key: "4y",     label: { ar: "٤ سنين",    en: "4 years" },     minMonths: 48, maxMonths: 60, heightCm: [104, 110], weightKg: [17, 19] },
   { key: "5y",     label: { ar: "٥ سنين",    en: "5 years" },     minMonths: 60, maxMonths: 72, heightCm: [110, 116], weightKg: [19, 21] },
   { key: "6y",     label: { ar: "٦ سنين",    en: "6 years" },     minMonths: 72, maxMonths: 84, heightCm: [116, 122], weightKg: [21, 24] },
+  // TODO: confirm with the shop — placeholder height / weight ranges for 7-12 years
+  { key: "7y",     label: { ar: "٧ سنين",    en: "7 years" },     minMonths: 84,  maxMonths: 96,  heightCm: [122, 128], weightKg: [24, 27] },
+  { key: "8y",     label: { ar: "٨ سنين",    en: "8 years" },     minMonths: 96,  maxMonths: 108, heightCm: [128, 134], weightKg: [27, 30] },
+  { key: "9y",     label: { ar: "٩ سنين",    en: "9 years" },     minMonths: 108, maxMonths: 120, heightCm: [134, 140], weightKg: [30, 34] },
+  { key: "10y",    label: { ar: "١٠ سنين",   en: "10 years" },    minMonths: 120, maxMonths: 132, heightCm: [140, 146], weightKg: [34, 38] },
+  { key: "11y",    label: { ar: "١١ سنة",    en: "11 years" },    minMonths: 132, maxMonths: 144, heightCm: [146, 152], weightKg: [38, 43] },
+  { key: "12y",    label: { ar: "١٢ سنة",    en: "12 years" },    minMonths: 144, maxMonths: 156, heightCm: [152, 158], weightKg: [43, 48] },
 ];
