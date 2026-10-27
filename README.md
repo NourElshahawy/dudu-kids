@@ -1,0 +1,133 @@
+# dudu kids
+
+Online store for **dudu kids**, an Egyptian kids clothing shop. Arabic first (RTL), English too.
+
+Vite + React 19, React Router 7, Framer Motion, plain CSS with custom properties.
+**There is no backend yet:** all data is static files or `localStorage`. Supabase comes in a later phase,
+and the code is organised so that only `src/services/` has to change.
+
+---
+
+## Run it
+
+Needs Node `^20.19.0 || >=22.12.0`.
+
+```powershell
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build → dist/
+npm run preview    # serve the production build → http://localhost:4173
+```
+
+Test on a phone on the same Wi-Fi: `npm run dev -- --host`, then open the "Network" address it prints.
+
+## Deploy (Vercel)
+
+1. Push the project to a GitHub repository (the folder is not a git repository yet: `git init` first).
+2. In Vercel: **Add New → Project**, import the repository. Vercel reads `vercel.json`:
+   framework Vite, build `npm run build`, output `dist`.
+3. Deploy. No environment variables are needed yet.
+
+`vercel.json` sends every path to `index.html` (so `/shop/girls` or a refresh on `/product/...` works; the
+app shows its own 404 for unknown paths) and caches the hashed files in `/assets/` for a year.
+
+---
+
+## How the code is organised
+
+```
+public/
+  brand/  mascot/  sky/  scene/     artwork (WebP / SVG)
+  products/                         product photos (~900px) + products/480/ (small copies for cards)
+src/
+  main.jsx  App.jsx                 entry + routes (every page except home is lazy-loaded)
+  config/shop.js                    contact details, social links, payment details, policy numbers
+  data/                             static "database": products, categories, sizes, shipping
+  services/                         ← the ONLY code that reads data/ or localStorage (async functions)
+  context/                          Language, Auth, Cart, Favorites
+  hooks/                            useAsync, useForm, usePageTitle, useDialog, useNearViewport
+  locales/ar.js  locales/en.js      every visible text (t("group.key"))
+  components/                       shared UI (one folder + one CSS file per component)
+  sections/                         the home scroll story: Clothesline → Wardrobe → Gift → Night
+  pages/                            one folder per page
+  styles/                           variables.css (all tokens), base.css, buttons.css
+  utils/                            small helpers (validation, storage, images, …)
+src/assets/                         original PNG photos (not used by the code — see TODO)
+```
+
+### Moving to Supabase
+
+Pages and components never import `data/` — they call `src/services/*` (all async). To switch, rewrite:
+
+| service | today | later |
+|---|---|---|
+| `products.js`, `catalog.js`, `shipping.js` | static files in `data/` | Supabase tables |
+| `auth.js` | fake auth in localStorage (same API as Supabase Auth) | Supabase Auth |
+| `orders.js`, `addresses.js`, `favorites.js`, `cart.js`, `contact.js` | localStorage | Supabase tables |
+| `utils/image.js` | `/products/480/` copies | Supabase Storage image resizing |
+
+**One known exception:** the home story (`src/sections/`) reads `data/products.js` directly, because its
+layouts are built before the first frame. With Supabase, the home page loads the products first and passes
+them to the sections as props.
+
+### Languages
+
+Arabic is the default; the choice is saved in `localStorage` and sets `<html lang dir>`.
+Texts live in `src/locales/` (both files must have the same keys). Prices: `٤٥٠ ج.م` / `EGP 450`.
+
+### Rules we follow
+
+- Plain CSS with the tokens in `src/styles/variables.css`; `clamp()` sizes; logical properties
+  (`margin-inline-start`) so RTL and LTR both work; class names describe what they style.
+- Mobile first; `prefers-reduced-motion` is respected (CSS and Framer Motion).
+- The home story's animation, layout and timing logic is not changed without a good reason.
+
+---
+
+## Status
+
+| phase | | |
+|---|---|---|
+| 1 | Foundation (data, services, router, ar/en, titles) | ✅ |
+| 2 | Shop: categories + filters, product page, search, favourites | ✅ |
+| 3 | Cart drawer, cart page, checkout (UI only), order success | ✅ |
+| 4 | Account (mock): login, register, orders, addresses | ✅ |
+| 5 | Sizes, shipping, returns, contact, about, FAQ, 404 | ✅ |
+| 6 | Dudu features: لبّس دودو, دودو بيكبر معاك, لستة السبوع, order balloons, دودو تاني | not started — pages show "coming soon" |
+| 7 | Polish: all widths, keyboard, contrast, final checks | not started |
+
+---
+
+## TODO
+
+### Real data from the shop (before launch)
+
+- [ ] **Prices** — every price is a placeholder → `src/data/products.js`
+- [ ] **Sizes and stock** per product → `src/data/products.js`
+- [ ] **Size chart** height / weight ranges → `src/data/sizes.js`
+- [ ] **Shipping fees and delivery times** for the 27 governorates → `src/data/shipping.js`
+- [ ] **Contact details**: WhatsApp number, phone, email, working hours, address → `src/config/shop.js`
+- [ ] **Social links**: Instagram, Facebook → `src/config/shop.js` (until then the footer links go to /contact)
+- [ ] **Vodafone Cash wallet number, InstaPay address**, and the payment notes' wording → `src/config/shop.js`
+- [ ] **Exchange & refund policy**: days, who pays the courier, refund method → `src/config/shop.js` (`policies`)
+      and the texts in `locales` (`returnsPage`)
+- [ ] **About page**: the shop's real story → `locales` (`aboutPage.story`)
+- [ ] Product photos: more than one photo per product when available (the gallery is ready for it)
+
+### Backend phase (Supabase)
+
+- [ ] Replace each file in `src/services/` (see the table above); pass products into the home sections as props
+- [ ] **Sign-in method**: keep email + password, or add Google sign-in / WhatsApp OTP → `src/services/auth.js`.
+      Guest checkout (no account) stays the main, easiest path
+- [ ] Real password reset (today "forgot password" points to the contact page)
+- [ ] **Admin dashboard** for the shop: orders + statuses (new → confirmed → on the way → delivered / cancelled),
+      products, prices, stock
+- [ ] **Real payments**: Vodafone Cash / InstaPay flow, online card payment (today UI only, nothing is charged)
+      → `src/pages/Checkout/checkoutForm.js`
+- [ ] Notify the shop of new orders and contact messages (email / WhatsApp)
+- [ ] Order numbers and stock checks on the server
+
+### Decide
+
+- [ ] `src/assets/` (19 MB of original PNG photos) is not used by the code. Keep it in the repository as the
+      source photos, move it outside the project, or delete it.
