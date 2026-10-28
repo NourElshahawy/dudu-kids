@@ -25,3 +25,6 @@ npm-debug.log*
 Thumbs.db
 desktop.ini
 *.local
+
+# promo video renders (scripts/video/)
+video-output/
