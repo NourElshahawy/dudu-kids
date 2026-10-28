@@ -147,7 +147,7 @@ Prices: `٤٥٠ ج.م` / `EGP 450`.
 - [ ] **Prices** — every price is a placeholder → `src/data/products.js`
 - [ ] **Sizes and stock** per product → `src/data/products.js`
 - [ ] **Size chart** height / weight ranges (newborn – 12 years) → `src/data/sizes.js`
-- [ ] **دودو تاني** credit per piece by condition, minimum pieces, credit validity → `src/config/shop.js` (`duduAgainRules`)
+- [ ] **دودو تاني** (donation to children in need, no resale): points per piece, minimum pieces, points validity → `src/config/shop.js` (`duduAgainRules`, not shown to customers yet); the charity names → `duduAgainCharities` (shown on the page once filled); the "your clothes arrived" message and real points on the account page
 - [ ] **Shipping fees and delivery times** for the 27 governorates → `src/data/shipping.js`
 - [ ] **Contact details**: WhatsApp number, phone, email, working hours, address → `src/config/shop.js`
 - [ ] **Social links**: Instagram, Facebook → `src/config/shop.js` (until then the footer links go to /contact)

@@ -122,26 +122,25 @@
   font-size: var(--text-base);
 }
 
-/* ---- credit ---- */
-.dudu-again-credit-pending {
+/* ---- where the clothes go & points ---- */
+.dudu-again-promise,
+.dudu-again-points {
   padding: 0.5em 0.9em;
   border-radius: var(--radius-md);
   background: var(--tint-peach);
   font-weight: 600;
 }
 
-.dudu-again-credit {
+.dudu-again-charities {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  padding: 0;
-  list-style: none;
+  padding-inline-start: 1.2rem;
 }
 
-.dudu-again-credit li {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-sm);
+.dudu-again-respect {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
 }
 
 .dudu-again-conditions {

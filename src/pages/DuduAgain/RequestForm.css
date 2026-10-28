@@ -135,6 +135,23 @@
 
 .request-form textarea { resize: vertical; }
 
+/* ---- "the clothes are clean and undamaged" (required) ---- */
+.request-clean-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.request-clean-label input {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  accent-color: var(--color-primary);
+}
+
 .request-note {
   color: var(--color-text-soft);
   font-size: var(--text-xs);

@@ -1,20 +1,19 @@
 import { useLanguage } from "@/context/LanguageContext.jsx";
 import usePageTitle from "@/hooks/usePageTitle.js";
-import { duduAgainRules } from "@/config/shop.js";
+import { duduAgainCharities } from "@/config/shop.js";
 import { InfoSection } from "@/components/InfoPage/InfoPage.jsx";
-import { CheckClothes, GetCredit, SendClothes } from "./DuduAgainIllustrations.jsx";
-import { CONDITIONS } from "./requestForm.js";
+import { PrepareClothes, ReachChild, SendClothes } from "./DuduAgainIllustrations.jsx";
 import RequestForm from "./RequestForm.jsx";
 import "./DuduAgainPage.css";
 
 const STEPS = [
   { key: "send", Drawing: SendClothes },
-  { key: "check", Drawing: CheckClothes },
-  { key: "credit", Drawing: GetCredit },
+  { key: "prepare", Drawing: PrepareClothes },
+  { key: "reach", Drawing: ReachChild },
 ];
-const FAQ = ["which", "howMuch", "rejected", "use"];
+const FAQ = ["which", "where", "rejected", "points", "pickup"];
 
-/** Dudu between an outfit the child outgrew and a new one */
+/** Dudu between an outfit the child outgrew and the child it will keep warm (no photos of children in need) */
 function Hero() {
   const { t } = useLanguage();
   return (
@@ -32,22 +31,19 @@ function Hero() {
   );
 }
 
-/** Credit per piece by condition — or "decided after we see the clothes" while the shop hasn't set it */
-function CreditValues() {
-  const { t, formatPrice } = useLanguage();
-  const values = duduAgainRules.creditPerPiece;
-  const known = CONDITIONS.every((condition) => values[condition] != null);
-
-  if (!known) return <p className="dudu-again-credit-pending">{t("duduAgain.credit.pending")}</p>;
+/** The charities from config/shop.js — nothing while the list is still empty */
+function Charities() {
+  const { t, localize } = useLanguage();
+  if (!duduAgainCharities.length) return null;
   return (
-    <ul className="dudu-again-credit">
-      {CONDITIONS.map((condition) => (
-        <li key={condition}>
-          <span>{t(`duduAgain.conditions.${condition}`)}</span>
-          <strong>{t("duduAgain.credit.perPiece", { amount: formatPrice(values[condition]) })}</strong>
-        </li>
-      ))}
-    </ul>
+    <>
+      <h3 className="dudu-again-subtitle">{t("duduAgain.charitiesTitle")}</h3>
+      <ul className="dudu-again-charities">
+        {duduAgainCharities.map((charity) => (
+          <li key={charity.en ?? charity.ar}>{localize(charity)}</li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -61,7 +57,7 @@ export default function DuduAgainPage() {
         <header className="dudu-again-hero">
           <Hero />
           <div className="dudu-again-hero-text">
-            <h1 className="dudu-again-title">{t("pages.duduAgain.title")}</h1>
+            <h1 className="dudu-again-title">{t("duduAgain.headline")}</h1>
             <p className="dudu-again-lead">{t("duduAgain.intro")}</p>
             <a href="#dudu-again-request" className="button button-primary">{t("duduAgain.cta")}</a>
           </div>
@@ -80,10 +76,13 @@ export default function DuduAgainPage() {
           </ol>
         </InfoSection>
 
-        <InfoSection title={t("duduAgain.afterTitle")} id="dudu-again-after">
-          <p>{t("duduAgain.afterText")}</p>
-          <h3 className="dudu-again-subtitle">{t("duduAgain.credit.title")}</h3>
-          <CreditValues />
+        <InfoSection title={t("duduAgain.whereTitle")} id="dudu-again-where">
+          <p>{t("duduAgain.whereText")}</p>
+          <p className="dudu-again-promise">{t("duduAgain.wherePromise")}</p>
+          <Charities />
+          <p className="dudu-again-respect">{t("duduAgain.respect")}</p>
+          <h3 className="dudu-again-subtitle">{t("duduAgain.points.title")}</h3>
+          <p className="dudu-again-points">{t("duduAgain.points.text")}</p>
         </InfoSection>
 
         <InfoSection title={t("duduAgain.conditionsTitle")} id="dudu-again-conditions">

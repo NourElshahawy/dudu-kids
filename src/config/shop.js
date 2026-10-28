@@ -42,12 +42,16 @@ export const paymentDetails = {
   },
 };
 
-// "دودو تاني": clothes the child outgrew → store credit.
-// TODO: every rule below is waiting for the shop. While creditPerPiece values are null, the page says
-// "قيمة الرصيد بتتحدد بعد ما نشوف الهدوم" instead of showing amounts.
+// "دودو تاني": clothes the child outgrew → donated to children in need through trusted Egyptian charities,
+// and the mom gets points. Nothing is resold.
+// TODO: every rule below is waiting for the shop. None of them is shown to customers yet: the site only says
+// "هتاخدي نقط على هدومك، وهنعرّفك بعددها لما نتواصل معاكي".
 export const duduAgainRules = {
-  // EGP of store credit per piece, by condition. TODO: set with the shop, e.g. { "like-new": 80, good: 50, used: 25 }
-  creditPerPiece: { "like-new": null, good: null, used: null },
-  minPieces: null, // TODO: smallest pickup the shop accepts (null = no minimum shown)
-  creditValidMonths: null, // TODO: how long the credit can be used
+  pointsPerPiece: null, // TODO: points per accepted piece (the same for every piece, whatever its condition)
+  minPieces: null, // TODO: smallest pickup the shop accepts
+  pointsValidMonths: null, // TODO: how long the points can be used, and what they can be used for
 };
+
+// Charities the clothes go to, shown on the دودو تاني page only once the list has names.
+// TODO: real names from the shop, e.g. { ar: "جمعية ...", en: "... Association" }
+export const duduAgainCharities = [];

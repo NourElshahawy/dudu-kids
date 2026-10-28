@@ -191,6 +191,21 @@ export default function RequestForm() {
         </FormField>
       </fieldset>
 
+      <div className="request-clean">
+        <label className="request-clean-label">
+          <input
+            {...form.field("clean")}
+            type="checkbox"
+            checked={form.values.clean}
+            onChange={(event) => form.setValue("clean", event.target.checked)}
+          />
+          {t("duduAgain.form.clean")}
+        </label>
+        {form.error("clean") && (
+          <p id="field-clean-error" className="form-field-error">{t(form.error("clean"))}</p>
+        )}
+      </div>
+
       <p className="request-note">{t("duduAgain.form.uiOnly")}</p>
       <button type="submit" className="button button-primary request-submit" disabled={sending}>
         {sending ? t("duduAgain.form.sending") : t("duduAgain.form.submit")}
