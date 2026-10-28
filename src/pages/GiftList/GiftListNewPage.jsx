@@ -161,7 +161,7 @@ export default function GiftListNewPage() {
               <dd>{giftListTitle(previewList, t)}</dd>
               <dt>{t("giftList.form.sebouDate")}</dt>
               <dd>
-                {formatDate(`${values.sebouDate}T12:00:00`)} · {countdownText(values.sebouDate, t, formatNumber)}
+                <bdi>{formatDate(`${values.sebouDate}T12:00:00`)}</bdi> · <bdi>{countdownText(values.sebouDate, t, formatNumber)}</bdi>
               </dd>
               {values.message.trim() && (
                 <>

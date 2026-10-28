@@ -7,7 +7,7 @@ import InfoPage, { InfoSection } from "@/components/InfoPage/InfoPage.jsx";
 import "./ShippingPage.css";
 
 export default function ShippingPage() {
-  const { t, localize, formatNumber, formatPrice } = useLanguage();
+  const { t, localize, formatPrice, formatRange } = useLanguage();
   const governorates = useAsync(getGovernorates);
   usePageTitle("pages.shipping");
 
@@ -41,7 +41,7 @@ export default function ShippingPage() {
                     <tr key={entry.key}>
                       <th scope="row">{localize(entry.name)}</th>
                       <td>{formatPrice(entry.fee)}</td>
-                      <td>{t("shippingPage.daysRange", { from: formatNumber(entry.days[0]), to: formatNumber(entry.days[1]) })}</td>
+                      <td>{t("shippingPage.daysRange", { range: formatRange(entry.days[0], entry.days[1]) })}</td>
                     </tr>
                   ))}
                 </tbody>

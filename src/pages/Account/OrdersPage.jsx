@@ -16,7 +16,7 @@ import "./OrdersPage.css";
 
 /** One order: summary always visible, details open with a tap (<details>) */
 function OrderCard({ order, governorateName, sizeLabel }) {
-  const { t, localize, formatNumber, formatDate, formatPrice } = useLanguage();
+  const { t, tn, localize, formatNumber, formatDate, formatPrice } = useLanguage();
   const pieces = order.items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -28,8 +28,8 @@ function OrderCard({ order, governorateName, sizeLabel }) {
             <span className={`order-card-status order-card-status-${order.status}`}>{t(`orders.status.${order.status}`)}</span>
           </span>
           <span className="order-card-meta">
-            {formatDate(order.createdAt)} · {t("shop.count", { count: formatNumber(pieces) })}
-            {order.total != null && <> · <strong>{formatPrice(order.total)}</strong></>}
+            <bdi>{formatDate(order.createdAt)}</bdi> · <bdi>{tn("plural.pieces", pieces)}</bdi>
+            {order.total != null && <> · <strong><bdi>{formatPrice(order.total)}</bdi></strong></>}
           </span>
           <span className="order-card-thumbs" aria-hidden="true">
             {order.items.slice(0, 4).map((item) => (
@@ -45,8 +45,8 @@ function OrderCard({ order, governorateName, sizeLabel }) {
               <li key={`${item.productId}-${item.size}-${index}`}>
                 <Link to={`/product/${item.slug}`}>{localize(item.name)}</Link>
                 <span className="order-card-item-meta">
-                  {sizeLabel(item.size)} × {formatNumber(item.quantity)}
-                  {item.price != null && <> · {formatPrice(item.price * item.quantity)}</>}
+                  <bdi>{sizeLabel(item.size)}</bdi> × <bdi>{formatNumber(item.quantity)}</bdi>
+                  {item.price != null && <> · <bdi>{formatPrice(item.price * item.quantity)}</bdi></>}
                 </span>
               </li>
             ))}

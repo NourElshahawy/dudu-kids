@@ -20,7 +20,7 @@ const CONFETTI = Array.from({ length: 26 }, (_, index) => ({
 
 export default function GiftScene({ width, height, progress }) {
   const { addToCart } = useCart();
-  const { t, formatPrice, formatNumber } = useLanguage();
+  const { t, tn, formatPrice } = useLanguage();
   const layout = useMemo(() => buildLayout(width, height), [width, height]);
   const imageRefs = useRef([]);
 
@@ -187,8 +187,8 @@ export default function GiftScene({ width, height, progress }) {
             <Link to="/shop/gifts" className="gift-title-link">{t("home.gift.panelTitle")}</Link>
           </h2>
           <p className="gift-description">
-            {t("common.pieces", { count: formatNumber(giftProducts.length) })}
-            {total != null && <> · {formatPrice(total)}</>}
+            <bdi>{tn("plural.pieces", giftProducts.length)}</bdi>
+            {total != null && <> · <bdi>{formatPrice(total)}</bdi></>}
           </p>
           <div className="gift-actions">
             <button type="button" className="gift-button gift-button-primary" onClick={addWholeSet}>

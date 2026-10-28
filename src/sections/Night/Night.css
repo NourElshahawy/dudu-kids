@@ -5,6 +5,9 @@
 .night-story {
   position: relative;
   height: 400vh;
+  /* iOS: the scene is 100svh; when the toolbar hides, the strip under it shows this (= the scene's bottom colour) */
+  /* follows the sky: pink until ~25% of the story (scroll 0 + 100vh), night from ~39% (56vh + 100vh) */
+  background: linear-gradient(to bottom, #fdeee6 25%, #4b3d78 39%);
 }
 
 .night-scene {

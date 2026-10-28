@@ -2,6 +2,8 @@
 .wardrobe-section {
   position: relative;
   height: 600vh;
+  /* iOS: the scene is 100svh; when the toolbar hides, the strip under it shows this (= the scene's bottom colour) */
+  background: #e2c3a2;
 }
 
 .wardrobe-scene {
@@ -158,14 +160,14 @@
   padding: 3px 10px;
   border: 0;
   border-radius: 999px;
-  background: var(--color-lavender);
+  background: var(--color-primary); /* white text: 5.7:1 */
   color: #ffffff;
   font-size: 10px;
   font-weight: 600;
   cursor: pointer;
 }
 
-.jacket-tag-add:hover { background: #a98bc4; }
+.jacket-tag-add:hover { background: var(--color-primary-strong); }
 
 /* ---- showcase stand ---- */
 .showcase-stand {
@@ -314,6 +316,7 @@
   padding: 0.3em 1.2em;
   border-radius: var(--radius-pill);
   background: rgb(255 255 255 / 0.8);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: var(--shadow-soft);
 }
@@ -326,6 +329,7 @@
     padding: var(--space-sm);
     border-radius: var(--radius-md);
     background: rgb(255 255 255 / 0.75);
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     text-align: center;
     align-items: center;

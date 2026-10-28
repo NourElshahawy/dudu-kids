@@ -20,7 +20,7 @@ function ChipGroup({ legend, children }) {
  * options = { sizes: [{ key, label }], colors: [{ key, name, hex }], priceRange: { min, max } | null }
  */
 export default function ShopFilters({ filters, options, resultCount, onChange, onClear, open, onClose }) {
-  const { t, localize, formatNumber } = useLanguage();
+  const { t, tn, localize, formatNumber } = useLanguage();
   const closeRef = useDialog(open, onClose);
 
   // the sheet only exists on phones: close it if the screen becomes wide
@@ -128,7 +128,7 @@ export default function ShopFilters({ filters, options, resultCount, onChange, o
             {t("filters.clear")}
           </button>
           <button type="button" className="button button-primary shop-filters-apply" onClick={onClose}>
-            {t("filters.showResults", { count: formatNumber(resultCount) })}
+            {t("filters.showResults", { count: tn("plural.pieces", resultCount) })}
           </button>
         </div>
       </aside>

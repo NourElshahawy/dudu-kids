@@ -6,12 +6,12 @@ import InfoPage from "@/components/InfoPage/InfoPage.jsx";
 import "./FaqPage.css";
 
 export default function FaqPage() {
-  const { t, formatNumber } = useLanguage();
+  const { t, tn } = useLanguage();
   usePageTitle("pages.faq");
 
   // answers may mention the policy numbers from config/shop.js
   const fill = (text) =>
-    text.replace("{exchangeDays}", formatNumber(policies.exchangeDays)).replace("{refundDays}", formatNumber(policies.refundDays));
+    text.replace("{exchangeDays}", tn("plural.days", policies.exchangeDays)).replace("{refundDays}", tn("plural.days", policies.refundDays));
 
   return (
     <InfoPage title={t("pages.faq.title")} intro={t("faqPage.intro")} balloon="mint">

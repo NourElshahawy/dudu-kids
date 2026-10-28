@@ -12,7 +12,7 @@ import "./SearchPage.css";
 export default function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q")?.trim() ?? "";
-  const { t, formatNumber } = useLanguage();
+  const { t, tn } = useLanguage();
   const [draft, setDraft] = useState(query);
   const results = useAsync(() => searchProducts(query), [query]);
 
@@ -62,8 +62,8 @@ export default function SearchPage() {
           >
             {(products) => (
               <>
-                <p className="search-count" role="status">{t("shop.count", { count: formatNumber(products.length) })}</p>
-                <ProductGrid products={products} />
+                <p className="search-count" role="status">{tn("plural.pieces", products.length)}</p>
+                <ProductGrid products={products} headingLevel={2} atTop />
               </>
             )}
           </AsyncContent>

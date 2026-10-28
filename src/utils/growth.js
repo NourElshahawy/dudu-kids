@@ -10,13 +10,6 @@ export function ageInMonths(profile, now = new Date()) {
   return Math.max(0, (now - birth) / AVERAGE_MONTH_MS);
 }
 
-/** The month a given age (in months) is reached, as a Date on the 1st */
-export function dateAtAge(profile, months) {
-  const birth = new Date(profile.birthYear, profile.birthMonth - 1, 15);
-  const date = new Date(birth.getTime() + months * AVERAGE_MONTH_MS);
-  return new Date(date.getFullYear(), date.getMonth(), 1);
-}
-
 const indexOf = (sizes, key) => sizes.findIndex((size) => size.key === key);
 
 /** size for an age: the range that contains it (the last size for older children) */

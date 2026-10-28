@@ -12,7 +12,7 @@
 
   /* ---- text ---- */
   --color-text: #4a3b5c;
-  --color-text-soft: #7d6f8f;
+  --color-text-soft: #6a5c7d; /* 5.1:1 or more on every pastel tint (AA) */
   --color-surface: #ffffff;
 
   /* ---- actions (dark enough for white text: 5.6:1) ---- */
@@ -85,18 +85,24 @@
 
   --page-width: 1280px;
 
+  /* iPhone notch / home bar (0 elsewhere). index.html sets viewport-fit=cover */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
   /* fixed logo (top-left); the account + favourites buttons sit right next to it */
-  --logo-top: clamp(0.6rem, 2vh, 1.1rem);
-  --logo-left: clamp(0.6rem, 2vw, 1.5rem);
+  --logo-top: calc(clamp(0.6rem, 2vh, 1.1rem) + var(--safe-top));
+  --logo-left: calc(clamp(0.6rem, 2vw, 1.5rem) + var(--safe-left));
   --logo-width: clamp(4.8rem, 8vw, 7.2rem);
   --header-button-size: 2.75rem; /* 44px touch target */
 
   /* space kept free at the top for the logo + menu balloon */
-  --header-space: clamp(6rem, 14vh, 8.5rem);
+  --header-space: calc(clamp(6rem, 14vh, 8.5rem) + var(--safe-top));
 
   /* floating laundry basket (bottom corner) and the room it needs under the last content:
      its height (500:360 artwork) + the pieces sticking out of it (14%) + its distance from the edge */
   --basket-width: clamp(6rem, 10vw, 9rem);
-  --basket-bottom: clamp(0.5rem, 3vh, 2rem);
+  --basket-bottom: calc(clamp(0.5rem, 3vh, 2rem) + var(--safe-bottom));
   --basket-clearance: calc(var(--basket-bottom) + var(--basket-width) * 0.72 * 1.14 + var(--space-xs));
 }

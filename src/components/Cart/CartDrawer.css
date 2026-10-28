@@ -18,6 +18,9 @@
   display: flex;
   flex-direction: column;
   width: min(26rem, 92vw);
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  overscroll-behavior: contain;
   background: var(--color-surface);
   box-shadow: var(--shadow-lift);
 }

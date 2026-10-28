@@ -8,6 +8,7 @@ import { useLanguage } from "@/context/LanguageContext.jsx";
 import { getCategories } from "@/services/catalog.js";
 import useAsync from "@/hooks/useAsync.js";
 import useDialog from "@/hooks/useDialog.js";
+import ReducedMotion from "@/components/ReducedMotion/ReducedMotion.jsx";
 
 const EXTRA_LINKS = [
   { labelKey: "nav.giftList", to: "/gift-list/new" },
@@ -75,85 +76,87 @@ export default function BalloonMenu({ open, onClose }) {
   };
 
   return (
-    <AnimatePresence>
-      {open && (
-        <MenuOverlay key="balloon-menu" label={t("nav.menu")}>
-          <button ref={closeRef} type="button" className="balloon-menu-close" onClick={onClose} aria-label={t("nav.closeMenu")}>
-            ✕
-          </button>
+    <ReducedMotion>
+      <AnimatePresence>
+        {open && (
+          <MenuOverlay key="balloon-menu" label={t("nav.menu")}>
+            <button ref={closeRef} type="button" className="balloon-menu-close" onClick={onClose} aria-label={t("nav.closeMenu")}>
+              ✕
+            </button>
 
-          <div className="balloon-menu-content">
-            <nav className="menu-balloons" aria-label={t("nav.categories")}>
-              {categories.map((category, index) => (
-                // The motion element is a plain span inside the Link: wrapping Link itself with
-                // motion.create() re-mounts it during the exit, so the menu never unmounted.
-                <Link key={category.key} to={`/shop/${category.key}`} className="menu-category" onClick={onClose}>
-                  <motion.span
-                    className="menu-category-motion"
-                    initial={{ y: "60vh", opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: "-40vh", opacity: 0, transition: EXIT_FAST }}
-                    transition={{ type: "spring", stiffness: 70, damping: 13, delay: 0.08 + index * 0.09 }}
-                  >
-                    <span className="menu-category-balloon" style={{ animationDelay: `${index * -0.7}s` }}>
-                      <img src={`/mascot/balloon-${category.color}.webp`} alt="" />
-                      <span className="menu-category-label">
-                        <span className="menu-category-name">{localize(category.name)}</span>
-                        <span className="menu-category-subtitle" lang={otherLang}>{category.name[otherLang]}</span>
+            <div className="balloon-menu-content">
+              <nav className="menu-balloons" aria-label={t("nav.categories")}>
+                {categories.map((category, index) => (
+                  // The motion element is a plain span inside the Link: wrapping Link itself with
+                  // motion.create() re-mounts it during the exit, so the menu never unmounted.
+                  <Link key={category.key} to={`/shop/${category.key}`} className="menu-category" onClick={onClose}>
+                    <motion.span
+                      className="menu-category-motion"
+                      initial={{ y: "60vh", opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: "-40vh", opacity: 0, transition: EXIT_FAST }}
+                      transition={{ type: "spring", stiffness: 70, damping: 13, delay: 0.08 + index * 0.09 }}
+                    >
+                      <span className="menu-category-balloon" style={{ animationDelay: `${index * -0.7}s` }}>
+                        <img src={`/mascot/balloon-${category.color}.webp`} alt="" />
+                        <span className="menu-category-label">
+                          <span className="menu-category-name">{localize(category.name)}</span>
+                          <span className="menu-category-subtitle" lang={otherLang}>{category.name[otherLang]}</span>
+                        </span>
                       </span>
-                    </span>
-                    <svg className="menu-category-string" viewBox="0 0 20 80" aria-hidden="true">
-                      <path d="M10 0 C2 18 18 34 10 52 C4 64 14 74 10 80" />
-                    </svg>
-                  </motion.span>
-                </Link>
-              ))}
-            </nav>
-
-            <motion.div
-              className="menu-tools"
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 30, opacity: 0, transition: EXIT_FAST }}
-              transition={{ delay: 0.35, duration: 0.4 }}
-            >
-              <LanguageToggle />
-
-              <form className="menu-search" role="search" onSubmit={handleSearch}>
-                <input
-                  type="search"
-                  className="menu-search-input"
-                  placeholder={t("nav.searchPlaceholder")}
-                  aria-label={t("nav.search")}
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                />
-                <button type="submit" className="menu-search-button">{t("nav.searchButton")}</button>
-              </form>
-
-              <div className="menu-quick-links">
-                <Link to="/shop" className="menu-pill" onClick={onClose}>{t("nav.shopAll")}</Link>
-                <Link to="/account" className="menu-pill" onClick={onClose}>
-                  {user ? t("nav.hello", { name: user.name.split(" ")[0] }) : t("nav.account")}
-                </Link>
-                <Link to="/cart" className="menu-pill" onClick={onClose}>
-                  {t("nav.cart")} <span className="menu-pill-count">{formatNumber(cartCount)}</span>
-                </Link>
-                <Link to="/favorites" className="menu-pill" onClick={onClose}>
-                  <span className="menu-pill-heart" aria-hidden="true">♥</span>
-                  {t("nav.favorites")} <span className="menu-pill-count">{formatNumber(favoritesCount)}</span>
-                </Link>
-                {EXTRA_LINKS.map((link) => (
-                  <Link key={link.to} to={link.to} className="menu-pill menu-pill-soft" onClick={onClose}>
-                    {t(link.labelKey)}
-                    {link.soon && <span className="menu-soon">{t("common.soon")}</span>}
+                      <svg className="menu-category-string" viewBox="0 0 20 80" aria-hidden="true">
+                        <path d="M10 0 C2 18 18 34 10 52 C4 64 14 74 10 80" />
+                      </svg>
+                    </motion.span>
                   </Link>
                 ))}
-              </div>
-            </motion.div>
-          </div>
-        </MenuOverlay>
-      )}
-    </AnimatePresence>
+              </nav>
+
+              <motion.div
+                className="menu-tools"
+                initial={{ y: 30, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: 30, opacity: 0, transition: EXIT_FAST }}
+                transition={{ delay: 0.35, duration: 0.4 }}
+              >
+                <LanguageToggle />
+
+                <form className="menu-search" role="search" onSubmit={handleSearch}>
+                  <input
+                    type="search"
+                    className="menu-search-input"
+                    placeholder={t("nav.searchPlaceholder")}
+                    aria-label={t("nav.search")}
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                  />
+                  <button type="submit" className="menu-search-button">{t("nav.searchButton")}</button>
+                </form>
+
+                <div className="menu-quick-links">
+                  <Link to="/shop" className="menu-pill" onClick={onClose}>{t("nav.shopAll")}</Link>
+                  <Link to="/account" className="menu-pill" onClick={onClose}>
+                    {user ? t("nav.hello", { name: user.name.split(" ")[0] }) : t("nav.account")}
+                  </Link>
+                  <Link to="/cart" className="menu-pill" onClick={onClose}>
+                    {t("nav.cart")} <span className="menu-pill-count">{formatNumber(cartCount)}</span>
+                  </Link>
+                  <Link to="/favorites" className="menu-pill" onClick={onClose}>
+                    <span className="menu-pill-heart" aria-hidden="true">♥</span>
+                    {t("nav.favorites")} <span className="menu-pill-count">{formatNumber(favoritesCount)}</span>
+                  </Link>
+                  {EXTRA_LINKS.map((link) => (
+                    <Link key={link.to} to={link.to} className="menu-pill menu-pill-soft" onClick={onClose}>
+                      {t(link.labelKey)}
+                      {link.soon && <span className="menu-soon">{t("common.soon")}</span>}
+                    </Link>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          </MenuOverlay>
+        )}
+      </AnimatePresence>
+    </ReducedMotion>
   );
 }

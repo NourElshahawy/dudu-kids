@@ -9,7 +9,15 @@ const en = {
     soon: "Soon",
     close: "Close",
     price: "EGP {amount}",
-    pieces: "{count} pieces",
+  },
+
+  // counts: tn("plural.pieces", 3) → "3 pieces"
+  plural: {
+    pieces: { one: "{count} piece", other: "{count} pieces" },
+    days: { one: "{count} day", other: "{count} days" },
+    months: { one: "{count} month", other: "{count} months" },
+    orders: { one: "{count} order", other: "{count} orders" },
+    addresses: { one: "{count} address", other: "{count} addresses" },
   },
 
   nav: {
@@ -28,7 +36,6 @@ const en = {
     cart: "Basket",
     favorites: "Favourites",
     language: "Language",
-    switchLanguage: "التحويل للعربية",
     hello: "Hi, {name}",
     giftList: "Sebou' list",
     dressDudu: "Dress Dudu",
@@ -39,7 +46,7 @@ const en = {
   },
 
   basket: {
-    label: "Basket: {count} items",
+    label: "Basket: {count}",
   },
 
   footer: {
@@ -134,7 +141,7 @@ const en = {
     zoomOut: "Tap to zoom out",
     imageNumber: "Image {number}",
     deliveryNote: "We deliver to every governorate in Egypt — fee and time depend on the governorate.",
-    returnsNote: "Exchanges within {days} days of delivery.",
+    returnsNote: "Exchanges within {days} of delivery.",
     more: "Learn more",
     description: "About this piece",
     related: "You might also like",
@@ -148,7 +155,6 @@ const en = {
   },
 
   shop: {
-    count: "{count} pieces",
     results: "Products",
     sort: "Sort",
     sortOptions: {
@@ -178,7 +184,7 @@ const en = {
     priceTo: "To",
     inStock: "In stock only",
     clear: "Clear filters",
-    showResults: "Show {count} pieces",
+    showResults: "Show {count}",
   },
 
   cart: {
@@ -197,7 +203,7 @@ const en = {
     shippingAtCheckout: "Calculated when you choose your governorate",
     unpricedNote: "A piece in your basket has no price yet, so the order can't be placed right now. We'll let you know as soon as it's priced 💜",
     missingSizes: "Some pieces still need a size before you can check out.",
-    missingSizesCount: "Choose a size for {count} piece(s) before checking out.",
+    missingSizesCount: "Choose a size for {count} before checking out.",
     checkout: "Checkout",
     viewCart: "View basket",
     keepShopping: "Keep shopping",
@@ -226,7 +232,7 @@ const en = {
     apartment: "Apartment",
     landmark: "Landmark",
     landmarkHint: "e.g. next to a pharmacy or opposite a school",
-    deliveryDays: "Delivery within {from}-{to} days",
+    deliveryDays: "Delivery within {range} days",
     payment: {
       cod: { name: "Cash on delivery", note: "Pay in cash when your order arrives." },
       // the notes for these two are in config/shop.js
@@ -305,8 +311,6 @@ const en = {
     hello: "Hello, {name} 💜",
     profile: "My details",
     logout: "Log out",
-    ordersCount: "{count} orders",
-    addressesCount: "{count} addresses",
     tabs: { overview: "My account", orders: "My orders", addresses: "My addresses" },
   },
 
@@ -368,7 +372,7 @@ const en = {
     ],
     feesTitle: "Delivery fees and times",
     days: "Time",
-    daysRange: "{from}-{to} days",
+    daysRange: "{range} days",
     placeholderNote: "These fees and times are approximate until we confirm them with the courier.",
     notesTitle: "Good to know",
     notes: [
@@ -379,7 +383,7 @@ const en = {
   },
 
   returnsPage: {
-    intro: "We want your child comfy in the right size. If something doesn't fit, you can exchange it within {days} days.",
+    intro: "We want your child comfy in the right size. If something doesn't fit, you can exchange it within {days}.",
     howTitle: "How to exchange",
     steps: [
       { title: "Contact us", text: "Send us the order number and the piece you want to exchange." },
@@ -388,14 +392,14 @@ const en = {
       { title: "We send the new one", text: "Another size or another piece — or your money back." },
     ],
     conditionsTitle: "Conditions",
-    withinDays: "Ask within {days} days of delivery.",
+    withinDays: "Ask within {days} of delivery.",
     conditions: [
       "The piece is unworn and unwashed, with its tag still on.",
       "In its original bag or box if it came with one.",
       "We need the order number to find it quickly.",
     ],
     refundTitle: "Refunds",
-    refundText: "If you choose a refund, we send the money within {days} days of the piece reaching us, the same way you paid or to an e-wallet.",
+    refundText: "If you choose a refund, we send the money within {days} of the piece reaching us, the same way you paid or to an e-wallet.",
     feesText: "If the piece is faulty or we sent the wrong one, delivery is on us. Otherwise the courier fee is on you.",
     placeholderNote: "This policy is a draft until the shop confirms the period, delivery fees and refund method.",
     helpTitle: "Need help?",
@@ -471,8 +475,8 @@ const en = {
       {
         title: "Exchange & returns",
         items: [
-          { q: "Can I exchange if the size is wrong?", a: "Yes, within {exchangeDays} days of delivery, as long as the piece is unworn with its tag on.", link: { to: "/returns", label: "Exchange & returns" } },
-          { q: "When do I get my money back?", a: "Within {refundDays} days of the piece reaching us." },
+          { q: "Can I exchange if the size is wrong?", a: "Yes, within {exchangeDays} of delivery, as long as the piece is unworn with its tag on.", link: { to: "/returns", label: "Exchange & returns" } },
+          { q: "When do I get my money back?", a: "Within {refundDays} of the piece reaching us." },
         ],
       },
     ],
@@ -686,7 +690,7 @@ const en = {
       measureNear: "The height and weight are close to the next size ({size}).",
       timeline: "Next sizes",
       now: "Now",
-      estimate: "This is an estimate from the age ({months} months) and our size chart — every child grows their own way. Measure before you buy.",
+      estimate: "This is an estimate from the age ({months}) and our size chart — every child grows their own way. Measure before you buy.",
       prepare: "Get the next size ready: {size}",
       sizeTag: "Size {size}",
       noProducts: "Nothing in this size right now. Check again soon!",
@@ -774,7 +778,6 @@ const en = {
       item: { legend: "Piece {number}", type: "Type", size: "Size", condition: "Condition", choose: "Choose" },
       addItem: "Add a piece",
       removeItem: "Remove piece {number}",
-      count: "{count} pieces",
       itemsMissing: "Fill in the type, size and condition for every piece.",
       pickupTitle: "2. Pickup",
       area: "Area",
@@ -797,7 +800,6 @@ const en = {
     mine: {
       title: "Dudu again requests",
       empty: "You haven't sent clothes to Dudu again yet.",
-      pieces: "{count} pieces",
       new: "Request a pickup",
     },
   },
@@ -990,9 +992,9 @@ const en = {
         id: "returns",
         title: "Exchange & returns",
         items: [
-          "You can ask for an exchange or a return within {exchangeDays} days of delivery.",
+          "You can ask for an exchange or a return within {exchangeDays} of delivery.",
           "The piece must be as you received it: unworn, unwashed and with its tag.",
-          "For returns, the money is sent back within {refundDays} days after the piece reaches us.",
+          "For returns, the money is sent back within {refundDays} after the piece reaches us.",
         ],
       },
       {
@@ -1047,6 +1049,18 @@ const en = {
     ],
   },
 
+  errorPage: {
+    title: "Something went wrong",
+    text: "Dudu tripped while bringing this page. Try reloading, or go back home.",
+    updatedTitle: "The site was updated 🎈",
+    updatedText: "We just released a new version. Reload the page and it will work.",
+    reload: "Reload the page",
+  },
+
+  offline: {
+    text: "You're offline. Your basket and saved things are safe.",
+  },
+
   notFound: {
     title: "Dudu got lost!",
     text: "This page doesn't exist — Dudu floated off after his balloon. Let's go back together.",
@@ -1057,7 +1071,6 @@ const en = {
   pages: {
     home: { title: "Kids clothing", description: "dudu kids: soft, comfy kids clothes from day one — newborn, girls and boys, delivered all over Egypt." },
     shop: { title: "All products", description: "All dudu kids clothing in one place." },
-    category: { title: "{category}", description: "{description}" },
     product: { title: "Product", description: "Product details and available sizes." },
     search: { title: "Search", description: "Search kids clothing at dudu kids." },
     favorites: { title: "Favourites", description: "The things you loved at dudu kids." },

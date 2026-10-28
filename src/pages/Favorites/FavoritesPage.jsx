@@ -11,7 +11,7 @@ import "./FavoritesPage.css";
 
 export default function FavoritesPage() {
   const { ids } = useFavorites();
-  const { t, formatNumber } = useLanguage();
+  const { t, tn } = useLanguage();
   // newest favourite first
   const products = useAsync(() => getProductsByIds([...ids].reverse()), [ids.join(",")]);
   usePageTitle("pages.favorites");
@@ -34,8 +34,8 @@ export default function FavoritesPage() {
         >
           {(list) => (
             <>
-              <p className="favorites-count">{t("shop.count", { count: formatNumber(list.length) })}</p>
-              <ProductGrid products={list} />
+              <p className="favorites-count">{tn("plural.pieces", list.length)}</p>
+              <ProductGrid products={list} headingLevel={2} atTop />
             </>
           )}
         </AsyncContent>

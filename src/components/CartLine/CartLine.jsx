@@ -39,7 +39,7 @@ export default function CartLine({ item, onNavigate }) {
         )}
 
         {size ? (
-          <p className="cart-line-size">{t("product.size")}: {sizeLabel(size)}</p>
+          <p className="cart-line-size">{t("product.size")}: <bdi>{sizeLabel(size)}</bdi></p>
         ) : (
           <label className="cart-line-size-choice">
             <span className="visually-hidden">{t("cart.chooseSizeFor", { name })}</span>

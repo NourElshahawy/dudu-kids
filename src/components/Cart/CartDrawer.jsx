@@ -1,9 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useIsPresent } from "framer-motion";
 import { useCart } from "@/context/CartContext.jsx";
 import { useLanguage } from "@/context/LanguageContext.jsx";
 import useDialog from "@/hooks/useDialog.js";
+import ReducedMotion from "@/components/ReducedMotion/ReducedMotion.jsx";
 import CartLine from "@/components/CartLine/CartLine.jsx";
 import DuduMessage from "@/components/DuduMessage/DuduMessage.jsx";
 import OrderTotals from "@/components/OrderTotals/OrderTotals.jsx";
@@ -84,14 +85,25 @@ function DrawerContent({ onClose }) {
   );
 }
 
-/** The basket opens this side drawer. It closes on Esc, backdrop click and any navigation. */
+/**
+ * The basket opens this side drawer. It closes on Esc, backdrop click and any navigation.
+ * Loaded on demand (see CartContext): it mounts already open the first time.
+ */
 export default function CartDrawer() {
   const { drawerOpen, closeCart } = useCart();
   const { key } = useLocation();
+  const shownAt = useRef(key);
 
+  // a new page closes it (not the page it was opened on)
   useEffect(() => {
+    if (shownAt.current === key) return;
+    shownAt.current = key;
     closeCart();
   }, [key, closeCart]);
 
-  return <AnimatePresence>{drawerOpen && <DrawerContent key="cart-drawer" onClose={closeCart} />}</AnimatePresence>;
+  return (
+    <ReducedMotion>
+      <AnimatePresence>{drawerOpen && <DrawerContent key="cart-drawer" onClose={closeCart} />}</AnimatePresence>
+    </ReducedMotion>
+  );
 }

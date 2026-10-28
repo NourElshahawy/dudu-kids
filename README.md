@@ -63,7 +63,7 @@ app shows its own 404 for unknown paths) and caches the hashed files in `/assets
 ```
 public/
   brand/  mascot/  sky/  scene/     artwork (WebP / SVG)
-  products/                         product photos (~900px) + products/480/ (small copies for cards)
+  products/                         product photos (~900px) + products/480/ and products/320/ (smaller copies)
 src/
   main.jsx  App.jsx                 entry + routes (every page except home is lazy-loaded)
   config/shop.js                    contact details, social links, payment details, policy numbers
@@ -93,16 +93,25 @@ Pages and components never import `data/` — they call `src/services/*` (all as
 | `orders.js` → `subscribeToNewOrders` | demo balloons in development only; the visitor's own last order | Supabase Realtime on `orders` (governorate only) |
 | `childProfiles.js` | localStorage (month + year of birth only, no photos) | a `child_profiles` table owned by the customer |
 | `giftLists.js` | localStorage + a snapshot in the share link (`?d=`, address → governorate only) | `gift_lists` + reservations tables, realtime for `subscribeToGiftList`; the owner token checked by a policy |
-| `utils/image.js` | `/products/480/` copies | Supabase Storage image resizing |
+| `utils/image.js` | `/products/480/` + `/products/320/` copies | Supabase Storage image resizing |
 
 **One known exception:** the home story (`src/sections/`) reads `data/products.js` directly, because its
 layouts are built before the first frame. With Supabase, the home page loads the products first and passes
 them to the sections as props.
 
+**Two more static reads, at build time** (`vite.config.js`): the sitemap (`scripts/sitemap.mjs`) and the
+"first-screen pictures" map that preloads each page's main photo from `index.html`. With Supabase, build both
+from the database (the sitemap at build time; the preload per request in `middleware.js`).
+
 ### Languages
 
 Arabic is the default; the choice is saved in `localStorage` and sets `<html lang dir>`.
-Texts live in `src/locales/` (both files must have the same keys). Prices: `٤٥٠ ج.م` / `EGP 450`.
+Texts live in `src/locales/` (both files must have the same keys — except the extra Arabic plural forms).
+Prices: `٤٥٠ ج.م` / `EGP 450`.
+
+- **Counts**: `tn("plural.pieces", 3)` → "٣ قطع" / "3 pieces" (Arabic: واحدة / اتنين / ٣-١٠ / ١١+).
+- **Numbers next to Arabic text**: number ranges use `formatRange()` (and the size labels in `data/sizes.js` carry
+  the same isolate), and lines that mix sizes, quantities and prices wrap each part in `<bdi>`.
 
 ### Rules we follow
 
@@ -123,7 +132,7 @@ Texts live in `src/locales/` (both files must have the same keys). Prices: `٤٥
 | 4 | Account (mock): login, register, orders, addresses | ✅ |
 | 5 | Sizes, shipping, returns, contact, about, FAQ, 404 | ✅ |
 | 6 | Dudu features: لبّس دودو ✅, لستة السبوع ✅ (reservations sync per device until Supabase), دودو بيكبر معاك ✅ (reminders saved, not sent yet), order balloons ✅, دودو تاني ✅ (UI only) | ✅ |
-| 7 | Polish: all widths, keyboard, contrast, final checks | not started |
+| 7 | Polish: all widths, keyboard, contrast, iPhone safe areas, performance, error page, offline | ✅ |
 
 ---
 

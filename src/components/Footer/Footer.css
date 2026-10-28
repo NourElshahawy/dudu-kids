@@ -1,6 +1,6 @@
 .site-footer {
   position: relative;
-  padding-block: var(--space-xl) var(--space-md);
+  padding-block: var(--space-xl) calc(var(--space-md) + var(--safe-bottom));
   background: #231d45;
   color: #d9d0ee;
 }

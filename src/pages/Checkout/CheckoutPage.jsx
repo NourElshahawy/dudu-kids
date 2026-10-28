@@ -54,7 +54,7 @@ function CheckoutSteps({ errors }) {
 export default function CheckoutPage() {
   const { items, ready, subtotal, missingSizes, clearCart } = useCart();
   const { user } = useAuth();
-  const { t, localize, formatNumber } = useLanguage();
+  const { t, tn, localize, formatRange } = useLanguage();
   const navigate = useNavigate();
   const governorates = useAsync(getGovernorates);
   const savedAddresses = useAsync(() => (user ? getAddresses(user.id) : Promise.resolve([])), [user?.id]);
@@ -89,7 +89,7 @@ export default function CheckoutPage() {
   const governorate = governorates.data?.find((entry) => entry.key === governorateKey);
   const shippingFee = governorate?.fee;
   const deliveryHint = governorate
-    ? t("checkout.deliveryDays", { from: formatNumber(governorate.days[0]), to: formatNumber(governorate.days[1]) })
+    ? t("checkout.deliveryDays", { range: formatRange(governorate.days[0], governorate.days[1]) })
     : null;
 
   // after "place order" the basket empties before the next page shows: keep a calm screen meanwhile
@@ -111,7 +111,7 @@ export default function CheckoutPage() {
 
   if (missingSizes > 0) {
     return (
-      <CheckoutMessage title={t("checkout.sizesFirstTitle")} text={t("cart.missingSizesCount", { count: formatNumber(missingSizes) })}>
+      <CheckoutMessage title={t("checkout.sizesFirstTitle")} text={t("cart.missingSizesCount", { count: tn("plural.pieces", missingSizes) })}>
         <Link to="/cart" className="button button-primary">{t("cart.viewCart")}</Link>
       </CheckoutMessage>
     );

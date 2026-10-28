@@ -11,15 +11,15 @@ export function contactLine(t) {
 }
 
 /** numbers the terms share with the returns, shipping and دودو تاني pages (one source each) */
-export function termsParams(t, { formatNumber, formatPrice }, governorates) {
+export function termsParams(t, { tn, formatNumber, formatPrice }, governorates) {
   const fees = governorates.map((entry) => entry.fee);
   const days = governorates.flatMap((entry) => entry.days);
   const credit = duduAgainRules.creditPerPiece;
   const creditKnown = Object.values(credit).every((value) => value != null);
 
   return {
-    exchangeDays: formatNumber(policies.exchangeDays),
-    refundDays: formatNumber(policies.refundDays),
+    exchangeDays: tn("plural.days", policies.exchangeDays),
+    refundDays: tn("plural.days", policies.refundDays),
     minFee: formatPrice(Math.min(...fees)),
     maxFee: formatPrice(Math.max(...fees)),
     minDays: formatNumber(Math.min(...days)),

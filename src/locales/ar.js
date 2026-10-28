@@ -9,7 +9,15 @@ const ar = {
     soon: "قريبًا",
     close: "اقفل",
     price: "{amount} ج.م",
-    pieces: "{count} قطع",
+  },
+
+  // counts: tn("plural.pieces", 3) → "٣ قطع" (Arabic plural forms: one, two, few = 3-10, many = 11-99, other)
+  plural: {
+    pieces: { zero: "مفيش قطع", one: "قطعة واحدة", two: "قطعتين", few: "{count} قطع", many: "{count} قطعة", other: "{count} قطعة" },
+    days: { zero: "{count} يوم", one: "يوم واحد", two: "يومين", few: "{count} أيام", many: "{count} يوم", other: "{count} يوم" },
+    months: { zero: "{count} شهر", one: "شهر واحد", two: "شهرين", few: "{count} شهور", many: "{count} شهر", other: "{count} شهر" },
+    orders: { zero: "مفيش طلبات", one: "طلب واحد", two: "طلبين", few: "{count} طلبات", many: "{count} طلب", other: "{count} طلب" },
+    addresses: { zero: "مفيش عناوين", one: "عنوان واحد", two: "عنوانين", few: "{count} عناوين", many: "{count} عنوان", other: "{count} عنوان" },
   },
 
   nav: {
@@ -28,7 +36,6 @@ const ar = {
     cart: "السلة",
     favorites: "المفضلة",
     language: "اللغة",
-    switchLanguage: "Switch to English",
     hello: "أهلًا، {name}",
     giftList: "لستة السبوع",
     dressDudu: "لبّس دودو",
@@ -39,7 +46,7 @@ const ar = {
   },
 
   basket: {
-    label: "السلة: {count} قطعة",
+    label: "السلة: {count}",
   },
 
   footer: {
@@ -134,7 +141,7 @@ const ar = {
     zoomOut: "دوسي عشان تبعّدي",
     imageNumber: "صورة {number}",
     deliveryNote: "بنوصّل لكل محافظات مصر — المصاريف والمعاد حسب المحافظة.",
-    returnsNote: "الاستبدال متاح خلال {days} يوم من الاستلام.",
+    returnsNote: "الاستبدال متاح خلال {days} من الاستلام.",
     more: "اعرفي أكتر",
     description: "عن القطعة",
     related: "منتجات ممكن تعجبك",
@@ -148,7 +155,6 @@ const ar = {
   },
 
   shop: {
-    count: "{count} قطعة",
     results: "المنتجات",
     sort: "ترتيب",
     sortOptions: {
@@ -178,7 +184,7 @@ const ar = {
     priceTo: "لحد",
     inStock: "المتاح بس",
     clear: "امسحي الفلاتر",
-    showResults: "شوفي {count} قطعة",
+    showResults: "شوفي {count}",
   },
 
   cart: {
@@ -197,7 +203,7 @@ const ar = {
     shippingAtCheckout: "بيتحسب لما تختاري المحافظة",
     unpricedNote: "في قطعة في السلة لسه سعرها مش متحدد، فمش هنقدر نكمّل الطلب دلوقتي. هنبلغك أول ما السعر ينزل 💜",
     missingSizes: "في قطع لسه محتاجة مقاس قبل ما تكمّلي الطلب.",
-    missingSizesCount: "اختاري المقاس لـ {count} قطعة قبل ما تكمّلي الطلب.",
+    missingSizesCount: "اختاري المقاس لـ {count} قبل ما تكمّلي الطلب.",
     checkout: "كمّلي الطلب",
     viewCart: "شوفي السلة",
     keepShopping: "كمّلي تسوق",
@@ -226,7 +232,7 @@ const ar = {
     apartment: "الشقة",
     landmark: "علامة مميزة",
     landmarkHint: "زي: جنب صيدلية أو قدام مدرسة",
-    deliveryDays: "التوصيل خلال {from}-{to} أيام",
+    deliveryDays: "التوصيل خلال {range} أيام",
     payment: {
       cod: { name: "الدفع عند الاستلام", note: "ادفعي كاش لما الأوردر يوصلك." },
       // the notes for these two are in config/shop.js
@@ -305,8 +311,6 @@ const ar = {
     hello: "أهلًا يا {name} 💜",
     profile: "بياناتي",
     logout: "خروج",
-    ordersCount: "{count} طلب",
-    addressesCount: "{count} عنوان",
     tabs: { overview: "حسابي", orders: "طلباتي", addresses: "عناويني" },
   },
 
@@ -368,7 +372,7 @@ const ar = {
     ],
     feesTitle: "مصاريف ومواعيد التوصيل",
     days: "المدة",
-    daysRange: "{from}-{to} أيام",
+    daysRange: "{range} أيام",
     placeholderNote: "المصاريف والمواعيد دي تقريبية لحد ما نأكدها مع شركة الشحن.",
     notesTitle: "حاجات مهمة",
     notes: [
@@ -379,7 +383,7 @@ const ar = {
   },
 
   returnsPage: {
-    intro: "عايزين طفلك يلبس حاجة مريحة ومقاسها مظبوط. لو في حاجة مش مناسبة، تقدري تستبدليها خلال {days} يوم.",
+    intro: "عايزين طفلك يلبس حاجة مريحة ومقاسها مظبوط. لو في حاجة مش مناسبة، تقدري تستبدليها خلال {days}.",
     howTitle: "خطوات الاستبدال",
     steps: [
       { title: "كلّمينا", text: "ابعتيلنا رقم الطلب والقطعة اللي عايزة تستبدليها." },
@@ -388,14 +392,14 @@ const ar = {
       { title: "بنبعتلك البديل", text: "مقاس تاني أو قطعة تانية، أو بنرجعلك فلوسك." },
     ],
     conditionsTitle: "الشروط",
-    withinDays: "الطلب يكون خلال {days} يوم من الاستلام.",
+    withinDays: "الطلب يكون خلال {days} من الاستلام.",
     conditions: [
       "القطعة متتلبستش ومتغسلتش، والتيكت لسه عليها.",
       "القطعة في كيسها أو علبتها الأصلية لو موجودة.",
       "لازم رقم الطلب عشان نلاقيه بسرعة.",
     ],
     refundTitle: "استرجاع الفلوس",
-    refundText: "لو اخترتي ترجعي الفلوس، بنحوّلها خلال {days} أيام من وصول القطعة لينا، بنفس طريقة الدفع أو على محفظة إلكترونية.",
+    refundText: "لو اخترتي ترجعي الفلوس، بنحوّلها خلال {days} من وصول القطعة لينا، بنفس طريقة الدفع أو على محفظة إلكترونية.",
     feesText: "لو القطعة فيها عيب أو وصلتك غلط، مصاريف الشحن علينا. غير كده بتكون مصاريف المندوب عليكي.",
     placeholderNote: "السياسة دي مسودة لحد ما المحل يأكد المدة ومصاريف الشحن وطريقة رجوع الفلوس.",
     helpTitle: "محتاجة مساعدة؟",
@@ -471,8 +475,8 @@ const ar = {
       {
         title: "الاستبدال والاسترجاع",
         items: [
-          { q: "أقدر أستبدل لو المقاس مش مظبوط؟", a: "أيوه، خلال {exchangeDays} يوم من الاستلام، طول ما القطعة بحالتها والتيكت عليها.", link: { to: "/returns", label: "الاستبدال والاسترجاع" } },
-          { q: "الفلوس بترجع إمتى؟", a: "خلال {refundDays} أيام من وصول القطعة لينا." },
+          { q: "أقدر أستبدل لو المقاس مش مظبوط؟", a: "أيوه، خلال {exchangeDays} من الاستلام، طول ما القطعة بحالتها والتيكت عليها.", link: { to: "/returns", label: "الاستبدال والاسترجاع" } },
+          { q: "الفلوس بترجع إمتى؟", a: "خلال {refundDays} من وصول القطعة لينا." },
         ],
       },
     ],
@@ -686,7 +690,7 @@ const ar = {
       measureNear: "الطول والوزن قرّبوا من المقاس الجاي ({size}).",
       timeline: "المقاسات الجاية",
       now: "دلوقتي",
-      estimate: "ده تقدير من السن ({months} شهر) وجدول المقاسات، وكل طفل بيكبر بطريقته. قيسي طفلك قبل ما تشتري.",
+      estimate: "ده تقدير من السن ({months}) وجدول المقاسات، وكل طفل بيكبر بطريقته. قيسي طفلك قبل ما تشتري.",
       prepare: "جهّزي المقاس الجاي: {size}",
       sizeTag: "مقاس {size}",
       noProducts: "مفيش قطع متاحة في المقاس ده دلوقتي. بصّي تاني قريب!",
@@ -774,7 +778,6 @@ const ar = {
       item: { legend: "قطعة {number}", type: "النوع", size: "المقاس", condition: "الحالة", choose: "اختاري" },
       addItem: "ضيفي قطعة",
       removeItem: "شيلي القطعة {number}",
-      count: "{count} قطعة",
       itemsMissing: "كمّلي النوع والمقاس والحالة لكل قطعة.",
       pickupTitle: "٢. الاستلام",
       area: "المنطقة",
@@ -797,7 +800,6 @@ const ar = {
     mine: {
       title: "طلبات دودو تاني",
       empty: "لسه مبعتيش هدوم لدودو تاني.",
-      pieces: "{count} قطعة",
       new: "اطلبي استلام",
     },
   },
@@ -990,9 +992,9 @@ const ar = {
         id: "returns",
         title: "الاستبدال والاسترجاع",
         items: [
-          "تقدري تطلبي استبدال أو استرجاع خلال {exchangeDays} يوم من الاستلام.",
+          "تقدري تطلبي استبدال أو استرجاع خلال {exchangeDays} من الاستلام.",
           "القطعة لازم تكون بحالتها: من غير لبس أو غسيل، وبالتيكت.",
-          "لو استرجعتي، الفلوس بترجع خلال {refundDays} أيام من وصول القطعة لينا.",
+          "لو استرجعتي، الفلوس بترجع خلال {refundDays} من وصول القطعة لينا.",
         ],
       },
       {
@@ -1047,6 +1049,18 @@ const ar = {
     ],
   },
 
+  errorPage: {
+    title: "حصلت مشكلة صغيرة",
+    text: "دودو وقع وهو بيجيب الصفحة دي. جربي تحدّثي الصفحة، أو ارجعي للرئيسية.",
+    updatedTitle: "الموقع اتحدّث 🎈",
+    updatedText: "نزّلنا نسخة جديدة من الموقع. حدّثي الصفحة وهتشتغل تمام.",
+    reload: "حدّثي الصفحة",
+  },
+
+  offline: {
+    text: "مفيش إنترنت دلوقتي. السلة واللي حفظتيه موجودين.",
+  },
+
   notFound: {
     title: "دودو تاه!",
     text: "الصفحة دي مش موجودة، ودودو طار ورا البالونة. يلا نرجع سوا.",
@@ -1058,7 +1072,6 @@ const ar = {
   pages: {
     home: { title: "ملابس أطفال", description: "دودو كيدز: لبس أطفال ناعم ومريح من أول يوم، لحديثي الولادة والبنات والولاد، مع توصيل لكل مصر." },
     shop: { title: "كل المنتجات", description: "كل لبس دودو كيدز للأطفال في مكان واحد." },
-    category: { title: "{category}", description: "{description}" },
     product: { title: "المنتج", description: "تفاصيل المنتج والمقاسات المتاحة." },
     search: { title: "بحث", description: "دوري على لبس الأطفال في دودو كيدز." },
     favorites: { title: "المفضلة", description: "الحاجات اللي عجبتك من دودو كيدز." },

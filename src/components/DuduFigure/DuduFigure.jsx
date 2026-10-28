@@ -9,11 +9,11 @@ export default function DuduFigure({ balloon = "lavender", alt = "", className =
     <div className={`dudu-figure ${className}`}>
       {balloon ? (
         <>
-          <img src={`/mascot/balloon-${balloon}.webp`} alt="" className="dudu-figure-balloon" />
-          <img src="/mascot/fly-400.webp" alt={alt} className="dudu-figure-body" />
+          <img src={`/mascot/balloon-${balloon}.webp`} alt="" className="dudu-figure-balloon" width="300" height="375" />
+          <img src="/mascot/fly-400.webp" alt={alt} className="dudu-figure-body" width="400" height="648" />
         </>
       ) : (
-        <img src="/mascot/jump-400.webp" alt={alt} className="dudu-figure-body" />
+        <img src="/mascot/jump-400.webp" alt={alt} className="dudu-figure-body" width="400" height="493" />
       )}
     </div>
   );

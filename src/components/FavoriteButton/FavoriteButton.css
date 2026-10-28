@@ -10,7 +10,11 @@
   background: rgb(255 255 255 / 0.92);
   box-shadow: var(--shadow-small);
   cursor: pointer;
+  transition: scale 0.15s var(--ease-soft);
 }
+
+/* a little squeeze while pressed */
+.favorite-button:active { scale: 0.8; }
 
 .favorite-button svg {
   width: 1.4rem;

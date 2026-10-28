@@ -64,7 +64,7 @@
   border-radius: var(--radius-pill);
   background: var(--tint-pink);
   font: inherit;
-  font-size: var(--text-sm);
+  font-size: var(--text-base); /* 16px+: iOS zooms into smaller fields */
   font-weight: 600;
   color: var(--color-text);
 }

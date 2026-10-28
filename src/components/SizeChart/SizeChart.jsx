@@ -6,9 +6,9 @@ import "./SizeChart.css";
 
 /** Size table from sizes.js. highlight = size keys to mark (e.g. the product's sizes) */
 export default function SizeChart({ highlight = [] }) {
-  const { t, localize, formatNumber } = useLanguage();
+  const { t, localize, formatRange } = useLanguage();
   const sizes = useAsync(getSizes);
-  const range = ([from, to]) => `${formatNumber(from)}–${formatNumber(to)}`;
+  const range = ([from, to]) => formatRange(from, to, "–");
 
   return (
     <AsyncContent state={sizes}>

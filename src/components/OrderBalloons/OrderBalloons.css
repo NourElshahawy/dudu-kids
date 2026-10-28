@@ -81,7 +81,7 @@
 /* reduced motion: a small note, no movement (bottom centre, clear of the basket corner) */
 .order-balloon-toast {
   position: absolute;
-  bottom: var(--space-md);
+  bottom: calc(var(--space-md) + var(--safe-bottom));
   left: 50%;
   translate: -50% 0;
   max-width: calc(100% - 2 * var(--basket-width) - var(--space-md));

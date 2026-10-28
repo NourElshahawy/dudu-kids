@@ -1,7 +1,7 @@
 import { forwardRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext.jsx";
 import Modal from "@/components/Modal/Modal.jsx";
-import { productImageProps, smallImage } from "@/utils/image.js";
+import { GALLERY_SIZES, productImageProps, smallImage } from "@/utils/image.js";
 import "./ProductGallery.css";
 
 /**
@@ -29,7 +29,8 @@ const ProductGallery = forwardRef(function ProductGallery({ images, name, catego
   return (
     <div className="product-gallery" data-category={category}>
       <button type="button" className="product-gallery-main" onClick={() => setOpen(true)} aria-label={t("product.zoom")}>
-        <img ref={imageRef} {...productImageProps(images[active], "(max-width: 900px) 90vw, 560px")} alt={name} />
+        {/* the page's biggest picture (LCP): fetched first */}
+        <img ref={imageRef} {...productImageProps(images[active], GALLERY_SIZES)} alt={name} fetchPriority="high" decoding="async" />
         <span className="product-gallery-zoom-hint" aria-hidden="true">⌕</span>
       </button>
 

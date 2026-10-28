@@ -27,7 +27,7 @@ export default function GiftItemsEditor({ items, onQuantity, onRemove }) {
             <div className="gift-items-editor-text">
               <span className="gift-items-editor-name">{name}</span>
               <span className="gift-items-editor-meta">
-                {t("product.size")}: {sizeLabel(item.size)}
+                {t("product.size")}: <bdi>{sizeLabel(item.size)}</bdi>
                 {taken > 0 && <> · {t("giftList.owner.takenCount", { taken: formatNumber(taken) })}</>}
               </span>
             </div>

@@ -40,7 +40,7 @@ function RelatedProducts({ product }) {
 }
 
 function ProductDetails({ product }) {
-  const { t, localize, formatNumber } = useLanguage();
+  const { t, tn, localize } = useLanguage();
   const { addToCart } = useCart();
   const category = useAsync(() => getCategory(product.category), [product.category]);
   const sizes = useAsync(getSizes);
@@ -165,7 +165,7 @@ function ProductDetails({ product }) {
               <span aria-hidden="true">🚚</span> {t("product.deliveryNote")} <Link to="/shipping">{t("product.more")}</Link>
             </li>
             <li>
-              <span aria-hidden="true">🔄</span> {t("product.returnsNote", { days: formatNumber(policies.exchangeDays) })} <Link to="/returns">{t("product.more")}</Link>
+              <span aria-hidden="true">🔄</span> {t("product.returnsNote", { days: tn("plural.days", policies.exchangeDays) })} <Link to="/returns">{t("product.more")}</Link>
             </li>
           </ul>
 

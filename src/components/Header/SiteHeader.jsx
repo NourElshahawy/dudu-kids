@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext.jsx";
 import { useFavorites } from "@/context/FavoritesContext.jsx";
 import { useLanguage } from "@/context/LanguageContext.jsx";
-import BalloonMenu from "./BalloonMenu.jsx";
+import { whenIdle } from "@/utils/whenIdle.js";
 import "./Header.css";
+
+// the open menu uses Framer Motion: it loads after the page (when idle, or on the first tap)
+const loadBalloonMenu = () => import("./BalloonMenu.jsx");
+const BalloonMenu = lazy(loadBalloonMenu);
 
 // Account + favourites: two round buttons right next to the logo (also in the menu)
 function HeaderShortcuts() {
@@ -46,9 +50,12 @@ function HeaderShortcuts() {
 // No classic header bar: the logo sits top-left, a balloon opens the menu top-right
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuUsed, setMenuUsed] = useState(false); // mounted from the first open on (keeps its closing animation)
   const location = useLocation();
   const { pathname } = location;
   const { t } = useLanguage();
+
+  useEffect(() => whenIdle(loadBalloonMenu), []);
 
   // any navigation (links, back/forward) closes the menu
   const [lastLocationKey, setLastLocationKey] = useState(location.key);
@@ -75,7 +82,10 @@ export default function SiteHeader() {
       <button
         type="button"
         className="menu-balloon"
-        onClick={() => setMenuOpen(true)}
+        onClick={() => {
+          setMenuUsed(true);
+          setMenuOpen(true);
+        }}
         aria-label={t("nav.openMenu")}
         aria-expanded={menuOpen}
       >
@@ -92,7 +102,11 @@ export default function SiteHeader() {
         </svg>
       </button>
 
-      <BalloonMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      {menuUsed && (
+        <Suspense fallback={null}>
+          <BalloonMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 }

@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-sm);
+  padding: calc(var(--space-sm) + var(--safe-top)) calc(var(--space-sm) + var(--safe-right)) calc(var(--space-sm) + var(--safe-bottom)) calc(var(--space-sm) + var(--safe-left));
   background: var(--color-backdrop);
 }
 
@@ -14,6 +14,7 @@
   flex-direction: column;
   width: min(100%, 34rem);
   max-height: calc(100vh - 2 * var(--space-sm));
+  max-height: calc(100dvh - 2 * var(--space-sm) - var(--safe-top) - var(--safe-bottom)); /* iOS: follows the toolbar */
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-lift);

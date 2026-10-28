@@ -13,12 +13,12 @@ import "./AccountPage.css";
 
 export default function AccountPage() {
   const { user } = useAuth();
-  const { t, formatNumber } = useLanguage();
+  const { t, tn } = useLanguage();
   const orders = useAsync(() => getOrdersForUser(user), [user.id]);
   const addresses = useAsync(() => getAddresses(user.id), [user.id]);
   usePageTitle("pages.account");
 
-  const count = (state) => (state.data ? formatNumber(state.data.length) : "…");
+  const count = (state, key) => (state.data ? tn(key, state.data.length) : "…");
 
   return (
     <AccountLayout title={t("account.hello", { name: user.name.split(" ")[0] })}>
@@ -40,14 +40,14 @@ export default function AccountPage() {
             <span className="account-shortcut-icon" aria-hidden="true">📦</span>
             <span className="account-shortcut-text">
               <span className="account-shortcut-title">{t("account.tabs.orders")}</span>
-              <span className="account-shortcut-count">{t("account.ordersCount", { count: count(orders) })}</span>
+              <span className="account-shortcut-count">{count(orders, "plural.orders")}</span>
             </span>
           </Link>
           <Link to="/account/addresses" className="account-shortcut">
             <span className="account-shortcut-icon" aria-hidden="true">🏠</span>
             <span className="account-shortcut-text">
               <span className="account-shortcut-title">{t("account.tabs.addresses")}</span>
-              <span className="account-shortcut-count">{t("account.addressesCount", { count: count(addresses) })}</span>
+              <span className="account-shortcut-count">{count(addresses, "plural.addresses")}</span>
             </span>
           </Link>
           <Link to="/favorites" className="account-shortcut">

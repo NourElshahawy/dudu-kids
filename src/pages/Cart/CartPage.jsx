@@ -10,7 +10,7 @@ import "./CartPage.css";
 
 export default function CartPage() {
   const { items, ready, count, subtotal, missingSizes, clearCart } = useCart();
-  const { t, formatNumber } = useLanguage();
+  const { t, tn } = useLanguage();
   const [confirmClear, setConfirmClear] = useState(false);
   usePageTitle("pages.cart");
 
@@ -40,7 +40,7 @@ export default function CartPage() {
     <main className="inner-page">
       <div className="page-container cart-page">
         <h1 className="cart-page-title">
-          {t("cart.title")} <span className="cart-page-count">({t("shop.count", { count: formatNumber(count) })})</span>
+          {t("cart.title")} <span className="cart-page-count">({tn("plural.pieces", count)})</span>
         </h1>
 
         <div className="cart-page-layout">
@@ -68,7 +68,7 @@ export default function CartPage() {
             <h2 className="cart-page-summary-title">{t("cart.summary")}</h2>
             {missingSizes > 0 && (
               <p className="cart-page-warning" role="status">
-                {t("cart.missingSizesCount", { count: formatNumber(missingSizes) })}
+                {t("cart.missingSizesCount", { count: tn("plural.pieces", missingSizes) })}
               </p>
             )}
             <OrderTotals subtotal={subtotal} />

@@ -27,7 +27,7 @@ function buildOptions(products, allSizes) {
 }
 
 function ShopHeader({ category, title, description, count }) {
-  const { t, formatNumber } = useLanguage();
+  const { t, tn } = useLanguage();
   const color = category?.color ?? "lavender";
 
   return (
@@ -35,7 +35,7 @@ function ShopHeader({ category, title, description, count }) {
       <div className="shop-header-text">
         <h1 className="shop-header-title">{title}</h1>
         {description && <p className="shop-header-description">{description}</p>}
-        {count != null && <p className="shop-header-count">{t("shop.count", { count: formatNumber(count) })}</p>}
+        {count != null && <p className="shop-header-count">{tn("plural.pieces", count)}</p>}
       </div>
       <DuduFigure balloon={color} className="shop-header-dudu" />
     </header>
@@ -123,7 +123,7 @@ export default function ShopPage() {
                 </DuduMessage>
               }
             >
-              {(products) => <ProductGrid products={products} />}
+              {(products) => <ProductGrid products={products} headingLevel={2} atTop />}
             </AsyncContent>
           </section>
         </div>

@@ -6,7 +6,7 @@ import "./MyDuduAgainRequests.css";
 
 /** "طلبات دودو تاني" on the account page */
 export default function MyDuduAgainRequests({ user }) {
-  const { t, formatDate, formatNumber } = useLanguage();
+  const { t, tn, formatDate } = useLanguage();
   const requests = useAsync(() => listMyRequests(user), [user.id]);
   const list = requests.data ?? [];
 
@@ -19,7 +19,7 @@ export default function MyDuduAgainRequests({ user }) {
             <li key={request.id} className="my-requests-item">
               <span className="my-requests-number" dir="ltr">{request.number}</span>
               <span className="my-requests-meta">
-                {formatDate(request.createdAt)} · {t("duduAgain.mine.pieces", { count: formatNumber(request.items.length) })}
+                <bdi>{formatDate(request.createdAt)}</bdi> · <bdi>{tn("plural.pieces", request.items.length)}</bdi>
               </span>
               <span className="my-requests-status">{t(`duduAgain.status.${request.status}`)}</span>
             </li>

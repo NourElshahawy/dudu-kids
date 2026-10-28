@@ -80,7 +80,7 @@ function OrderDetails({ order }) {
                 <span className="order-success-item-text">
                   <span className="order-success-item-name">{localize(item.name)}</span>
                   <span className="order-success-item-meta">
-                    {t("product.size")}: {sizeLabel(item.size)} · {t("product.quantity")}: {formatNumber(item.quantity)}
+                    {t("product.size")}: <bdi>{sizeLabel(item.size)}</bdi> · {t("product.quantity")}: <bdi>{formatNumber(item.quantity)}</bdi>
                   </span>
                 </span>
                 {item.price != null && <span className="order-success-item-price">{formatPrice(item.price * item.quantity)}</span>}

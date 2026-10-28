@@ -15,7 +15,7 @@ export default function OwnerGiftItem({ item, product, sizeLabel }) {
       <div className="owner-gift-item-text">
         <span className="owner-gift-item-name">{localize(product.name)}</span>
         <span className="owner-gift-item-meta">
-          {t("product.size")}: {sizeLabel(item.size)} · {t("product.quantity")}: {formatNumber(item.quantity)}
+          {t("product.size")}: <bdi>{sizeLabel(item.size)}</bdi> · {t("product.quantity")}: <bdi>{formatNumber(item.quantity)}</bdi>
         </span>
         <span className="owner-gift-item-progress">
           <span className="owner-gift-item-bar" aria-hidden="true">

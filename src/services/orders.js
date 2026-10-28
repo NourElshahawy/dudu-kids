@@ -28,10 +28,6 @@ export async function getOrder(id) {
   return structuredClone(readStorage(KEY, []).find((order) => order.id === id) ?? null);
 }
 
-export async function getOrders() {
-  return structuredClone(readStorage(KEY, []));
-}
-
 /** Orders of a customer: placed while logged in, or earlier with the same phone number. */
 export async function getOrdersForUser(user) {
   const orders = readStorage(KEY, []).filter(

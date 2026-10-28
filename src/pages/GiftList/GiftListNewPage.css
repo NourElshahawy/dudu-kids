@@ -153,6 +153,7 @@
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-pill);
   background: rgb(255 255 255 / 0.92);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: var(--shadow-lift);
 }

@@ -1,7 +1,7 @@
 /* ===== Floating laundry basket = the cart ===== */
 .laundry-basket {
   position: fixed;
-  left: clamp(0.75rem, 3vw, 2.5rem);
+  left: calc(clamp(0.75rem, 3vw, 2.5rem) + var(--safe-left));
   bottom: var(--basket-bottom);
   width: var(--basket-width);
   aspect-ratio: 500 / 360;
@@ -51,6 +51,7 @@
   font-size: var(--text-sm);
   font-weight: 700;
   box-shadow: 0 4px 10px rgb(74 59 92 / 0.25);
+  animation: basket-count-pop 0.45s var(--ease-soft);
 }
 
 .falling-item {
@@ -62,3 +63,11 @@
   object-fit: contain;
 }
 
+
+
+/* the count pops in (was a spring: small → a bit too big → right size) */
+@keyframes basket-count-pop {
+  0% { scale: 0.4; }
+  60% { scale: 1.15; }
+  100% { scale: 1; }
+}

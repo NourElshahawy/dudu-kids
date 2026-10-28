@@ -71,7 +71,7 @@ function NextSizeProducts({ profile, size, sizes }) {
           {shown ? (
             <>
               {fallback && <p className="child-result-fallback">{t("grow.result.biggerInstead", { size: localize(shown.label) })}</p>}
-              <ProductGrid products={products} quickSize={shown.key} quickSizeLabel={t("grow.result.sizeTag", { size: localize(shown.label) })} />
+              <ProductGrid products={products} headingLevel={4} quickSize={shown.key} quickSizeLabel={t("grow.result.sizeTag", { size: localize(shown.label) })} />
             </>
           ) : (
             <DuduMessage text={t("grow.result.noProducts")} balloon="mint" compact />
@@ -121,7 +121,7 @@ function ReminderToggle({ profile }) {
 
 /** One child: current size, when the next size starts, a short timeline and pieces in the next size */
 export default function ChildResult({ profile, onEdit, onDelete }) {
-  const { t, localize, formatMonth, formatNumber } = useLanguage();
+  const { t, tn, localize, formatMonth } = useLanguage();
   const childName = useChildName();
   const sizes = useAsync(getSizes);
   if (!sizes.data) return null;
@@ -177,7 +177,7 @@ export default function ChildResult({ profile, onEdit, onDelete }) {
       )}
 
       <p className="child-result-estimate">
-        {t("grow.result.estimate", { months: formatNumber(Math.floor(plan.age)) })}
+        {t("grow.result.estimate", { months: tn("plural.months", Math.floor(plan.age)) })}
       </p>
 
       {next && (

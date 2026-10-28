@@ -1,10 +1,16 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { loadCartLines, saveCartLines } from "@/services/cart.js";
 import { getProductsByIds } from "@/services/products.js";
 import LaundryBasket from "@/components/Cart/LaundryBasket.jsx";
-import FallingItem from "@/components/Cart/FallingItem.jsx";
-import CartDrawer from "@/components/Cart/CartDrawer.jsx";
+import { whenIdle } from "@/utils/whenIdle.js";
 import "@/components/Cart/Cart.css";
+
+// The drawer and the falling pieces use Framer Motion: they load after the page (when idle, or on first use),
+// so the first screen of every page doesn't wait for them.
+const loadFallingItem = () => import("@/components/Cart/FallingItem.jsx");
+const loadCartDrawer = () => import("@/components/Cart/CartDrawer.jsx");
+const FallingItem = lazy(loadFallingItem);
+const CartDrawer = lazy(loadCartDrawer);
 
 const CartContext = createContext(null);
 
@@ -42,6 +48,14 @@ export function CartProvider({ children }) {
   const [ready, setReady] = useState(false); // saved basket loaded
   const [fallingItems, setFallingItems] = useState([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerUsed, setDrawerUsed] = useState(false); // mounted from the first open on (keeps its closing animation)
+
+  useEffect(() => {
+    whenIdle(() => {
+      loadFallingItem();
+      loadCartDrawer();
+    });
+  }, []);
 
   // restore the saved basket (anything added in the meantime is kept)
   useEffect(() => {
@@ -118,7 +132,10 @@ export function CartProvider({ children }) {
   }, []);
 
   const clearCart = useCallback(() => setItems([]), []);
-  const openCart = useCallback(() => setDrawerOpen(true), []);
+  const openCart = useCallback(() => {
+    setDrawerUsed(true);
+    setDrawerOpen(true);
+  }, []);
   const closeCart = useCallback(() => setDrawerOpen(false), []);
 
   const value = useMemo(() => {
@@ -148,10 +165,12 @@ export function CartProvider({ children }) {
       {children}
 
       <LaundryBasket ref={basketRef} items={items} count={value.count} onOpen={openCart} expanded={drawerOpen} />
-      {fallingItems.map((falling) => (
-        <FallingItem key={falling.key} falling={falling} onLanded={handleLanded} />
-      ))}
-      <CartDrawer />
+      <Suspense fallback={null}>
+        {fallingItems.map((falling) => (
+          <FallingItem key={falling.key} falling={falling} onLanded={handleLanded} />
+        ))}
+        {drawerUsed && <CartDrawer />}
+      </Suspense>
     </CartContext.Provider>
   );
 }

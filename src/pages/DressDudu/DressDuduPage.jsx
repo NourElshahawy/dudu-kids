@@ -7,6 +7,7 @@ import { getProducts, getProductsByIds } from "@/services/products.js";
 import { loadOutfitIds, saveOutfitIds } from "@/services/dressDudu.js";
 import useAsync from "@/hooks/useAsync.js";
 import usePageTitle from "@/hooks/usePageTitle.js";
+import ReducedMotion from "@/components/ReducedMotion/ReducedMotion.jsx";
 import { smallImage } from "@/utils/image.js";
 import DressableDudu from "./DressableDudu.jsx";
 import OutfitCard from "./OutfitCard.jsx";
@@ -144,107 +145,109 @@ export default function DressDuduPage() {
     : t("dressDudu.duduNothing");
 
   return (
-    <main className="inner-page dress-page">
-      <div className="dress-game">
-        <section className="dress-stage" data-dragging={drag ? "" : undefined} data-drop-ready={drag?.over ? "" : undefined}>
-          <div className="dress-stage-sky" aria-hidden="true">
-            <img src="/sky/cloud-medium-1.webp" alt="" className="dress-cloud dress-cloud-1" />
-            <img src="/sky/cloud-small-2.webp" alt="" className="dress-cloud dress-cloud-2" />
-            <img src="/sky/star-3.webp" alt="" className="dress-star dress-star-1" />
-            <img src="/sky/sparkle-2.webp" alt="" className="dress-star dress-star-2" />
-            <img src="/sky/heart-1.webp" alt="" className="dress-star dress-star-3" />
-          </div>
+    <ReducedMotion>
+      <main className="inner-page dress-page">
+        <div className="dress-game">
+          <section className="dress-stage" data-dragging={drag ? "" : undefined} data-drop-ready={drag?.over ? "" : undefined}>
+            <div className="dress-stage-sky" aria-hidden="true">
+              <img src="/sky/cloud-medium-1.webp" alt="" className="dress-cloud dress-cloud-1" />
+              <img src="/sky/cloud-small-2.webp" alt="" className="dress-cloud dress-cloud-2" />
+              <img src="/sky/star-3.webp" alt="" className="dress-star dress-star-1" />
+              <img src="/sky/sparkle-2.webp" alt="" className="dress-star dress-star-2" />
+              <img src="/sky/heart-1.webp" alt="" className="dress-star dress-star-3" />
+            </div>
 
-          <div className="dress-heading">
-            <h1 className="dress-title">{t("pages.dressDudu.title")}</h1>
-            <p className="dress-hint">{t("dressDudu.hint")}</p>
-          </div>
+            <div className="dress-heading">
+              <h1 className="dress-title">{t("pages.dressDudu.title")}</h1>
+              <p className="dress-hint">{t("dressDudu.hint")}</p>
+            </div>
 
-          <div className="dress-dudu-area">
-            <div className="dress-dudu-glow" aria-hidden="true" />
-            <DressableDudu
-              ref={canvasRef}
-              className="dress-dudu"
-              outfit={outfit}
-              anchorOf={anchorOf}
-              launch={launch}
-              happy={happy}
-              happyKey={happyKey}
-              registerPiece={registerPiece}
-              label={duduLabel}
-            >
-              {editing && (
-                <Suspense fallback={null}>
-                  <AnchorEditor
-                    pieces={pieces}
-                    anchorOf={anchorOf}
-                    canvasRef={canvasRef}
-                    panelTarget={document.body}
-                    onChange={(id, anchor) => setOverrides((current) => ({ ...current, [id]: anchor }))}
-                  />
-                </Suspense>
-              )}
-            </DressableDudu>
-          </div>
+            <div className="dress-dudu-area">
+              <div className="dress-dudu-glow" aria-hidden="true" />
+              <DressableDudu
+                ref={canvasRef}
+                className="dress-dudu"
+                outfit={outfit}
+                anchorOf={anchorOf}
+                launch={launch}
+                happy={happy}
+                happyKey={happyKey}
+                registerPiece={registerPiece}
+                label={duduLabel}
+              >
+                {editing && (
+                  <Suspense fallback={null}>
+                    <AnchorEditor
+                      pieces={pieces}
+                      anchorOf={anchorOf}
+                      canvasRef={canvasRef}
+                      panelTarget={document.body}
+                      onChange={(id, anchor) => setOverrides((current) => ({ ...current, [id]: anchor }))}
+                    />
+                  </Suspense>
+                )}
+              </DressableDudu>
+            </div>
 
-          {pieces.length > 0 && (
-            <ul className="dress-worn" aria-label={t("dressDudu.wearing")}>
-              {SLOTS.filter((slot) => outfit[slot]).map((slot) => {
-                const product = outfit[slot];
-                return (
-                  <li key={product.id}>
-                    <button
-                      type="button"
-                      className="dress-worn-item"
-                      onClick={() => takeOff(slot)}
-                      aria-label={t("dressDudu.takeOffNamed", { name: localize(product.name) })}
-                    >
-                      <img src={smallImage(product.images[0])} alt="" />
-                      <span className="dress-worn-remove" aria-hidden="true">×</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
+            {pieces.length > 0 && (
+              <ul className="dress-worn" aria-label={t("dressDudu.wearing")}>
+                {SLOTS.filter((slot) => outfit[slot]).map((slot) => {
+                  const product = outfit[slot];
+                  return (
+                    <li key={product.id}>
+                      <button
+                        type="button"
+                        className="dress-worn-item"
+                        onClick={() => takeOff(slot)}
+                        aria-label={t("dressDudu.takeOffNamed", { name: localize(product.name) })}
+                      >
+                        <img src={smallImage(product.images[0])} alt="" />
+                        <span className="dress-worn-remove" aria-hidden="true">×</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
 
-        <section className="dress-panel" aria-label={t("dressDudu.clothes")}>
-          <div className="dress-actions">
-            <button type="button" className="button button-secondary dress-reset" onClick={resetOutfit} disabled={!pieces.length}>
-              {t("dressDudu.reset")}
-            </button>
-            <button type="button" className="button button-primary dress-done" onClick={() => setCardOpen(true)} disabled={!pieces.length}>
-              {t("dressDudu.done")}
-            </button>
-          </div>
+          <section className="dress-panel" aria-label={t("dressDudu.clothes")}>
+            <div className="dress-actions">
+              <button type="button" className="button button-secondary dress-reset" onClick={resetOutfit} disabled={!pieces.length}>
+                {t("dressDudu.reset")}
+              </button>
+              <button type="button" className="button button-primary dress-done" onClick={() => setCardOpen(true)} disabled={!pieces.length}>
+                {t("dressDudu.done")}
+              </button>
+            </div>
 
-          <ProductTray
-            products={products.data ?? []}
-            filter={filter}
-            onFilter={setFilter}
-            wornIds={pieces.map((product) => product.id)}
-            draggingId={drag?.product.id}
-            onPointerDown={onPointerDown}
-            onChoose={handleChoose}
+            <ProductTray
+              products={products.data ?? []}
+              filter={filter}
+              onFilter={setFilter}
+              wornIds={pieces.map((product) => product.id)}
+              draggingId={drag?.product.id}
+              onPointerDown={onPointerDown}
+              onChoose={handleChoose}
+            />
+          </section>
+        </div>
+
+        {drag && (
+          <motion.img
+            ref={ghostRef}
+            src={smallImage(drag.product.images[0])}
+            alt=""
+            className="dress-ghost"
+            style={{ x, y }}
+            aria-hidden="true"
           />
-        </section>
-      </div>
+        )}
 
-      {drag && (
-        <motion.img
-          ref={ghostRef}
-          src={smallImage(drag.product.images[0])}
-          alt=""
-          className="dress-ghost"
-          style={{ x, y }}
-          aria-hidden="true"
-        />
-      )}
+        <OutfitCard open={cardOpen} outfit={outfit} anchorOf={anchorOf} onClose={() => setCardOpen(false)} onBuy={buyOutfit} />
 
-      <OutfitCard open={cardOpen} outfit={outfit} anchorOf={anchorOf} onClose={() => setCardOpen(false)} onBuy={buyOutfit} />
-
-      <p className="visually-hidden" role="status">{announcement}</p>
-    </main>
+        <p className="visually-hidden" role="status">{announcement}</p>
+      </main>
+    </ReducedMotion>
   );
 }

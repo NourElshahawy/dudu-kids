@@ -278,7 +278,7 @@
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   font: inherit;
-  font-size: var(--text-sm);
+  font-size: var(--text-base); /* 16px+: iOS zooms into smaller fields */
   color: var(--color-text);
 }
 

@@ -66,7 +66,7 @@ function ItemRow({ item, index, sizes, showErrors, onChange, onRemove, canRemove
 /** The pickup request (UI only: saved on this device through services/duduAgain.js) */
 export default function RequestForm() {
   const { user } = useAuth();
-  const { t, localize, formatNumber } = useLanguage();
+  const { t, tn, localize } = useLanguage();
   const sizes = useAsync(getSizes);
   const governorates = useAsync(getGovernorates);
   const savedAddresses = useAsync(() => (user ? getAddresses(user.id) : Promise.resolve([])), [user?.id]);
@@ -148,7 +148,7 @@ export default function RequestForm() {
         </ul>
         {tried && !itemsValid && <p className="form-field-error" role="alert">{t("duduAgain.form.itemsMissing")}</p>}
         <div className="request-items-footer">
-          <span className="request-items-count">{t("duduAgain.form.count", { count: formatNumber(items.length) })}</span>
+          <span className="request-items-count">{tn("plural.pieces", items.length)}</span>
           {items.length < MAX_ITEMS && (
             <button type="button" className="button button-secondary" onClick={() => setItems((current) => [...current, emptyItem()])}>
               + {t("duduAgain.form.addItem")}

@@ -50,7 +50,7 @@ export default function GuestGiftItem({ list, item, product, sizeLabel }) {
             (item.quantity > 1 ? t("giftList.guest.availableMany", { count: formatNumber(item.quantity) }) : t("giftList.guest.available"))}
         </span>
         <h3 className="guest-gift-item-name">{name}</h3>
-        <span className="guest-gift-item-meta">{t("product.size")}: {sizeLabel(item.size)}</span>
+        <span className="guest-gift-item-meta">{t("product.size")}: <bdi>{sizeLabel(item.size)}</bdi></span>
         <ProductPrice price={product.price} compareAtPrice={product.compareAtPrice} />
 
         {remaining > 0 &&

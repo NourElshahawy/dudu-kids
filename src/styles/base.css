@@ -28,6 +28,22 @@ button { font: inherit; color: inherit; }
 
 a { color: inherit; text-decoration: none; }
 
+/* iPhone / iPad Safari zooms into any form field whose text is under 16px: never go below that there */
+@supports (-webkit-touch-callout: none) {
+  input,
+  select,
+  textarea { font-size: max(16px, 1em) !important; }
+}
+
+/* no grey flash on tap; the focus and hover styles show what was pressed */
+a,
+button,
+label,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* no double-tap zoom delay */
+}
+
 /* English parts inside Arabic pages */
 :lang(en) { direction: ltr; }
 
@@ -43,7 +59,9 @@ a { color: inherit; text-decoration: none; }
 
 /* every page except home: leaves room for the fixed logo + menu balloon */
 .inner-page {
-  min-height: 80vh;
+  /* at least one screen: the footer stays below while the page (or its data) loads — no layout shift */
+  min-height: 100vh;
+  min-height: 100svh;
   padding-block: var(--header-space) var(--space-2xl);
   background: var(--page-background);
 }

@@ -5,9 +5,9 @@ import { policies } from "@/config/shop.js";
 import InfoPage, { InfoSection } from "@/components/InfoPage/InfoPage.jsx";
 
 export default function ReturnsPage() {
-  const { t, formatNumber } = useLanguage();
+  const { t, tn } = useLanguage();
   usePageTitle("pages.returns");
-  const exchangeDays = formatNumber(policies.exchangeDays);
+  const exchangeDays = tn("plural.days", policies.exchangeDays);
 
   return (
     <InfoPage title={t("pages.returns.title")} intro={t("returnsPage.intro", { days: exchangeDays })} balloon="mint">
@@ -32,7 +32,7 @@ export default function ReturnsPage() {
       </InfoSection>
 
       <InfoSection title={t("returnsPage.refundTitle")} id="returns-refund">
-        <p>{t("returnsPage.refundText", { days: formatNumber(policies.refundDays) })}</p>
+        <p>{t("returnsPage.refundText", { days: tn("plural.days", policies.refundDays) })}</p>
         <p>{t("returnsPage.feesText")}</p>
         {/* TODO: confirm the whole policy (periods, who pays the courier, refund method) with the shop */}
         <p className="info-note">{t("returnsPage.placeholderNote")}</p>

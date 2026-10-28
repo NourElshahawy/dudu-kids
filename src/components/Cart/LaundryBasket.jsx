@@ -1,6 +1,5 @@
 import { forwardRef } from "react";
 import { useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext.jsx";
 import { smallImage } from "@/utils/image.js";
 import { isBasketHidden } from "@/utils/basket.js";
@@ -8,7 +7,7 @@ import { isBasketHidden } from "@/utils/basket.js";
 // The floating basket: shows the last pieces dropped in, opens the cart drawer.
 // Not shown on the cart / checkout / thank-you pages (addToCart then skips the falling animation).
 const LaundryBasket = forwardRef(function LaundryBasket({ items, count, onOpen, expanded }, ref) {
-  const { t, formatNumber } = useLanguage();
+  const { t, tn, formatNumber } = useLanguage();
   const { pathname } = useLocation();
   const lastItems = items.slice(-3);
 
@@ -19,7 +18,7 @@ const LaundryBasket = forwardRef(function LaundryBasket({ items, count, onOpen, 
       type="button"
       ref={ref}
       className="laundry-basket"
-      aria-label={t("basket.label", { count: formatNumber(count) })}
+      aria-label={t("basket.label", { count: tn("plural.pieces", count) })}
       aria-haspopup="dialog"
       aria-expanded={expanded}
       onClick={onOpen}
@@ -37,19 +36,12 @@ const LaundryBasket = forwardRef(function LaundryBasket({ items, count, onOpen, 
       </div>
       <img src="/scene/laundry-basket-front.svg" alt="" className="laundry-basket-layer" />
 
-      <AnimatePresence>
-        {count > 0 && (
-          <motion.span
-            key={count}
-            className="laundry-basket-count"
-            initial={{ scale: 0.4 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 500, damping: 14 }}
-          >
-            {formatNumber(count)}
-          </motion.span>
-        )}
-      </AnimatePresence>
+      {/* key: a new count mounts again, so the pop plays on every change */}
+      {count > 0 && (
+        <span key={count} className="laundry-basket-count">
+          {formatNumber(count)}
+        </span>
+      )}
     </button>
   );
 });
