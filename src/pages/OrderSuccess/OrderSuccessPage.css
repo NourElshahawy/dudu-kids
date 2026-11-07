@@ -206,3 +206,25 @@
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
+
+/* ---- not confirmed yet: a sales rep confirms on WhatsApp ---- */
+.order-success-pending {
+  padding: 0.2em 0.9em;
+  border-radius: var(--radius-pill);
+  background: var(--tint-peach);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.order-success-resend-hint {
+  flex-basis: 100%;
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.order-success-resend {
+  background: var(--color-whatsapp);
+  color: var(--color-on-whatsapp);
+}

@@ -4,7 +4,8 @@ import { useAuth } from "@/context/AuthContext.jsx";
 import { useCart } from "@/context/CartContext.jsx";
 import { useLanguage } from "@/context/LanguageContext.jsx";
 import { getGovernorates } from "@/services/shipping.js";
-import { createOrder } from "@/services/orders.js";
+import { createOrder, prepareOrder } from "@/services/orders.js";
+import { getSizes } from "@/services/catalog.js";
 import { getAddresses } from "@/services/addresses.js";
 import { getGiftList } from "@/services/giftLists.js";
 import useAsync from "@/hooks/useAsync.js";
@@ -12,6 +13,8 @@ import useForm from "@/hooks/useForm.js";
 import usePageTitle from "@/hooks/usePageTitle.js";
 import { normalizeEgyptianPhone } from "@/utils/validation.js";
 import { giftListTitle } from "@/utils/giftList.js";
+import { buildOrderMessage, openWhatsapp } from "@/utils/whatsappOrder.js";
+import { shopWhatsapp, whatsappLink } from "@/config/shop.js";
 import DuduMessage from "@/components/DuduMessage/DuduMessage.jsx";
 import LegalConsent from "@/components/LegalConsent/LegalConsent.jsx";
 import FormField from "@/components/FormField/FormField.jsx";
@@ -57,6 +60,7 @@ export default function CheckoutPage() {
   const { t, tn, localize, formatRange } = useLanguage();
   const navigate = useNavigate();
   const governorates = useAsync(getGovernorates);
+  const sizes = useAsync(getSizes); // size names for the WhatsApp message
   const savedAddresses = useAsync(() => (user ? getAddresses(user.id) : Promise.resolve([])), [user?.id]);
 
   // gifts from a "لستة السبوع": the list's address can be used (never shown) when they all come from one list
@@ -117,9 +121,15 @@ export default function CheckoutPage() {
     );
   }
 
-  const placeOrder = async (values) => {
-    setPlacing(true);
-    const order = await createOrder({
+  // the colour chosen on the product page, or the only one the piece comes in
+  const orderColor = (product, key) => {
+    const color = product.colors.find((entry) => entry.key === key) ?? (product.colors.length === 1 ? product.colors[0] : null);
+    return color ? { key: color.key, name: color.name } : null;
+  };
+
+  // No await before openWhatsapp(): phones only let a page open WhatsApp straight from the tap itself.
+  const placeOrder = (values) => {
+    const order = prepareOrder({
       userId: user?.id ?? null,
       customer: {
         name: values.name.trim(),
@@ -133,23 +143,35 @@ export default function CheckoutPage() {
       // where it goes (also for the list's address, whose governorate is known): fee + the home "order balloon"
       shippingGovernorate: governorate?.key ?? null,
       payment: values.payment,
-      items: items.map(({ product, size, quantity, gift }) => ({
+      notes: values.notes.trim() || null,
+      items: items.map(({ product, size, color, quantity, gift }) => ({
         productId: product.id,
+        sku: product.sku ?? product.id,
         slug: product.slug,
         name: product.name,
         image: product.images[0],
         size,
+        color: orderColor(product, color),
         quantity,
-        price: product.price,
+        price: product.price, // unit price
         gift: gift ? { listId: gift.listId, itemId: gift.itemId, babyName: gift.babyName, parentName: gift.parentName } : null,
       })),
       subtotal,
-      // the list's address: the fee is confirmed on the phone call
+      // the list's address: the fee is confirmed with the sales rep
       shippingFee: shippingFee ?? null,
       total: shippingFee == null ? null : subtotal + shippingFee,
     });
-    clearCart();
-    navigate(`/order/success?order=${order.id}`, { replace: true });
+    const message = buildOrderMessage(order, { sizes: sizes.data ?? [], governorates: governorates.data ?? [] });
+    const link = whatsappLink(message); // null while the shop's number isn't set: the order is just saved
+
+    // saved first (localStorage is written before createOrder returns), then WhatsApp, then the basket is emptied
+    const saving = createOrder({ ...order, whatsappMessage: link ? message : null });
+    if (link) openWhatsapp(link);
+    setPlacing(true);
+    saving.then((saved) => {
+      clearCart();
+      navigate(`/order/success?order=${encodeURIComponent(saved.id)}`, { replace: true });
+    });
   };
 
   const unpriced = subtotal == null;
@@ -217,6 +239,9 @@ export default function CheckoutPage() {
             <fieldset className="checkout-section">
               <legend className="checkout-section-title">{t("checkout.paymentTitle")}</legend>
               <PaymentOptions value={form.values.payment} onChange={(key) => form.setValue("payment", key)} />
+              <FormField label={t("checkout.notes")} name="notes" hint={t("checkout.notesHint")} optional>
+                <textarea {...form.field("notes")} rows={3} maxLength={300} />
+              </FormField>
               <p className="checkout-note">{t("checkout.paymentUiOnly")}</p>
             </fieldset>
 
@@ -224,6 +249,7 @@ export default function CheckoutPage() {
             <button type="submit" className="button button-primary checkout-submit" disabled={unpriced}>
               {t("checkout.placeOrder")}
             </button>
+            {shopWhatsapp && <p className="checkout-submit-hint">{t("checkout.placeOrderHint")}</p>}
             <LegalConsent context="checkout" />
           </form>
 

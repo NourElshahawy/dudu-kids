@@ -100,6 +100,21 @@
   font-size: var(--text-lg);
 }
 
+/* "WhatsApp opens with your order written out" */
+.checkout-submit-hint {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-whatsapp-text);
+  text-align: center;
+}
+
+/* "the sales rep sends the payment details on WhatsApp" under the paid methods */
+.payment-option-whatsapp {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-whatsapp-text);
+}
+
 /* ---- payment cards ---- */
 .payment-options {
   display: flex;

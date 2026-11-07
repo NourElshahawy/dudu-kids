@@ -35,6 +35,11 @@
   --color-border: #e6dcef;
   --color-backdrop: rgb(43 35 80 / 0.45);
 
+  /* ---- WhatsApp (order confirmation, contact) ---- */
+  --color-whatsapp: #25d366;
+  --color-on-whatsapp: #0b3d20;      /* on WhatsApp green: 7.8:1 */
+  --color-whatsapp-text: #11703b;    /* WhatsApp-green text on white: 6.1:1 */
+
   /* ---- inner pages background (soft morning sky) ---- */
   --page-background: linear-gradient(to bottom, #dff1ff, #f3e8fb 45%, #fff3d6);
 

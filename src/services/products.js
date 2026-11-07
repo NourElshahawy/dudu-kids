@@ -1,4 +1,5 @@
-// Product queries. Today they read the static file; with Supabase only this file changes.
+// Product queries. Today they read the Excel import (data/products.js = products.generated.json + product-overrides.js);
+// with Supabase only this file changes.
 // Note: the home story scenes (src/sections/*) still read data/products.js directly,
 // because their layouts are built synchronously before the first frame.
 import { products } from "@/data/products.js";

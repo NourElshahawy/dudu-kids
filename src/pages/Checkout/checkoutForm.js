@@ -13,9 +13,12 @@ export const INITIAL_VALUES = {
   ...EMPTY_ADDRESS,
   // payment
   payment: "cod",
+  // optional notes for the sales rep (sent in the WhatsApp message)
+  notes: "",
 };
 
-// UI only for now: nothing is charged. TODO: connect the real payment flows before launch.
+// Nothing is charged on the site: the sales rep sends the payment details on WhatsApp (except cash on delivery).
+// TODO: connect the real payment flows before launch.
 export const PAYMENT_METHODS = [
   { key: "cod", icon: "💵" },
   { key: "vodafone-cash", icon: "📱" },

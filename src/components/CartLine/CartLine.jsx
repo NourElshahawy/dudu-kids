@@ -19,6 +19,8 @@ export default function CartLine({ item, onNavigate }) {
   const url = `/product/${product.slug}`;
   const sizeLabel = (key) => localize(sizes.data?.find((entry) => entry.key === key)?.label) || key;
   const productSizes = (sizes.data ?? []).filter((entry) => product.sizes.includes(entry.key));
+  // the chosen colour, shown only when the piece comes in more than one
+  const color = product.colors.length > 1 ? product.colors.find((entry) => entry.key === item.color) : null;
 
   return (
     <li className="cart-line" data-category={product.category}>
@@ -39,7 +41,10 @@ export default function CartLine({ item, onNavigate }) {
         )}
 
         {size ? (
-          <p className="cart-line-size">{t("product.size")}: <bdi>{sizeLabel(size)}</bdi></p>
+          <p className="cart-line-size">
+            {t("product.size")}: <bdi>{sizeLabel(size)}</bdi>
+            {color && <> · {t("product.color")}: {localize(color.name)}</>}
+          </p>
         ) : (
           <label className="cart-line-size-choice">
             <span className="visually-hidden">{t("cart.chooseSizeFor", { name })}</span>

@@ -32,8 +32,8 @@ function OrderCard({ order, governorateName, sizeLabel }) {
             {order.total != null && <> · <strong><bdi>{formatPrice(order.total)}</bdi></strong></>}
           </span>
           <span className="order-card-thumbs" aria-hidden="true">
-            {order.items.slice(0, 4).map((item) => (
-              <img key={`${item.productId}-${item.size}`} src={smallImage(item.image)} alt="" loading="lazy" />
+            {order.items.slice(0, 4).map((item, index) => (
+              <img key={`${item.productId}-${item.size}-${index}`} src={smallImage(item.image)} alt="" loading="lazy" />
             ))}
           </span>
           <span className="order-card-toggle">{t("orders.details")}</span>

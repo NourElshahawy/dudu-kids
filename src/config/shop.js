@@ -2,13 +2,17 @@
 // TODO: real data from the shop. Anything left null is simply not shown
 // (social links fall back to the contact page, the WhatsApp button shows "soon").
 export const shopInfo = {
-  whatsappNumber: null, // TODO: international format without "+", e.g. "2010XXXXXXXX"
-  phone: null,          // TODO: e.g. "010XXXXXXXX"
-  email: null,          // TODO: e.g. "hello@dudukids.com"
-  instagram: null,      // TODO: Instagram page URL
-  facebook: null,       // TODO: Facebook page URL
-  workingHours: null,   // TODO: e.g. { ar: "كل يوم من ١٠ الصبح لـ ١٠ بالليل", en: "Every day, 10am – 10pm" }
-  address: null,        // TODO: shop / pickup address if there is one, e.g. { ar: "...", en: "..." }
+  name: { ar: "دودو كيدز", en: "dudu kids" },
+  // Orders are confirmed on this number (checkout opens WhatsApp with the order written out), plus the
+  // footer, contact page, product page and legal pages. Until it is a real number (digits only) every
+  // WhatsApp button stays hidden / "soon" and checkout just saves the order.
+  whatsappNumber: "01065801252", // TODO: shop's real WhatsApp number — international format without "+", e.g. "2010XXXXXXXX"
+  phone: "01065801252",          // TODO: e.g. "010XXXXXXXX"
+  email: "info@dudukids.com",          // TODO: e.g. "hello@dudukids.com"
+  instagram: "https://www.instagram.com/dudukids/",      // TODO: Instagram page URL
+  facebook: "https://www.facebook.com/dudukids/",       // TODO: Facebook page URL
+  workingHours: { ar: "كل يوم من ١٠ الصبح لـ ١٠ بالليل", en: "Every day, 10am – 10pm" },   // TODO: e.g. { ar: "كل يوم من ١٠ الصبح لـ ١٠ بالليل", en: "Every day, 10am – 10pm" }
+  address: "123 Main St, Anytown, USA",        // TODO: shop / pickup address if there is one, e.g. { ar: "...", en: "..." }
 };
 
 // Exchange & returns rules, used by the product page, the returns page and the FAQ.
@@ -18,9 +22,12 @@ export const policies = {
   refundDays: 7,    // days to send the money back after the piece arrives back at the shop
 };
 
+/** The shop's WhatsApp number, or null while it is still the placeholder */
+export const shopWhatsapp = /^\d{8,15}$/.test(shopInfo.whatsappNumber ?? "") ? shopInfo.whatsappNumber : null;
+
 /** WhatsApp chat link with a ready message, or null while the number is missing */
 export const whatsappLink = (message = "") =>
-  shopInfo.whatsappNumber ? `https://wa.me/${shopInfo.whatsappNumber}${message ? `?text=${encodeURIComponent(message)}` : ""}` : null;
+  shopWhatsapp ? `https://wa.me/${shopWhatsapp}${message ? `?text=${encodeURIComponent(message)}` : ""}` : null;
 
 // Payment methods that need the shop's own accounts.
 // note: shown under the method at checkout. TODO: confirm the flow with the shop

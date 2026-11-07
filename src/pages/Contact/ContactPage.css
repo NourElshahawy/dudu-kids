@@ -23,8 +23,8 @@
 
 .contact-whatsapp {
   width: 100%;
-  background: #25d366;
-  color: #0b3d20; /* dark green on WhatsApp green: 7.8:1 */
+  background: var(--color-whatsapp);
+  color: var(--color-on-whatsapp);
 }
 
 .contact-whatsapp:disabled { background: var(--tint-mint); color: var(--color-text-soft); }

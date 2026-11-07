@@ -1,23 +1,35 @@
-// Orders. Today mock orders in localStorage (UI only, nothing is sent anywhere);
-// later an insert into a Supabase "orders" table.
+// Orders. Today saved in localStorage, and the customer sends them to the shop on WhatsApp (checkout opens it
+// with the order written out); later an insert into a Supabase "orders" table.
 import { readStorage, removeStorage, writeStorage } from "@/utils/storage.js";
-import { randomId } from "@/utils/id.js";
 import { governorates } from "@/data/shipping.js";
 
 const KEY = "orders";
 const OWN_BALLOON = "order-balloon"; // this browser's last order, waiting to fly on the next home visit
 
-// DK-261027-4831: date + 4 random digits, easy to read on the phone
-function orderNumber(date) {
+// DK-261027-4831: date (YYMMDD) + 4 random digits, easy to read on the phone — and unique on this device
+function orderNumber(date, taken) {
   const ymd = date.toISOString().slice(2, 10).replaceAll("-", "");
-  return `DK-${ymd}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+  let number;
+  do number = `DK-${ymd}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+  while (taken.has(number));
+  return number;
 }
 
-/** Saves the order and returns it with id, number, status and createdAt. */
-export async function createOrder(order) {
+/**
+ * Gives a new order its id (= its DK-… number), status and createdAt — synchronously, so checkout can write
+ * the WhatsApp message (which needs the number) and open WhatsApp inside the click itself.
+ * status "pending_confirmation": a sales rep confirms it on WhatsApp (by hand, until the shop's system is connected).
+ */
+export function prepareOrder(order) {
   const now = new Date();
-  const saved = { ...order, id: randomId(), number: orderNumber(now), status: "new", createdAt: now.toISOString() };
-  writeStorage(KEY, [saved, ...readStorage(KEY, [])]);
+  const number = orderNumber(now, new Set(readStorage(KEY, []).map((saved) => saved.number)));
+  return { ...order, id: number, number, status: "pending_confirmation", createdAt: now.toISOString() };
+}
+
+/** Saves an order from prepareOrder() and returns it. */
+export async function createOrder(order) {
+  const saved = structuredClone(order);
+  writeStorage(KEY, [saved, ...readStorage(KEY, []).filter((existing) => existing.id !== saved.id)]);
   // "your balloon": the next home visit releases one balloon from this governorate
   const governorate = order.shippingGovernorate ?? order.address?.governorate;
   if (governorate) writeStorage(OWN_BALLOON, { governorate });

@@ -8,7 +8,8 @@ import { getCategory, getSizes } from "@/services/catalog.js";
 import useAsync from "@/hooks/useAsync.js";
 import usePageTitle from "@/hooks/usePageTitle.js";
 import { isSoldOut } from "@/utils/product.js";
-import { policies } from "@/config/shop.js";
+import { policies, whatsappLink } from "@/config/shop.js";
+import { absoluteUrl } from "@/config/site.js";
 import AsyncContent from "@/components/AsyncContent/AsyncContent.jsx";
 import Breadcrumbs from "@/components/Breadcrumbs/Breadcrumbs.jsx";
 import ColorPicker from "@/components/ColorPicker/ColorPicker.jsx";
@@ -87,11 +88,13 @@ function ProductDetails({ product }) {
       setSizeError(true);
       return;
     }
-    addToCart(product, imageRef.current, { size, quantity });
+    addToCart(product, imageRef.current, { size, quantity, color });
     setAdded(true);
   };
 
   const categoryName = category.data ? localize(category.data.name) : "";
+  // null while the shop's WhatsApp number isn't set (config/shop.js): the link is simply not shown
+  const askLink = whatsappLink(t("product.whatsappQuestion", { name, url: absoluteUrl(`/product/${product.slug}`) }));
 
   return (
     <>
@@ -159,6 +162,12 @@ function ProductDetails({ product }) {
               {t("product.addToGiftList")}
             </Link>
           </div>
+
+          {askLink && (
+            <a href={askLink} className="product-ask-whatsapp" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">💬</span> {t("product.askWhatsapp")}
+            </a>
+          )}
 
           <ul className="product-notes">
             <li>

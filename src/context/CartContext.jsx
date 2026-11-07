@@ -17,19 +17,20 @@ const CartContext = createContext(null);
 // pieces from the home story have no size yet; this caps their quantity until one is chosen
 const MAX_WITHOUT_SIZE = 10;
 
-// one line per product + size; size is null for pieces added from the home story.
+// one line per product + size (+ colour, when one was chosen on the product page); size is null for pieces
+// added from the home story, color (a colour key) is null when none was chosen.
 // A gift from a "لستة السبوع" is its own line: gift = { listId, itemId, max, babyName, parentName }
 // (max = how many the list still needs when it was added).
-const itemKey = (productId, size, gift) =>
-  `${productId}:${size ?? "none"}${gift ? `:gift:${gift.listId}:${gift.itemId}` : ""}`;
+const itemKey = (productId, size, gift, color) =>
+  `${productId}:${size ?? "none"}${color ? `:color:${color}` : ""}${gift ? `:gift:${gift.listId}:${gift.itemId}` : ""}`;
 
 export const maxQuantity = (item) => {
   const stock = item.size ? item.product.stock[item.size] ?? 0 : MAX_WITHOUT_SIZE;
   return item.gift ? Math.min(stock, item.gift.max) : stock;
 };
 
-function addItem(items, { product, size, quantity, gift = null }) {
-  const key = itemKey(product.id, size, gift);
+function addItem(items, { product, size, quantity, gift = null, color = null }) {
+  const key = itemKey(product.id, size, gift, color);
   const existing = items.find((item) => item.key === key);
   const limit = maxQuantity({ product, size, gift });
   if (limit <= 0) return items;
@@ -38,7 +39,7 @@ function addItem(items, { product, size, quantity, gift = null }) {
     const total = Math.min(existing.quantity + quantity, limit);
     return items.map((item) => (item.key === key ? { ...item, quantity: total } : item));
   }
-  return [...items, { key, product, size, quantity: Math.min(quantity, limit), gift }];
+  return [...items, { key, product, size, color, quantity: Math.min(quantity, limit), gift }];
 }
 
 // One basket for the whole site: any page can drop a product into it
@@ -67,7 +68,7 @@ export function CartProvider({ children }) {
       const byId = new Map(products.map((product) => [product.id, product]));
       const restored = lines
         .filter((line) => byId.has(line.productId))
-        .reduce((list, line) => addItem(list, { product: byId.get(line.productId), size: line.size ?? null, quantity: line.quantity, gift: line.gift ?? null }), []);
+        .reduce((list, line) => addItem(list, { product: byId.get(line.productId), size: line.size ?? null, quantity: line.quantity, gift: line.gift ?? null, color: line.color ?? null }), []);
       setItems((current) => current.reduce(addItem, restored));
       setReady(true);
     })();
@@ -78,17 +79,18 @@ export function CartProvider({ children }) {
 
   useEffect(() => {
     if (!ready) return;
-    saveCartLines(items.map((item) => ({ productId: item.product.id, size: item.size, quantity: item.quantity, gift: item.gift ?? null })));
+    saveCartLines(items.map((item) => ({ productId: item.product.id, size: item.size, color: item.color ?? null, quantity: item.quantity, gift: item.gift ?? null })));
   }, [items, ready]);
 
   /**
    * addToCart(product, element) — the piece falls from `element` into the basket (no size: home story).
-   * addToCart(product, element, { size, quantity }) — product page and quick add.
+   * addToCart(product, element, { size, quantity }) — quick add.
+   * addToCart(product, element, { size, quantity, color }) — product page (color = the chosen colour key).
    * addToCart(product, element, { size, quantity, gift }) — a gift from a "لستة السبوع".
    */
-  const addToCart = useCallback((product, fromElement, { size = null, quantity = 1, gift = null } = {}) => {
+  const addToCart = useCallback((product, fromElement, { size = null, quantity = 1, gift = null, color = null } = {}) => {
     if (!fromElement || !basketRef.current) {
-      setItems((current) => addItem(current, { product, size, quantity, gift }));
+      setItems((current) => addItem(current, { product, size, quantity, gift, color }));
       return;
     }
 
@@ -103,6 +105,7 @@ export function CartProvider({ children }) {
         size,
         quantity,
         gift,
+        color,
         from: { x: from.left, y: from.top, width: from.width, height: from.height },
         to: { x: basket.left + basket.width / 2, y: basket.top + basket.height * 0.35 },
       },
@@ -131,7 +134,11 @@ export function CartProvider({ children }) {
     });
   }, []);
 
-  const clearCart = useCallback(() => setItems([]), []);
+  // saved right away (not only after the next render): checkout may hand the tab over to WhatsApp next
+  const clearCart = useCallback(() => {
+    setItems([]);
+    saveCartLines([]);
+  }, []);
   const openCart = useCallback(() => {
     setDrawerUsed(true);
     setDrawerOpen(true);

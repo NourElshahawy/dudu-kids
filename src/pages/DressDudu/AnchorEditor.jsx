@@ -1,5 +1,5 @@
 // DEV ONLY — loaded only when import.meta.env.DEV is true (see DressDuduPage), never in the production build.
-// Tune each product's dressAnchor by hand, then copy the code into src/data/products.js.
+// Tune each product's dressAnchor by hand, then copy the code into src/data/product-overrides.js.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./AnchorEditor.css";

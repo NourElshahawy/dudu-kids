@@ -25,6 +25,7 @@ export default function PaymentOptions({ value, onChange }) {
             <span className="payment-option-text">
               <span className="payment-option-name">{t(`checkout.payment.${method.key}.name`)}</span>
               <span className="payment-option-note">{note(method.key)}</span>
+              {method.key !== "cod" && <span className="payment-option-whatsapp">{t("checkout.payment.viaWhatsapp")}</span>}
             </span>
           </span>
         </label>

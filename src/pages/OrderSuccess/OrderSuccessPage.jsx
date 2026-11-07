@@ -8,6 +8,8 @@ import { getSizes } from "@/services/catalog.js";
 import useAsync from "@/hooks/useAsync.js";
 import usePageTitle from "@/hooks/usePageTitle.js";
 import { smallImage } from "@/utils/image.js";
+import { isMobileDevice } from "@/utils/whatsappOrder.js";
+import { whatsappLink } from "@/config/shop.js";
 import AsyncContent from "@/components/AsyncContent/AsyncContent.jsx";
 import Confetti from "@/components/Confetti/Confetti.jsx";
 import DuduFigure from "@/components/DuduFigure/DuduFigure.jsx";
@@ -49,6 +51,8 @@ function OrderDetails({ order }) {
   const address = order.address
     ? [order.address.street, order.address.building, order.address.city, governorate && localize(governorate.name)].filter(Boolean).join("، ")
     : t("giftList.checkout.toParent"); // to the list's saved address (never shown to the giver)
+  // the same message checkout opened WhatsApp with (null: older order, or the shop's number isn't set yet)
+  const resendLink = order.whatsappMessage ? whatsappLink(order.whatsappMessage) : null;
 
   return (
     <>
@@ -60,7 +64,10 @@ function OrderDetails({ order }) {
         <p className="order-success-number">
           {t("orderSuccess.number")} <strong dir="ltr">{order.number}</strong>
         </p>
-        <p className="order-success-text">{t("orderSuccess.text", { phone: order.customer.phone })}</p>
+        {order.status === "pending_confirmation" && <p className="order-success-pending">{t("orderSuccess.pending")}</p>}
+        <p className="order-success-text">
+          {resendLink ? t("orderSuccess.text") : t("orderSuccess.textNoWhatsapp", { phone: order.customer.phone })}
+        </p>
       </section>
 
       {giftsReserved && (
@@ -75,12 +82,13 @@ function OrderDetails({ order }) {
           <h2 id="order-items-title" className="order-success-card-title">{t("orderSuccess.items")}</h2>
           <ul className="order-success-items">
             {order.items.map((item) => (
-              <li key={`${item.productId}-${item.size}-${item.gift?.itemId ?? ""}`} className="order-success-item">
+              <li key={`${item.productId}-${item.size}-${item.color?.key ?? ""}-${item.gift?.itemId ?? ""}`} className="order-success-item">
                 <img src={smallImage(item.image)} alt="" loading="lazy" />
                 <span className="order-success-item-text">
                   <span className="order-success-item-name">{localize(item.name)}</span>
                   <span className="order-success-item-meta">
-                    {t("product.size")}: <bdi>{sizeLabel(item.size)}</bdi> · {t("product.quantity")}: <bdi>{formatNumber(item.quantity)}</bdi>
+                    {t("product.size")}: <bdi>{sizeLabel(item.size)}</bdi>
+                    {item.color && <> · {t("product.color")}: {localize(item.color.name)}</>} · {t("product.quantity")}: <bdi>{formatNumber(item.quantity)}</bdi>
                   </span>
                 </span>
                 {item.price != null && <span className="order-success-item-price">{formatPrice(item.price * item.quantity)}</span>}
@@ -118,8 +126,25 @@ function OrderDetails({ order }) {
       </aside>
 
       <div className="order-success-actions">
-        <Link to="/shop" className="button button-primary">{t("cart.keepShopping")}</Link>
-        <Link to="/" className="button button-secondary">{t("common.backHome")}</Link>
+        {resendLink ? (
+          <>
+            <p className="order-success-resend-hint">{t("orderSuccess.resendHint")}</p>
+            {/* phones: same tab, so the WhatsApp app takes over; desktop: a new tab */}
+            <a
+              href={resendLink}
+              className="button order-success-resend"
+              {...(isMobileDevice() ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+            >
+              <span aria-hidden="true">💬</span> {t("orderSuccess.resend")}
+            </a>
+            <Link to="/shop" className="button button-secondary">{t("cart.keepShopping")}</Link>
+          </>
+        ) : (
+          <>
+            <Link to="/shop" className="button button-primary">{t("cart.keepShopping")}</Link>
+            <Link to="/" className="button button-secondary">{t("common.backHome")}</Link>
+          </>
+        )}
       </div>
     </>
   );

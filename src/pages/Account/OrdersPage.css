@@ -113,3 +113,9 @@ details[open] .order-card-toggle { display: none; }
   font-size: var(--text-sm);
   color: var(--color-text-soft);
 }
+
+/* waiting for the sales rep to confirm on WhatsApp */
+.order-card-status-pending_confirmation {
+  background: var(--tint-peach);
+  color: var(--color-text);
+}

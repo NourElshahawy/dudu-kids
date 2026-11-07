@@ -119,3 +119,16 @@
   gap: var(--space-sm);
   margin-top: var(--space-lg);
 }
+
+/* "اسألي عن المنتج على واتساب": a small secondary action, under the extras */
+.product-ask-whatsapp {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding-block: 0.35em;
+  color: var(--color-whatsapp-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}

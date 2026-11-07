@@ -1,9 +1,9 @@
-import { policies, shopInfo } from "@/config/shop.js";
+import { policies, shopInfo, shopWhatsapp } from "@/config/shop.js";
 
 /** "واتساب 2010…، إيميل …" from config/shop.js, or the contact-page fallback while it's empty */
 export function contactLine(t) {
   const channels = [
-    shopInfo.whatsappNumber && `${t("legal.channels.whatsapp")} +${shopInfo.whatsappNumber}`,
+    shopWhatsapp && `${t("legal.channels.whatsapp")} +${shopWhatsapp}`,
     shopInfo.phone && `${t("legal.channels.phone")} ${shopInfo.phone}`,
     shopInfo.email && `${t("legal.channels.email")} ${shopInfo.email}`,
   ].filter(Boolean);

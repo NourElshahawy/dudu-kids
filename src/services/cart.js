@@ -1,4 +1,4 @@
-// The basket is saved as plain lines { productId, size, quantity }; product details are
+// The basket is saved as plain lines { productId, size, color, quantity, gift }; product details are
 // loaded fresh from the products service, so prices are never stale.
 // Today localStorage; later a Supabase "carts" table for logged-in customers.
 import { readStorage, writeStorage } from "@/utils/storage.js";
