@@ -6,8 +6,8 @@ export const shopInfo = {
   // Orders are confirmed on this number (checkout opens WhatsApp with the order written out), plus the
   // footer, contact page, product page and legal pages. Until it is a real number (digits only) every
   // WhatsApp button stays hidden / "soon" and checkout just saves the order.
-  whatsappNumber: "01065801252", // TODO: shop's real WhatsApp number — international format without "+", e.g. "2010XXXXXXXX"
-  phone: "01065801252",          // TODO: e.g. "010XXXXXXXX"
+  whatsappNumber: "201065801252", // TODO: shop's real WhatsApp number — international format without "+", e.g. "2010XXXXXXXX"
+  phone: "201065801252",          // TODO: e.g. "010XXXXXXXX"
   email: "info@dudukids.com",          // TODO: e.g. "hello@dudukids.com"
   instagram: "https://www.instagram.com/dudukids/",      // TODO: Instagram page URL
   facebook: "https://www.facebook.com/dudukids/",       // TODO: Facebook page URL
